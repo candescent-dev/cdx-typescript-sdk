@@ -1,4 +1,6 @@
 /**
+ * OpenAPI spec: v1.8.0
+ * Client: dual-token / OAuth Basic auth via CandescentClient.
  * E-Statement Management example: read e-statement disclosures by account,
  * update delivery preferences, and toggle e-statement opt-in.  Tests both
  * mutually exclusive user-identification paths (hostUserId vs loginId).
@@ -13,6 +15,7 @@
  * Additional env vars:
  *   CANDESCENT_HOST_USER_ID  — retail user identifier (required)
  *   CANDESCENT_LOGIN_ID      — alternative to host_user_id
+ *   CANDESCENT_CUSTOMER_ID   — institution customer ID (required for opt-in report)
  *   CANDESCENT_ACCOUNT_ID    — account to manage (or auto-discovered)
  *
  * Run: npx tsx examples/typescript/estatements.ts
@@ -20,6 +23,7 @@
 
 import {
   CandescentClient,
+  NotFoundError,
   type EStatementRequest,
   type EStatementPreferencesRequest,
   type EStatementReportRequest,
@@ -122,17 +126,34 @@ async function resolveEstatementAccountId(client: CandescentClient): Promise<str
 }
 
 async function runEstatementsReport(client: CandescentClient): Promise<void> {
+  const institutionCustomerId = process.env.CANDESCENT_CUSTOMER_ID;
   await runExampleStep("\n=== 4. Get E-Statements Report (opt-in data) ===", async () => {
+    if (!institutionCustomerId) {
+      console.log(
+        "  Skipped: CANDESCENT_CUSTOMER_ID not set (institution customer ID required for report)",
+      );
+      return;
+    }
     const reportRequest: EStatementReportRequest = {
-      customerId: HOST_USER_ID,
+      customerId: institutionCustomerId,
       accountType: "SDA",
     };
     const userIdParam = HOST_USER_ID ? { hostUserId: HOST_USER_ID } : { loginId: LOGIN_ID! };
-    const report = await client.electronicStatements.getEstatementsReport({
-      eStatementReportRequest: reportRequest,
-      ...userIdParam,
-    });
-    pretty("E-Statements Report", report);
+    try {
+      const report = await client.electronicStatements.getEstatementsReport({
+        eStatementReportRequest: reportRequest,
+        ...userIdParam,
+      });
+      pretty("E-Statements Report", report);
+    } catch (e: unknown) {
+      if (e instanceof NotFoundError) {
+        console.log(
+          "  Skipped: no entitled customers found for this institution customer ID in staging",
+        );
+        return;
+      }
+      throw e;
+    }
   });
 }
 

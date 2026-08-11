@@ -1,7 +1,7 @@
 # TypeScript SDK — Examples & Consumption Guide
 
 [![npm version](https://img.shields.io/npm/v/@cdx-forge/di-typescript-sdk.svg)](https://www.npmjs.com/package/@cdx-forge/di-typescript-sdk)
-[![OpenAPI spec](https://img.shields.io/badge/OpenAPI-1.6.0-6BA539?logo=openapiinitiative&logoColor=white)](https://github.com/candescent-dev/openapi/tree/v1.6.0)
+[![OpenAPI spec](https://img.shields.io/badge/OpenAPI-1.8.0-6BA539?logo=openapiinitiative&logoColor=white)](https://github.com/candescent-dev/openapi/tree/v1.8.0)
 [![downloads](https://img.shields.io/npm/dm/@cdx-forge/di-typescript-sdk.svg?label=downloads)](https://www.npmjs.com/package/@cdx-forge/di-typescript-sdk)
 [![node](https://img.shields.io/node/v/@cdx-forge/di-typescript-sdk.svg)](https://www.npmjs.com/package/@cdx-forge/di-typescript-sdk)
 
@@ -9,8 +9,8 @@ Runnable TypeScript examples for the [Candescent Digital Insight API](https://do
 
 | Package | Version |
 |---------|---------|
-| `@cdx-forge/di-typescript-sdk` | **1.0.0** |
-| OpenAPI spec ([`candescent-dev/openapi`](https://github.com/candescent-dev/openapi/tree/v1.6.0)) | **1.6.0** |
+| `@cdx-forge/di-typescript-sdk` | **1.2.0** |
+| OpenAPI spec ([`candescent-dev/openapi`](https://github.com/candescent-dev/openapi/tree/v1.8.0)) | **1.8.0** |
 
 For full SDK reference (installation, authentication, error types, pagination, framework integration), see [@cdx-forge/di-typescript-sdk on npm](https://www.npmjs.com/package/@cdx-forge/di-typescript-sdk).
 
@@ -189,7 +189,7 @@ See [`examples/typescript/accounts.ts`](https://github.com/candescent-dev/cdx-ty
 | `business-payments.ts` | ACH and wire payments |
 | `customer-campaigns.ts` | Experience groups and campaigns |
 | `money-movement.ts` | Recipients and transfers |
-| `mx-service.ts` | MX integration — widget, users, logs |
+| `mx-service.ts` | MX proxy APIs — Platform, Real Time, SSO, and Reporting |
 | `pagination.ts` | PageIterator across all pagination patterns |
 | `error-handling.ts` | Full error hierarchy showcase |
 | `user-status.ts` | User authentication status |
@@ -208,7 +208,7 @@ See [`examples/typescript/accounts.ts`](https://github.com/candescent-dev/cdx-ty
 | **Customer Campaigns** | `customer-campaigns` | Experience groups, jobs, user lists |
 | **Customer Management** | `register-and-lookup`, `user-status`, `customer-management` | Register, lookups, contact, password, unlock |
 | **Documents & Preferences** | `disclosures`, `estatements` | Disclosure CRUD, e-statement prefs/report |
-| **MX** | `mx-service` | Users, widget URL, transaction logs |
+| **MX** | `mx-service` | Platform, Real Time, SSO, and Reporting proxy passthrough |
 | **Money Movement** | `money-movement` | Recipients + transfers |
 | **Notification Channels** | `notification-channels` | Subscriptions CRUD + send event |
 | **Cross-cutting** | `error-handling`, `pagination` | Error hierarchy, PageIterator patterns |
@@ -249,8 +249,8 @@ This SDK follows [semantic versioning](https://semver.org/) independently from t
 
 | Package | Version |
 |---------|---------|
-| SDK (`@cdx-forge/di-typescript-sdk`) | **1.0.0** |
-| OpenAPI spec ([`candescent-dev/openapi`](https://github.com/candescent-dev/openapi/tree/v1.6.0)) | **1.6.0** |
+| SDK (`@cdx-forge/di-typescript-sdk`) | **1.2.0** |
+| OpenAPI spec ([`candescent-dev/openapi`](https://github.com/candescent-dev/openapi/tree/v1.8.0)) | **1.8.0** |
 
 Each SDK release is pinned to a specific spec version. See [CHANGELOG.md](https://github.com/candescent-dev/cdx-typescript-sdk/blob/main/CHANGELOG.md) for the spec version used in each release.
 

@@ -1,4 +1,6 @@
 /**
+ * OpenAPI spec: v1.8.0
+ * Client: dual-token / OAuth Basic auth via CandescentClient.
  * Notification Channels example: exercises all 7 operations in the
  * Notification Channels API — institution-wide listing, per-user CRUD
  * for subscriptions, and sending a customer event.

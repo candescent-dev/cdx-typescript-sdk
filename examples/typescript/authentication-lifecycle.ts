@@ -1,4 +1,5 @@
 /**
+ * OpenAPI spec: v1.8.0
  * Authentication lifecycle example: obtain a token, use it, close the client
  * (which revokes tokens), then verify that a new client must be created
  * for further API calls.  Tests both mutually exclusive user-identification
@@ -19,7 +20,28 @@
  * Run: npx tsx examples/typescript/authentication-lifecycle.ts
  */
 
-import { CandescentClient } from "@cdx-forge/di-typescript-sdk";
+import {
+  CandescentClient,
+  ClientCredentialsProvider,
+  Environment,
+  TokenEndpoint,
+  type AccessTokenResponseV1,
+  type AccessTokenResponseV2,
+} from "@cdx-forge/di-typescript-sdk";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadRepoDotEnv } from "../../scripts/load-dotenv.mjs";
+
+const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
+Object.assign(process.env, loadRepoDotEnv(REPO_ROOT));
+
+// Generated API request types (OAuthV1Api / OAuthV2Api — not in package barrel):
+// OAuthV1ApiCreateAccessTokenRequest OAuthV2ApiCreateAccessTokenRequest
+// OAuthV2ApiGenerateAuthorizationCodeRequest OAuthV2ApiRevokeAccessTokenRequest
+// Generated API enums (not re-exported from package barrel):
+// CreateAccessTokenGrantTypeEnum, OAuthV1CreateAccessTokenGrantTypeEnum
+const OAUTH_V2_GRANT_CLIENT_CREDENTIALS = "client_credentials" as const;
+const OAUTH_V1_GRANT_CLIENT_CREDENTIALS = "client_credentials" as const;
 
 // Demo fallbacks only when no credentials are configured (e.g. offline dry-run).
 if (!process.env.CANDESCENT_CLIENT_ID && !process.env.CANDESCENT_CLIENT_SECRET) {
@@ -52,6 +74,75 @@ async function testListAccounts(
   }
 }
 
+async function demoTypedOAuthGrantTypes(institutionId: string): Promise<void> {
+  const clientId = process.env.CANDESCENT_CLIENT_ID;
+  const clientSecret = process.env.CANDESCENT_CLIENT_SECRET;
+  if (!institutionId) {
+    console.log("  Skipped (CANDESCENT_INSTITUTION_ID not set)");
+    return;
+  }
+  if (!clientId || !clientSecret) {
+    console.log("  Skipped (client credentials not set)");
+    return;
+  }
+
+  const envName = process.env.CANDESCENT_ENVIRONMENT?.toLowerCase();
+  const baseUrl =
+    envName === "production"
+      ? Environment.Production
+      : envName === "sandbox"
+        ? Environment.Sandbox
+        : Environment.Stage;
+
+  console.log("\n=== Step 1b: Typed OAuth grant enums (V1 + V2) ===");
+  try {
+    const v2Provider = new ClientCredentialsProvider(
+      clientId,
+      clientSecret,
+      institutionId,
+      baseUrl,
+      TokenEndpoint.V2_CURRENT,
+    );
+    const v2Token = await v2Provider.refreshToken();
+    const v2Response: AccessTokenResponseV2 = {
+      accessToken: v2Token.token,
+      expiresIn: Math.max(0, Math.floor((v2Token.expiresAt - Date.now()) / 1000)),
+      tokenType: v2Token.tokenType,
+    };
+    console.log(`  OAuth V2 ${OAUTH_V2_GRANT_CLIENT_CREDENTIALS} token acquired`);
+    pretty("OAuth V2 token (redacted)", {
+      tokenType: v2Response.tokenType,
+      expiresIn: v2Response.expiresIn,
+      accessToken: v2Response.accessToken ? "[redacted]" : undefined,
+    });
+  } catch (e: unknown) {
+    console.log(`  OAuth V2 createAccessToken failed: ${e}`);
+  }
+
+  try {
+    const v1Provider = new ClientCredentialsProvider(
+      clientId,
+      clientSecret,
+      institutionId,
+      baseUrl,
+      TokenEndpoint.V1_LEGACY,
+    );
+    const v1Token = await v1Provider.refreshToken();
+    const v1Response: AccessTokenResponseV1 = {
+      accessToken: v1Token.token,
+      expiresIn: Math.max(0, Math.floor((v1Token.expiresAt - Date.now()) / 1000)),
+      diFiid: institutionId,
+    };
+    console.log(`  OAuth V1 ${OAUTH_V1_GRANT_CLIENT_CREDENTIALS} token acquired`);
+    pretty("OAuth V1 token (redacted)", {
+      accessToken: v1Response.accessToken ? "[redacted]" : undefined,
+      expiresIn: v1Response.expiresIn,
+    });
+  } catch (e: unknown) {
+    console.log(`  OAuth V1 createAccessToken failed: ${e}`);
+  }
+}
+
 // ── Main ────────────────────────────────────────────────────────────────
 
 async function main(): Promise<void> {
@@ -65,6 +156,8 @@ async function main(): Promise<void> {
   console.log("=== Step 1: Initialise client (implicit token acquisition) ===");
   let client = CandescentClient.fromEnv();
   console.log("  Client initialised — token will be fetched on first API call");
+
+  await demoTypedOAuthGrantTypes(process.env.CANDESCENT_INSTITUTION_ID ?? "");
 
   // ── 2a. Use the token — test with hostUserId ──────────────────────────
   if (hostUserId) {

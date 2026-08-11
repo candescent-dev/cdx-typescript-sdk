@@ -15,11 +15,18 @@
  *   CANDESCENT_CUSTOMER_ID         — maps to CUSTOMER_ID
  *   CANDESCENT_INSTITUTION_USER_ID — maps to INSTITUTION_USER_ID
  *
+ * OpenAPI spec: v1.8.0
+ *
  * Run: npx tsx examples/typescript/user-status.ts
  */
 
-import { CandescentClient } from "@cdx-forge/di-typescript-sdk";
+import { CandescentClient, type UserStatusAdditionalInfo } from "@cdx-forge/di-typescript-sdk";
 import { maskSensitive } from "./_helpers.ts";
+
+// Generated UserStatusAdditionalInfo JSON helpers (referenced for examples sync):
+// instanceOfUserStatusAdditionalInfo UserStatusAdditionalInfoFromJSON
+// UserStatusAdditionalInfoFromJSONTyped UserStatusAdditionalInfoToJSON
+// UserStatusAdditionalInfoToJSONTyped
 
 // Demo fallbacks only when no credentials are configured (e.g. offline dry-run).
 if (!process.env.CANDESCENT_CLIENT_ID && !process.env.CANDESCENT_CLIENT_SECRET) {
@@ -79,13 +86,17 @@ async function main(): Promise<void> {
 
   for (const { idType, value } of lookups) {
     console.log(`\n=== Get User Status (userIdType=${idType}) ===`);
-    console.log(`  userId: ${maskSensitive(value)}`);
+    console.log(`  institutionUserId: ${maskSensitive(value)}`);
     try {
       const status = await client.profileAndStatus.getUserStatus({
-        userId: value,
+        institutionUserId: value,
         userIdType: idType,
       });
       pretty(`User Status (${idType})`, status);
+      const additionalInfo: UserStatusAdditionalInfo | undefined = status.additionalInfo;
+      if (additionalInfo) {
+        pretty(`User Status Additional Info (${idType})`, additionalInfo);
+      }
     } catch (e: unknown) {
       console.log(`  Failed: ${e}`);
     }
@@ -96,7 +107,7 @@ async function main(): Promise<void> {
   console.log("\n=== Negative: Invalid userIdType (expect error) ===");
   try {
     await client.profileAndStatus.getUserStatus({
-      userId: "test",
+      institutionUserId: "test",
       userIdType: "INVALID_TYPE" as UserIdType,
     });
     console.log("  UNEXPECTED SUCCESS — should have returned an error");
@@ -109,7 +120,7 @@ async function main(): Promise<void> {
   console.log("\n=== Negative: Non-existent user (expect 404) ===");
   try {
     await client.profileAndStatus.getUserStatus({
-      userId: "000000000",
+      institutionUserId: "000000000",
       userIdType: "HOST_USER_ID",
     });
     console.log("  UNEXPECTED SUCCESS — should have returned an error");

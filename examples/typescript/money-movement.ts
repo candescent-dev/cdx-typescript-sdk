@@ -1,4 +1,6 @@
 /**
+ * OpenAPI spec: v1.8.0
+ * Client: dual-token / OAuth Basic auth via CandescentClient.
  * End-to-end example: exercise all six Money Movement API operations —
  * recipient CRUD and fund transfers.
  *

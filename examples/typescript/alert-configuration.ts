@@ -1,4 +1,6 @@
 /**
+ * OpenAPI spec: v1.8.0
+ * Client: dual-token / OAuth Basic auth via CandescentClient.
  * Alert configuration example (Postman "14. Alerts" steps 1–6):
  *   1. Get Alert Types          — GET  /db-alerts-management/v1/alert-types
  *   2. Create Alert Types       — POST /db-alerts-management/v1/alert-types

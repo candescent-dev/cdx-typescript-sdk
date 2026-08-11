@@ -1,4 +1,6 @@
 /**
+ * OpenAPI spec: v1.8.0
+ * Client: dual-token / OAuth Basic auth via CandescentClient.
  * Disclosures example: full CRUD lifecycle for both institution-level and
  * user-level disclosures (UserDisclosures / InstitutionDisclosures / ElectronicStatements APIs).
  * Tests both

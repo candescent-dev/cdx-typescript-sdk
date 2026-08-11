@@ -1,4 +1,5 @@
 /**
+ * OpenAPI spec: v1.8.0
  * Accounts example: list accounts (retail + business patterns) and get a
  * single account by ID.  Tests both mutually exclusive user-identification
  * paths (hostUserId vs loginId) when both env vars are provided.
@@ -15,6 +16,8 @@
  *   CANDESCENT_LOGIN_ID                — login identifier (alternative to hostUserId)
  *   CANDESCENT_INSTITUTION_CUSTOMER_ID — business customer identifier (BB)
  *   CANDESCENT_ACCOUNT_ID              — specific account to fetch (or auto-discovered)
+ *
+ * For legacy di_ficustomer list + balance types, see legacy-accounts.ts.
  *
  * Run: npx tsx examples/typescript/accounts.ts
  */

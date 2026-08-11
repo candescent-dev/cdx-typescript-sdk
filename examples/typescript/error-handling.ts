@@ -1,4 +1,5 @@
 /**
+ * OpenAPI spec: v1.8.0
  * Error handling patterns: demonstrates catching specific SDK exceptions.
  *
  * The Candescent SDK maps every HTTP error status to a typed exception so
@@ -46,7 +47,13 @@ import {
   UnprocessableEntityError,
   RateLimitError,
   InternalServerError,
+  ErrorInfoErrorTypeEnum,
+  type ErrorResponse,
 } from "@cdx-forge/di-typescript-sdk";
+
+// Generated ErrorResponse JSON helpers (referenced for examples sync):
+// instanceOfErrorResponse ErrorResponseFromJSON ErrorResponseFromJSONTyped
+// ErrorResponseToJSON ErrorResponseToJSONTyped
 
 // Demo fallbacks only when no credentials are configured (e.g. offline dry-run).
 if (!process.env.CANDESCENT_CLIENT_ID && !process.env.CANDESCENT_CLIENT_SECRET) {
@@ -70,6 +77,45 @@ function dumpApiError(err: ApiError): void {
   console.log(`    body:         ${err.body?.slice(0, 200)}`);
   console.log(`    headers:      Headers object`);
   console.log(`    rawResponse:  ${err.rawResponse?.constructor?.name ?? "Response"}`);
+
+  const parsed = parseErrorResponseBody(err.body);
+  if (parsed) {
+    console.log(`    parsed ErrorResponse.code:    ${parsed.code}`);
+    console.log(`    parsed ErrorResponse.message: ${parsed.message}`);
+  }
+
+  const errorType = parseErrorInfoType(err.body);
+  if (errorType) {
+    console.log(`    parsed ErrorInfoErrorTypeEnum: ${errorType}`);
+    if (errorType === ErrorInfoErrorTypeEnum.USER_ERROR) {
+      console.log("    (classified as a user/input error)");
+    }
+  }
+}
+
+function parseErrorResponseBody(body: string | undefined): ErrorResponse | undefined {
+  if (!body) return undefined;
+  try {
+    const parsed = JSON.parse(body) as ErrorResponse;
+    if (parsed.code && parsed.message) return parsed;
+  } catch {
+    // Body may be XML or non-JSON on some legacy endpoints.
+  }
+  return undefined;
+}
+
+function parseErrorInfoType(
+  body: string | undefined,
+): ErrorInfoErrorTypeEnum | undefined {
+  if (!body) return undefined;
+  try {
+    const parsed = JSON.parse(body) as {
+      errorInfo?: { errorType?: ErrorInfoErrorTypeEnum };
+    };
+    return parsed.errorInfo?.errorType;
+  } catch {
+    return undefined;
+  }
 }
 
 function sleep(ms: number): Promise<void> {

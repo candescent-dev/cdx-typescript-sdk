@@ -1,4 +1,5 @@
 /**
+ * OpenAPI spec: v1.8.0
  * Alert preferences example (Postman "14. Alerts" steps 9–10):
  *   9. Get User Alert Preferences    — GET  /db-alerts-preferences/v1/alert-preferences
  *  10. Create User Alert Preferences — POST /db-alerts-preferences/v1/alert-preferences
@@ -17,6 +18,7 @@
 
 import {
   CandescentClient,
+  NotFoundError,
   type AlertPreferenceResource,
 } from "@cdx-forge/di-typescript-sdk";
 import { envSetStatus } from "./_helpers.ts";
@@ -29,8 +31,7 @@ if (!process.env.CANDESCENT_CLIENT_ID && !process.env.CANDESCENT_CLIENT_SECRET) 
 const HOST_USER_ID = process.env.CANDESCENT_HOST_USER_ID ?? "demo-host-user";
 const LOGIN_ID = process.env.CANDESCENT_LOGIN_ID;
 const INSTITUTION_ID = process.env.CANDESCENT_INSTITUTION_ID ?? "";
-const INSTITUTION_CUSTOMER_ID =
-  process.env.CANDESCENT_CUSTOMER_ID ?? "7226ec52252e4017b0ab01d9536d95be";
+const INSTITUTION_CUSTOMER_ID = process.env.CANDESCENT_CUSTOMER_ID ?? "";
 
 function pretty(label: string, obj: unknown): void {
   console.log("\n" + "-".repeat(72));
@@ -50,7 +51,9 @@ async function main(): Promise<void> {
 
   const listParams = {
     ...userIdParam,
-    institutionCustomerId: INSTITUTION_CUSTOMER_ID,
+    ...(INSTITUTION_CUSTOMER_ID
+      ? { institutionCustomerId: INSTITUTION_CUSTOMER_ID }
+      : {}),
   };
 
   // ── 9. Get User Alert Preferences ─────────────────────────────────────
@@ -59,40 +62,50 @@ async function main(): Promise<void> {
     const prefs = await client.userPreferences.list(listParams);
     pretty("User Alert Preferences", prefs);
   } catch (e: unknown) {
-    console.log(`  Failed: ${e}`);
+    if (e instanceof NotFoundError) {
+      console.log(
+        "  Skipped: no alert preferences found for this user in staging",
+      );
+    } else {
+      console.log(`  Failed: ${e}`);
+    }
   }
 
   // ── 10. Create User Alert Preferences ───────────────────────────────────
   console.log("\n=== Step 10: Create User Alert Preferences ===");
-  try {
-    const alertPreferenceResource: AlertPreferenceResource = {
-      additionalInfo: {},
-      alertOpted: true,
-      alertPreferenceAccountDetails: {
-        accountExternalId: "ctc-vd-a6a54172-755d-4c0b-b1a4-42f1bea73c1c",
-        accountId: "9MweppliRXyP-9G4Dzmfcz8-1Lnfbhi_W0kotSR9UnM",
-        cardNumber: "4471",
-      },
-      alertPreferenceDetails: {
-        alertPrefId: 0,
-        alertTypeName: "VISA-HOUSEHOLD_SPEND_ALERTS",
-        channelTypeName: "EMAIL",
-        externalId: "string",
-        institutionCustomerId: INSTITUTION_CUSTOMER_ID,
-        institutionId: INSTITUTION_ID,
-      },
-      allowCallback: true,
-      defaultPreferences: true,
-    };
+  if (!INSTITUTION_CUSTOMER_ID) {
+    console.log("  Skipping create — set CANDESCENT_CUSTOMER_ID");
+  } else {
+    try {
+      const alertPreferenceResource: AlertPreferenceResource = {
+        additionalInfo: {},
+        alertOpted: true,
+        alertPreferenceAccountDetails: {
+          accountExternalId: "ctc-vd-a6a54172-755d-4c0b-b1a4-42f1bea73c1c",
+          accountId: "9MweppliRXyP-9G4Dzmfcz8-1Lnfbhi_W0kotSR9UnM",
+          cardNumber: "4471",
+        },
+        alertPreferenceDetails: {
+          alertPrefId: 0,
+          alertTypeName: "VISA-HOUSEHOLD_SPEND_ALERTS",
+          channelTypeName: "EMAIL",
+          externalId: "string",
+          institutionCustomerId: INSTITUTION_CUSTOMER_ID,
+          institutionId: INSTITUTION_ID,
+        },
+        allowCallback: true,
+        defaultPreferences: true,
+      };
 
-    const result = await client.userPreferences.create({
-      alertPreferenceResource,
-      ...userIdParam,
-      institutionCustomerId: INSTITUTION_CUSTOMER_ID,
-    });
-    pretty("Created User Alert Preference", result);
-  } catch (e: unknown) {
-    console.log(`  Failed: ${e}`);
+      const result = await client.userPreferences.create({
+        alertPreferenceResource,
+        ...userIdParam,
+        institutionCustomerId: INSTITUTION_CUSTOMER_ID,
+      });
+      pretty("Created User Alert Preference", result);
+    } catch (e: unknown) {
+      console.log(`  Failed: ${e}`);
+    }
   }
 
   await client.close();

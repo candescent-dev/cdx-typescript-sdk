@@ -129,9 +129,10 @@ const TAG_GROUPS: Record<string, TagGroupInfo> = {
     "name": "mx",
     "displayName": "MX",
     "tags": [
-      "users",
-      "data",
-      "widgets"
+      "mx-platform",
+      "real-time",
+      "reporting",
+      "sso"
     ]
   }
 };
@@ -282,275 +283,142 @@ const TAGS: Record<string, TagInfo> = {
     "displayName": "Audience",
     "tagGroup": "customer-campaigns"
   },
-  "users": {
-    "name": "users",
-    "displayName": "Users",
+  "mx-platform": {
+    "name": "mx-platform",
+    "displayName": "Platform",
     "tagGroup": "mx"
   },
-  "data": {
-    "name": "data",
-    "displayName": "Data",
+  "real-time": {
+    "name": "real-time",
+    "displayName": "Real Time",
     "tagGroup": "mx"
   },
-  "widgets": {
-    "name": "widgets",
-    "displayName": "Widgets",
+  "reporting": {
+    "name": "reporting",
+    "displayName": "Reporting",
+    "tagGroup": "mx"
+  },
+  "sso": {
+    "name": "sso",
+    "displayName": "SSO",
     "tagGroup": "mx"
   }
 };
 
 const OPERATIONS: Record<string, OperationInfo> = {
-  "getUserListDetailsV1": {
-    "operationId": "getUserListDetailsV1",
-    "tagGroup": "customer-campaigns",
-    "tag": "audience",
-    "methodName": "getUserListDetails",
-    "httpMethod": "GET",
-    "path": "/v1/userlists",
-    "summary": "Get User List Details",
-    "params": [
-      {
-        "name": "userlistFileName",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      },
-      {
-        "name": "viewName",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      }
-    ],
-    "bodySchema": null,
-    "category": "audience",
-    "sdkAccessor": "audience",
-    "sdkMethod": "getUserListDetails"
-  },
-  "createUserListMetadataV1": {
-    "operationId": "createUserListMetadataV1",
-    "tagGroup": "customer-campaigns",
-    "tag": "audience",
-    "methodName": "createUserListMetadata",
+  "createAccessTokenV2": {
+    "operationId": "createAccessTokenV2",
+    "tagGroup": "authentication",
+    "tag": "oauth-v2",
+    "methodName": "createAccessToken",
     "httpMethod": "POST",
-    "path": "/v1/userlists",
-    "summary": "Create User List Metadata",
+    "path": "/oauth2/v1/token",
+    "summary": "Create OAuth Token (V2)",
     "params": [],
-    "bodySchema": {
-      "ref": "UserListsDTO"
-    },
-    "category": "audience",
-    "sdkAccessor": "audience",
-    "sdkMethod": "createUserListMetadata"
-  },
-  "uploadUserListFileV3": {
-    "operationId": "uploadUserListFileV3",
-    "tagGroup": "customer-campaigns",
-    "tag": "experience-groups",
-    "methodName": "uploadUserListFile",
-    "httpMethod": "PUT",
-    "path": "/v3/groups/{groupId}/participants",
-    "summary": "Upload Group Participants File",
-    "params": [
-      {
-        "name": "groupId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      }
-    ],
-    "bodySchema": {
-      "ref": "FileUpload"
-    },
-    "category": "experience-groups",
-    "sdkAccessor": "experienceGroups",
-    "sdkMethod": "uploadUserListFile"
-  },
-  "createExperienceGroupV3": {
-    "operationId": "createExperienceGroupV3",
-    "tagGroup": "customer-campaigns",
-    "tag": "experience-groups",
-    "methodName": "createExperienceGroup",
-    "httpMethod": "POST",
-    "path": "/v3/groups",
-    "summary": "Create Experience Group",
-    "params": [],
-    "bodySchema": {
-      "ref": "GroupBaseRequestDTO"
-    },
-    "category": "experience-groups",
-    "sdkAccessor": "experienceGroups",
-    "sdkMethod": "createExperienceGroup"
-  },
-  "listExperienceGroupsV3": {
-    "operationId": "listExperienceGroupsV3",
-    "tagGroup": "customer-campaigns",
-    "tag": "experience-groups",
-    "methodName": "listExperienceGroups",
-    "httpMethod": "GET",
-    "path": "/v3/groups",
-    "summary": "List Experience Groups",
-    "params": [
-      {
-        "name": "pageable",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      }
-    ],
     "bodySchema": null,
-    "category": "experience-groups",
-    "sdkAccessor": "experienceGroups",
-    "sdkMethod": "listExperienceGroups"
+    "category": "oauth-v2",
+    "sdkAccessor": "oauthV2",
+    "sdkMethod": "createAccessToken"
   },
-  "getJobErrorsV3": {
-    "operationId": "getJobErrorsV3",
-    "tagGroup": "customer-campaigns",
-    "tag": "jobs",
-    "methodName": "getJobErrors",
-    "httpMethod": "GET",
-    "path": "/v3/jobs/{jobId}/errors",
-    "summary": "Get Job Errors",
-    "params": [
-      {
-        "name": "jobId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      },
-      {
-        "name": "pageable",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      }
-    ],
-    "bodySchema": null,
-    "category": "jobs",
-    "sdkAccessor": "jobs",
-    "sdkMethod": "getJobErrors"
-  },
-  "getJobV3": {
-    "operationId": "getJobV3",
-    "tagGroup": "customer-campaigns",
-    "tag": "jobs",
-    "methodName": "getJob",
-    "httpMethod": "GET",
-    "path": "/v3/jobs/{jobId}",
-    "summary": "Get Job by ID",
-    "params": [
-      {
-        "name": "jobId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      }
-    ],
-    "bodySchema": null,
-    "category": "jobs",
-    "sdkAccessor": "jobs",
-    "sdkMethod": "getJob"
-  },
-  "listJobsV3": {
-    "operationId": "listJobsV3",
-    "tagGroup": "customer-campaigns",
-    "tag": "jobs",
-    "methodName": "listJobs",
-    "httpMethod": "GET",
-    "path": "/v3/jobs",
-    "summary": "List Jobs",
-    "params": [
-      {
-        "name": "pageable",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      },
-      {
-        "name": "groupId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      }
-    ],
-    "bodySchema": null,
-    "category": "jobs",
-    "sdkAccessor": "jobs",
-    "sdkMethod": "listJobs"
-  },
-  "deleteExperienceGroupV3": {
-    "operationId": "deleteExperienceGroupV3",
-    "tagGroup": "customer-campaigns",
-    "tag": "experience-groups",
-    "methodName": "deleteExperienceGroup",
+  "revokeAccessTokenV2": {
+    "operationId": "revokeAccessTokenV2",
+    "tagGroup": "authentication",
+    "tag": "oauth-v2",
+    "methodName": "revokeAccessToken",
     "httpMethod": "DELETE",
-    "path": "/v3/groups/{groupId}",
-    "summary": "Delete Experience Group",
+    "path": "/oauth2/v1/revoke",
+    "summary": "Revoke Access Token",
+    "params": [],
+    "bodySchema": null,
+    "category": "oauth-v2",
+    "sdkAccessor": "oauthV2",
+    "sdkMethod": "revokeAccessToken"
+  },
+  "generateAuthorizationCodeV1": {
+    "operationId": "generateAuthorizationCodeV1",
+    "tagGroup": "authentication",
+    "tag": "oauth-v2",
+    "methodName": "generateAuthorizationCode",
+    "httpMethod": "POST",
+    "path": "/v1/auth-code",
+    "summary": "Generate Authorization Code",
+    "params": [],
+    "bodySchema": null,
+    "category": "oauth-v2",
+    "sdkAccessor": "oauthV2",
+    "sdkMethod": "generateAuthorizationCode"
+  },
+  "authorizeClientV1": {
+    "operationId": "authorizeClientV1",
+    "tagGroup": "authentication",
+    "tag": "oauth-v2",
+    "methodName": "authorizeClient",
+    "httpMethod": "POST",
+    "path": "/v1/client-authorization",
+    "summary": "Authorize Client",
+    "params": [],
+    "bodySchema": null,
+    "category": "oauth-v2",
+    "sdkAccessor": "oauthV2",
+    "sdkMethod": "authorizeClient"
+  },
+  "createAccessTokenV1": {
+    "operationId": "createAccessTokenV1",
+    "tagGroup": "authentication",
+    "tag": "oauth-v1",
+    "methodName": "createAccessToken",
+    "httpMethod": "POST",
+    "path": "/v1/oauth/token",
+    "summary": "Create OAuth Token (V1)",
     "params": [
       {
-        "name": "groupId",
-        "in": "path",
+        "name": "di_tid",
+        "in": "header",
         "required": true,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
         "description": ""
+      },
+      {
+        "name": "di_fiid",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the financial institution."
       }
     ],
     "bodySchema": null,
-    "category": "experience-groups",
-    "sdkAccessor": "experienceGroups",
-    "sdkMethod": "deleteExperienceGroup"
+    "category": "oauth-v1",
+    "sdkAccessor": "oauthV1",
+    "sdkMethod": "createAccessToken"
   },
-  "updateExperienceGroupV3": {
-    "operationId": "updateExperienceGroupV3",
-    "tagGroup": "customer-campaigns",
-    "tag": "experience-groups",
-    "methodName": "updateExperienceGroup",
-    "httpMethod": "PUT",
-    "path": "/v3/groups/{groupId}",
-    "summary": "Update Experience Group",
+  "registerCustomerV4": {
+    "operationId": "registerCustomerV4",
+    "tagGroup": "customer-management",
+    "tag": "registration-and-access",
+    "methodName": "register",
+    "httpMethod": "POST",
+    "path": "/registration/v4/fis/{di_fiid}/fiCustomers",
+    "summary": "Register New Customer",
     "params": [
       {
-        "name": "groupId",
+        "name": "di_fiid",
         "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The financial institution from which the registration API is called. The scope of the Standard OAuth token will be restricted to this Financial Institution ID."
+      },
+      {
+        "name": "di_tid",
+        "in": "header",
         "required": true,
         "conditionallyRequired": false,
         "conditionalReason": null,
@@ -560,30 +428,40 @@ const OPERATIONS: Record<string, OperationInfo> = {
       }
     ],
     "bodySchema": {
-      "ref": "GroupBaseRequestDTO"
+      "ref": "RegisterCustomerRequest"
     },
-    "category": "experience-groups",
-    "sdkAccessor": "experienceGroups",
-    "sdkMethod": "updateExperienceGroup"
+    "category": "registration-and-access",
+    "sdkAccessor": "registrationAndAccess",
+    "sdkMethod": "register"
   },
-  "getInstitutionUserV1": {
-    "operationId": "getInstitutionUserV1",
+  "getCustomerInformation": {
+    "operationId": "getCustomerInformation",
     "tagGroup": "customer-management",
     "tag": "profile-and-status",
-    "methodName": "getInstitutionUser",
+    "methodName": "getInformation",
     "httpMethod": "GET",
-    "path": "/v1/institution-users/{institutionUserId}",
-    "summary": "Get Institution User by ID",
+    "path": "/v1/customers/{customerId}",
+    "summary": "Get Customer Profile",
     "params": [
       {
-        "name": "institutionUserId",
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "customerId",
         "in": "path",
         "required": true,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Unique user id"
+        "description": "Unique identifier of the financial institution's customer"
       },
       {
         "name": "userIdType",
@@ -593,7 +471,533 @@ const OPERATIONS: Record<string, OperationInfo> = {
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Specifies the format of the user identifier provided in the path. Supported values: - INSTITUTION_USER_ID - HOST_USER_ID - LOGIN_ID - CUSTOMER_ID",
+        "description": "Specifies the format of the customerId provided in the path. Supported values: - `CUSTOMER_ID` - Unique customer identifier - `LOGIN_ID` - Customer’s login identifier",
+        "enum": [
+          "CUSTOMER_ID",
+          "LOGIN_ID"
+        ]
+      }
+    ],
+    "bodySchema": null,
+    "category": "profile-and-status",
+    "sdkAccessor": "profileAndStatus",
+    "sdkMethod": "getInformation"
+  },
+  "getEstatementsReport": {
+    "operationId": "getEstatementsReport",
+    "tagGroup": "documents-and-preferences",
+    "tag": "electronic-statements",
+    "methodName": "getEstatementsReport",
+    "httpMethod": "POST",
+    "path": "/v1/reports/e-statements",
+    "summary": "Fetch Opt-in Data",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      }
+    ],
+    "bodySchema": {
+      "ref": "EStatementReportRequest"
+    },
+    "category": "electronic-statements",
+    "sdkAccessor": "electronicStatements",
+    "sdkMethod": "getEstatementsReport"
+  },
+  "getCustomerContactMethods": {
+    "operationId": "getCustomerContactMethods",
+    "tagGroup": "customer-management",
+    "tag": "contact-info",
+    "methodName": "getContactMethods",
+    "httpMethod": "GET",
+    "path": "/v1/customers/{customerId}/contact-methods",
+    "summary": "Fetch Contact Methods",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "customerId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of financial institution customer"
+      },
+      {
+        "name": "userIdType",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of user id type",
+        "enum": [
+          "CUSTOMER_ID",
+          "LOGIN_ID"
+        ]
+      }
+    ],
+    "bodySchema": null,
+    "category": "contact-info",
+    "sdkAccessor": "contactInfo",
+    "sdkMethod": "getContactMethods"
+  },
+  "resetPassword": {
+    "operationId": "resetPassword",
+    "tagGroup": "customer-management",
+    "tag": "registration-and-access",
+    "methodName": "resetPassword",
+    "httpMethod": "PUT",
+    "path": "/v1/customers/{customerId}:reset-password",
+    "summary": "Send One-time Passcode",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "customerId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of financial institution customer"
+      }
+    ],
+    "bodySchema": {
+      "ref": "ResetPasswordRequest"
+    },
+    "category": "registration-and-access",
+    "sdkAccessor": "registrationAndAccess",
+    "sdkMethod": "resetPassword"
+  },
+  "unlockUser": {
+    "operationId": "unlockUser",
+    "tagGroup": "customer-management",
+    "tag": "registration-and-access",
+    "methodName": "unlockUser",
+    "httpMethod": "PUT",
+    "path": "/v1/customers/{customerId}:unlock-user",
+    "summary": "Unlock Specified User",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "customerId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of financial institution customer"
+      }
+    ],
+    "bodySchema": null,
+    "category": "registration-and-access",
+    "sdkAccessor": "registrationAndAccess",
+    "sdkMethod": "unlockUser"
+  },
+  "updateContactInfo": {
+    "operationId": "updateContactInfo",
+    "tagGroup": "customer-management",
+    "tag": "contact-info",
+    "methodName": "updateContactInfo",
+    "httpMethod": "PUT",
+    "path": "/v1/customers/{customerId}:contact-info",
+    "summary": "Update Contact Info",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "customerId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "It can be a customer Id or login Id of the financial intitution customer"
+      }
+    ],
+    "bodySchema": {
+      "ref": "ContactInfo"
+    },
+    "category": "contact-info",
+    "sdkAccessor": "contactInfo",
+    "sdkMethod": "updateContactInfo"
+  },
+  "getDisclosuresByAccountId": {
+    "operationId": "getDisclosuresByAccountId",
+    "tagGroup": "documents-and-preferences",
+    "tag": "electronic-statements",
+    "methodName": "getDisclosuresByAccount",
+    "httpMethod": "GET",
+    "path": "/v1/e-statements/{accountId}/disclosures",
+    "summary": "Fetch Disclosure Information",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      },
+      {
+        "name": "accountId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of financial institution customer account"
+      }
+    ],
+    "bodySchema": null,
+    "category": "electronic-statements",
+    "sdkAccessor": "electronicStatements",
+    "sdkMethod": "getDisclosuresByAccount"
+  },
+  "updateStatementDeliveryPreference": {
+    "operationId": "updateStatementDeliveryPreference",
+    "tagGroup": "documents-and-preferences",
+    "tag": "electronic-statements",
+    "methodName": "updateStatementDeliveryPreference",
+    "httpMethod": "PUT",
+    "path": "/v1/e-statements/preference",
+    "summary": "Update Account Electronic Statement Preferences",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      }
+    ],
+    "bodySchema": {
+      "ref": "EStatementRequest"
+    },
+    "category": "electronic-statements",
+    "sdkAccessor": "electronicStatements",
+    "sdkMethod": "updateStatementDeliveryPreference"
+  },
+  "updateUserEStatementPreferencesV2": {
+    "operationId": "updateUserEStatementPreferencesV2",
+    "tagGroup": "documents-and-preferences",
+    "tag": "electronic-statements",
+    "methodName": "updateEStatementPreferences",
+    "httpMethod": "PUT",
+    "path": "/v2/e-statements/user/preferences",
+    "summary": "Update User Electronic Statement Preferences",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      }
+    ],
+    "bodySchema": {
+      "ref": "EStatementPreferencesRequest"
+    },
+    "category": "electronic-statements",
+    "sdkAccessor": "electronicStatements",
+    "sdkMethod": "updateEStatementPreferences"
+  },
+  "getInstitutionUserV1": {
+    "operationId": "getInstitutionUserV1",
+    "tagGroup": "customer-management",
+    "tag": "profile-and-status",
+    "methodName": "getInstitutionUser",
+    "httpMethod": "GET",
+    "path": "/v1/institution-users/{institutionUserId}",
+    "summary": "Retrieve Institution User (V1)",
+    "params": [
+      {
+        "name": "institutionUserId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The identifier of the user to retrieve. Depending on `userIdType`, this may be an institution user ID, host user ID (member number), login ID, legacy user GUID, or authentication user ID (`authId`). When the caller completes an OpenID Connect (OIDC) authorization code flow, the authenticated user's ID is included in the access token. In this case, use `GET /v1/institution-users` (without a path parameter) to retrieve the current user's profile instead of providing this value."
+      },
+      {
+        "name": "userIdType",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Set this parameter to match the identifier type provided in `institutionUserId`. The default value is `INSTITUTION_USER_ID`. Supported values: - `INSTITUTION_USER_ID` — Candescent institution user identifier - `HOST_USER_ID` — Host system member number (retail users only; not applicable to business banking users) - `LOGIN_ID` — User login identifier - `LEGACY_USER_GUID` — Legacy product user GUID (legacy customer identifier) - `USER_ID` — Authentication user identifier (`authId`)",
+        "default": "INSTITUTION_USER_ID",
+        "enum": [
+          "INSTITUTION_USER_ID",
+          "HOST_USER_ID",
+          "LOGIN_ID",
+          "LEGACY_USER_GUID",
+          "USER_ID"
+        ]
+      },
+      {
+        "name": "$expand",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "OData `$expand` expression provided as a single string. Specify the navigation properties to include in the response using a comma-separated list. Supported segments include `contactMethods`, `postalAddresses`, and `subUsers`. `postalAddress` is also accepted as an alias for `postalAddresses`. `subUsers` is not supported for business banking users. Optional `$filter` clauses are supported on each `$expand` segment using OData syntax: `segmentName($filter=property eq value)`. Multiple segments can be combined using commas. String values must be enclosed in single quotes (for example, `'VOICE'`). Boolean values must use `true` or `false`. Multiple conditions can be combined using `and`, for example: `(validated eq true) and (protocol eq 'VOICE')`. **Supported filter properties by segment:** - `contactMethods` — `id`, `protocol`, `activated`, `enrolledDateTime`, `telephoneCountryCode`, `contactInfo`, `validated`, `host`, `primary`, `contactMethodType` - `postalAddresses` / `postalAddress` — `id`, `streetAddress1`, `streetAddress2`, `streetAddress3`, `city`, `state`, `postalCode`, `country`, `primary`, `postalAddressType` - `subUsers` — `institutionUserId`, `institutionId`, `institutionUserRole`, `institutionUserType`, `userId`, `userName`, `lastName`, `firstName`, `middleName`, `email`, `birthDate` **Filter expression examples:** - `contactMethods($filter=validated eq true)` - `contactMethods($filter=host eq true)` - `contactMethods($filter=(validated eq true) and (protocol eq 'VOICE'))` - `postalAddresses($filter=state eq 'CA')` - `subUsers($filter=lastName eq 'Taylor')` - `contactMethods($filter=host eq true),postalAddresses($filter=state eq 'CA')`"
+      },
+      {
+        "name": "retrieveBillPayCredentials",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "boolean",
+        "description": "When set to `true`, includes bill pay login credentials in the response. This parameter is intended only for the OFX (Open Financial Exchange) bill pay integration service and requires the `institution-users-billpay:read` scope. Leave this parameter as `false` (default) for standard profile requests.",
+        "default": "false"
+      }
+    ],
+    "bodySchema": null,
+    "category": "profile-and-status",
+    "sdkAccessor": "profileAndStatus",
+    "sdkMethod": "getInstitutionUser"
+  },
+  "getInstitutionUserV2": {
+    "operationId": "getInstitutionUserV2",
+    "tagGroup": "customer-management",
+    "tag": "profile-and-status",
+    "methodName": "getInstitutionUser",
+    "httpMethod": "GET",
+    "path": "/v2/institution-users/{institutionUserId}",
+    "summary": "Retrieve Institution User (V2)",
+    "params": [
+      {
+        "name": "institutionUserId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The identifier of the user to retrieve. Depending on `userIdType`, this may be an institution user ID, host user ID (member number), login ID, legacy user GUID, or authentication user ID (`authId`)."
+      },
+      {
+        "name": "userIdType",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Set this parameter to match the identifier type provided in `institutionUserId`. The default value is `INSTITUTION_USER_ID`. Supported values: - `INSTITUTION_USER_ID` — Candescent institution user identifier - `HOST_USER_ID` — Host system member number (retail users only; not applicable to business banking users) - `LOGIN_ID` — User login identifier - `LEGACY_USER_GUID` — Legacy product user GUID (legacy customer identifier) - `USER_ID` — Authentication user identifier (`authId`)",
+        "default": "INSTITUTION_USER_ID",
+        "enum": [
+          "INSTITUTION_USER_ID",
+          "HOST_USER_ID",
+          "LOGIN_ID",
+          "LEGACY_USER_GUID",
+          "USER_ID"
+        ]
+      },
+      {
+        "name": "$expand",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "OData `$expand` expression provided as a single string. Specify the navigation properties to include in the response using a comma-separated list. Supported segments include `contactMethods`, `postalAddresses`, `subUsers`, and `identificationDocuments`. `postalAddress` is also accepted as an alias for `postalAddresses`. `subUsers` is not supported for business banking users. Expanding `identificationDocuments` requires the `institution-users:read_pii` scope. Optional `$filter` clauses are supported on each `$expand` segment using OData syntax: `segmentName($filter=property eq value)`. Multiple segments can be combined using commas. String values must be enclosed in single quotes (for example, `'VOICE'`). Boolean values must use `true` or `false`. Multiple conditions can be combined using `and`, for example: `(validated eq true) and (protocol eq 'VOICE')`. **Supported filter properties by segment:** - `contactMethods` — `id`, `protocol`, `activated`, `enrolledDateTime`, `telephoneCountryCode`, `contactInfo`, `validated`, `host`, `primary`, `contactMethodType` - `postalAddresses` / `postalAddress` — `id`, `streetAddress1`, `streetAddress2`, `streetAddress3`, `city`, `state`, `postalCode`, `country`, `primary`, `postalAddressType` - `subUsers` — `institutionUserId`, `institutionId`, `institutionUserRole`, `institutionUserType`, `userId`, `userName`, `lastName`, `firstName`, `middleName`, `email`, `birthDate` - `identificationDocuments` — `id`, `maskedId`, `issuerState`, `issuerCountry`, `issuedDate`, `expiryDate`, `identificationDocumentType` **Filter expression examples:** - `contactMethods($filter=validated eq true)` - `contactMethods($filter=host eq true)` - `contactMethods($filter=(validated eq true) and (protocol eq 'VOICE'))` - `postalAddresses($filter=state eq 'CA')` - `subUsers($filter=lastName eq 'Taylor')` - `identificationDocuments($filter=identificationDocumentType eq 'SSN')` - `contactMethods($filter=host eq true),postalAddresses($filter=state eq 'CA')` - `contactMethods($filter=host eq true),identificationDocuments($filter=identificationDocumentType eq 'SSN')`"
+      }
+    ],
+    "bodySchema": null,
+    "category": "profile-and-status",
+    "sdkAccessor": "profileAndStatus",
+    "sdkMethod": "getInstitutionUser"
+  },
+  "getUserStatusV1": {
+    "operationId": "getUserStatusV1",
+    "tagGroup": "customer-management",
+    "tag": "profile-and-status",
+    "methodName": "getUserStatus",
+    "httpMethod": "GET",
+    "path": "/v1/user-status/{institutionUserId}",
+    "summary": "Retrieve User Status",
+    "params": [
+      {
+        "name": "institutionUserId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The identifier of the user to retrieve. Depending on `userIdType`, this may be an institution user ID, host user ID (member number), login ID, or customer ID (`CUSTOMER_ID`)."
+      },
+      {
+        "name": "userIdType",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Set this parameter to match the identifier type provided in `institutionUserId`. Supported values: - `INSTITUTION_USER_ID` — Candescent institution user identifier - `HOST_USER_ID` — Host system member number (retail users only; not applicable to business banking users) - `LOGIN_ID` — User login identifier - `CUSTOMER_ID` — Legacy product user GUID (legacy customer identifier)",
         "enum": [
           "INSTITUTION_USER_ID",
           "HOST_USER_ID",
@@ -605,132 +1009,286 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "bodySchema": null,
     "category": "profile-and-status",
     "sdkAccessor": "profileAndStatus",
-    "sdkMethod": "getInstitutionUser"
+    "sdkMethod": "getUserStatus"
   },
-  "listAlertHistoryV1": {
-    "operationId": "listAlertHistoryV1",
-    "tagGroup": "alerts-and-notifications",
-    "tag": "history-and-events",
-    "methodName": "listHistory",
+  "getCustomerV2": {
+    "operationId": "getCustomerV2",
+    "tagGroup": "customer-management",
+    "tag": "profile-and-status",
+    "methodName": "getCustomer",
     "httpMethod": "GET",
-    "path": "/v1/alert-history",
-    "summary": "List Alert History",
+    "path": "/bankingservices/v2/fis/{fiId}/fiCustomers/{fiCustomerId}",
+    "summary": "Get Profile Information",
     "params": [
       {
-        "name": "accountIds",
-        "in": "query",
+        "name": "di_tid",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "Date",
+        "in": "header",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
-        "type": "array",
-        "description": "accountIds"
+        "type": "string",
+        "description": "The date and time that the message was sent. The expected format is UTC, e.g., `1994-11-05T13:15:30Z`."
       },
       {
-        "name": "alertTypeNames",
-        "in": "query",
+        "name": "originating_ip",
+        "in": "header",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
-        "type": "array",
-        "description": "alertTypeNames"
+        "type": "string",
+        "description": "The IP address of the device making the request for authentication. If not provided, the IP address logged will be extracted from the HTTP request. **Note:** This should be the originating device, rather than the client making the request (e.g., if a mobile device is used, the IP address should be that of the mobile device, rather than a back-end service).",
+        "default": " "
       },
       {
-        "name": "emailStatus",
-        "in": "query",
+        "name": "user-agent",
+        "in": "header",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
-        "type": "array",
-        "description": "emailStatus",
-        "enum": [
-          "SUCCESS",
-          "FAILURE",
-          "IN_PROCESS"
-        ]
+        "type": "string",
+        "description": "Identifies the application and the platform making the request. The expected format is `{Appname}/{Appversion}[/{DeviceID}][;{Platform User-Agent}]`.",
+        "default": " "
       },
       {
-        "name": "endDate",
+        "name": "offering_id",
+        "in": "header",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Uniquely identifies the name of the client app making the request. When not provided, this is derived based on a property held against the application within Apigee.",
+        "default": " "
+      },
+      {
+        "name": "fiId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "the ID assigned to the financial institution."
+      },
+      {
+        "name": "fiCustomerId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "the ID for the requested customer. This may be specified with various values, depending on the fiCustomerIDType parameter. The default is to send the internal ID."
+      },
+      {
+        "name": "Cache-Control",
+        "in": "header",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Optional. Valid value is no-cache. If the caller includes this header value, CBS will empty the cache for the user (regardless of its age) and go to the database to get a fresh copy of the data.",
+        "default": " "
+      },
+      {
+        "name": "fiCustomerIdType",
         "in": "query",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "endDate"
+        "description": "Optional. Valid values are GUID (default, internal ID), MEMNUMBER, LOGINID, and HOSTID. If not specified, the value for fiCustomers in the URL must the be the internal GUID. If the value is MEMNUMBER, the value for fiCustomers in the URL must be the ID value known to the financial institution's core system. If the value is LOGINID the value is the customer's digital banking login ID.",
+        "default": "Internal ID"
       },
       {
-        "name": "eventIds",
+        "name": "operation",
         "in": "query",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
-        "type": "array",
-        "description": "eventIds"
-      },
+        "type": "string",
+        "description": "Optional. Supported values are getPFMUser."
+      }
+    ],
+    "bodySchema": null,
+    "category": "profile-and-status",
+    "sdkAccessor": "profileAndStatus",
+    "sdkMethod": "getCustomer"
+  },
+  "listAccountsV1": {
+    "operationId": "listAccountsV1",
+    "tagGroup": "core-banking",
+    "tag": "accounts",
+    "methodName": "list",
+    "httpMethod": "GET",
+    "path": "/v1/accounts",
+    "summary": "List Accounts",
+    "params": [
       {
-        "name": "id",
+        "name": "hostUserId",
         "in": "query",
         "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "integer",
-        "description": "id",
-        "format": "int64"
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
       },
       {
-        "name": "pushStatus",
+        "name": "loginId",
         "in": "query",
         "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "array",
-        "description": "pushStatus",
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      },
+      {
+        "name": "institutionCustomerId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "Business Banking user with multiple institution customers (locations) when not using\ngrouped paging\n",
+        "mutuallyExclusiveWith": [
+          "$apply",
+          "$skipGroups",
+          "$topGroups"
+        ],
+        "type": "string",
+        "description": "Identifies the institution customer (business location) whose accounts should be returned. This parameter is applicable to Business Banking users with access to multiple locations. When provided, results are limited to accounts associated with the specified institution customer."
+      },
+      {
+        "name": "$apply",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "Business Banking user with multiple institution customers when `institutionCustomerId`\nis omitted; requires `$skipGroups` and `$topGroups` on the same request\n",
+        "mutuallyExclusiveWith": [
+          "institutionCustomerId"
+        ],
+        "type": "string",
+        "description": "Groups account results by institution customer for Business Banking users with multiple locations. Only `groupBy(customer)` is supported. When used, both `$skipGroups` and `$topGroups` are required to enable location‑level paging.",
         "enum": [
-          "SUCCESS",
-          "FAILURE",
-          "IN_PROCESS"
+          "groupBy(customer)"
         ]
       },
       {
-        "name": "readFlag",
+        "name": "$skipGroups",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "Business Banking user with multiple institution customers when `institutionCustomerId`\nis omitted; requires `$apply=groupBy(customer)` and `$topGroups` on the same request\n",
+        "mutuallyExclusiveWith": [
+          "institutionCustomerId"
+        ],
+        "type": "integer",
+        "description": "Group‑level offset for Business Banking location paging. Indicates how many institution‑customer groups to skip before returning results. Must be used with `$apply=groupBy(customer)` and `$topGroups`. Valid values range from 0 to the total number of locations minus one.",
+        "format": "int32"
+      },
+      {
+        "name": "$topGroups",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "Business Banking user with multiple institution customers when `institutionCustomerId`\nis omitted; requires `$apply=groupBy(customer)` and `$skipGroups` on the same request\n",
+        "mutuallyExclusiveWith": [
+          "institutionCustomerId"
+        ],
+        "type": "integer",
+        "description": "Specifies the maximum number of institution‑customer groups (business locations) to return in the response when grouped paging is enabled. This parameter is used only with `$apply=groupBy(customer)` and must be provided together with `$skipGroups`. Currently, only a value of `1` is supported.",
+        "format": "int32"
+      },
+      {
+        "name": "viewName",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "- **Omit** `viewName`: return all fields in **`viewname.external`**. Default: `id`, `institutionUserId`, `institutionCustomerId`, `institutionId`, `description`, `accountNumber`, `nickName`, `type`, `category`, `currentBalance`, `availableBalance`, `status`, `allowedActions`, `routingNumber`, `interestRate`, `interestYearToDate`, `micrNumber`, `maturityDate`, `term`, `escrowBalance`, `currentPrincipalBalance`, `nextPaymentAmount`, `nextPaymentDate`, `payOffAmount`, `calculatedPayOffAmount`, `minimumPayment`, `lineOfCreditLimit`, `loanOriginationDate`, `pastPrincipalDueDate`, `lastPrincipalPaymentAmount`, `originalLoanAmount`, `tpvReference`, `lastStatementBalance`, `primaryHolderName`. - **`s`** (**small**): **`viewname.small`** ∩ **`viewname.external`**. Default: `id`, `institutionUserId`, `institutionCustomerId`, `institutionId`, `description`, `accountNumber`, `type`, `category`, `currentBalance`, `availableBalance`, `lastStatementBalance`, `status`, `allowedActions`, `routingNumber`, `maturityDate`, `nextPaymentAmount`, `nextPaymentDate`, `payOffAmount`, `calculatedPayOffAmount`, `tpvReference`. - **`m`** (**medium**): Return only fields that are listed in **`viewname.external`** *and* in **`viewname.small`** ∪ **`viewname.medium`** (the service merges medium with small, then keeps the intersection with external). **Default:** same field set as **Omit** above, **minus** **`micrNumber`**. **`micrNumber`** is partner-allowed in **`viewname.external`** but is **not** present in the default **`viewname.small`** or **`viewname.medium`** lists, so it never appears when `viewName=m`. Field visibility remains subject to OAuth scopes and masking rules.",
+        "enum": [
+          "s",
+          "m"
+        ]
+      },
+      {
+        "name": "crossAccount",
         "in": "query",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "boolean",
-        "description": "readFlag"
+        "description": "Controls whether cross‑user (joint or cross‑member) accounts are retrieved. When `true` (default), the service may perform additional lookups to include cross‑user accounts the authenticated user is entitled to. When `false`, the service skips the extra lookup to reduce processing time; however, cross‑user accounts may still appear if they are returned by the primary account request.",
+        "default": "true"
       },
       {
-        "name": "smsStatus",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "array",
-        "description": "smsStatus",
-        "enum": [
-          "SUCCESS",
-          "FAILURE",
-          "IN_PROCESS"
-        ]
-      },
-      {
-        "name": "startDate",
+        "name": "$filter",
         "in": "query",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "startDate"
+        "description": "OData `$filter` expression to narrow the account list. Supported operators include `eq`, `ne`, `gt`, `ge`, `lt`, `le`, `and`, `or`, `contains`, `tolower`, and `toupper`. String values must be enclosed in single quotes (for example, `'DEPOSIT'`). Multiple conditions can be combined using `and` or `or`. **Supported filter properties:** - `id` — account identifier - `name` — account nickname (corresponds to `nickName` in the response) - `accountNumber` — display account number - `category` — account category; see `AccountCategory` schema for allowed values - `type` — account type; see `DIAccountType` schema for allowed values **Examples:** - `category eq 'DEPOSIT'` - `type eq 'CHECKING'` - `name eq 'Business Checking'` - `(category eq 'DEPOSIT') and (type eq 'CHECKING')` Invalid filters return a validation error (for example **ACC_00005**)."
+      },
+      {
+        "name": "additionalFields",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "boolean",
+        "description": "Flag to include additional account metadata. When `true`, the response may include an `additionalInfo` map with supplemental fields not returned by default. Availability of these fields depends on client type, entitlements, and request context.",
+        "default": "false"
+      }
+    ],
+    "bodySchema": null,
+    "category": "accounts",
+    "sdkAccessor": "accounts",
+    "sdkMethod": "list"
+  },
+  "getAccountByIdV1": {
+    "operationId": "getAccountByIdV1",
+    "tagGroup": "core-banking",
+    "tag": "accounts",
+    "methodName": "getAccountById",
+    "httpMethod": "GET",
+    "path": "/v1/accounts/{accountId}",
+    "summary": "Get Account by ID",
+    "params": [
+      {
+        "name": "accountId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The unique identifier for the account."
       },
       {
         "name": "hostUserId",
@@ -758,65 +1316,1488 @@ const OPERATIONS: Record<string, OperationInfo> = {
       },
       {
         "name": "institutionCustomerId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Identifies the institution customer (business location) whose accounts should be returned. This parameter is applicable to Business Banking users with access to multiple locations. When provided, results are limited to accounts associated with the specified institution customer."
+      },
+      {
+        "name": "viewName",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "- **Omit** `viewName`: return all fields in **`viewname.external`**. Default: `id`, `institutionUserId`, `institutionCustomerId`, `institutionId`, `description`, `accountNumber`, `nickName`, `type`, `category`, `currentBalance`, `availableBalance`, `status`, `allowedActions`, `routingNumber`, `interestRate`, `interestYearToDate`, `micrNumber`, `maturityDate`, `term`, `escrowBalance`, `currentPrincipalBalance`, `nextPaymentAmount`, `nextPaymentDate`, `payOffAmount`, `calculatedPayOffAmount`, `minimumPayment`, `lineOfCreditLimit`, `loanOriginationDate`, `pastPrincipalDueDate`, `lastPrincipalPaymentAmount`, `originalLoanAmount`, `tpvReference`, `lastStatementBalance`, `primaryHolderName`. - **`s`** (**small**): **`viewname.small`** ∩ **`viewname.external`**. Default: `id`, `institutionUserId`, `institutionCustomerId`, `institutionId`, `description`, `accountNumber`, `type`, `category`, `currentBalance`, `availableBalance`, `lastStatementBalance`, `status`, `allowedActions`, `routingNumber`, `maturityDate`, `nextPaymentAmount`, `nextPaymentDate`, `payOffAmount`, `calculatedPayOffAmount`, `tpvReference`. - **`m`** (**medium**): Return only fields that are listed in **`viewname.external`** *and* in **`viewname.small`** ∪ **`viewname.medium`** (the service merges medium with small, then keeps the intersection with external). **Default:** same field set as **Omit** above, **minus** **`micrNumber`**. **`micrNumber`** is partner-allowed in **`viewname.external`** but is **not** present in the default **`viewname.small`** or **`viewname.medium`** lists, so it never appears when `viewName=m`. Field visibility remains subject to OAuth scopes and masking rules.",
+        "enum": [
+          "s",
+          "m"
+        ]
+      },
+      {
+        "name": "crossAccount",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "boolean",
+        "description": "Controls whether cross‑user (joint or cross‑member) accounts are retrieved. When `true` (default), the service may perform additional lookups to include cross‑user accounts the authenticated user is entitled to. When `false`, the service skips the extra lookup to reduce processing time; however, cross‑user accounts may still appear if they are returned by the primary account request.",
+        "default": "true"
+      },
+      {
+        "name": "additionalFields",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "boolean",
+        "description": "Flag to include additional account metadata. When `true`, the response may include an `additionalInfo` map with supplemental fields not returned by default. Availability of these fields depends on client type, entitlements, and request context.",
+        "default": "false"
+      }
+    ],
+    "bodySchema": null,
+    "category": "accounts",
+    "sdkAccessor": "accounts",
+    "sdkMethod": "getAccountById"
+  },
+  "getCustomerAccountsTransactionsV1": {
+    "operationId": "getCustomerAccountsTransactionsV1",
+    "tagGroup": "core-banking",
+    "tag": "accounts",
+    "methodName": "getCustomerAccountsTransactions",
+    "httpMethod": "GET",
+    "path": "/v1/customers/{customerId}:accounts",
+    "summary": "Retrieve Customer Accounts with Transactions",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "customerId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier for the institution customer associated with the financial institution."
+      },
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      }
+    ],
+    "bodySchema": null,
+    "category": "accounts",
+    "sdkAccessor": "accounts",
+    "sdkMethod": "getCustomerAccountsTransactions"
+  },
+  "listAccountsLegacyV2": {
+    "operationId": "listAccountsLegacyV2",
+    "tagGroup": "core-banking",
+    "tag": "accounts",
+    "methodName": "listAccountsLegacy",
+    "httpMethod": "GET",
+    "path": "/bankingservices/v2/fis/{di_fiid}/fiCustomers/{di_ficustomer}/accounts",
+    "summary": "List Accounts (Legacy)",
+    "params": [
+      {
+        "name": "di_tid",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "intuit_IFS_userType",
         "in": "header",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "institutionCustomerId"
+        "description": "Specifies the user role for the request. Required for retail sub-users (ENTITLED) and all business users (PRIMARY_ADMIN, SECONDARY_ADMIN, BUSINESS_USER). When set to ENTITLED, the intuit_authid and intuit_ifs_onbehalfofuser headers are required. When set to SECONDARY_ADMIN or BUSINESS_USER, the intuit_authid header is required.",
+        "enum": [
+          "ENTITLED",
+          "PRIMARY_ADMIN",
+          "SECONDARY_ADMIN",
+          "BUSINESS_USER"
+        ]
+      },
+      {
+        "name": "intuit_authid",
+        "in": "header",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier for the authenticated institutional user associated with the account. Required when intuit_IFS_userType is ENTITLED (retail sub-user), SECONDARY_ADMIN, or BUSINESS_USER. Optional for PRIMARY_ADMIN."
+      },
+      {
+        "name": "intuit_IFS_onBehalfOfUser",
+        "in": "header",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Identifier of the primary retail user (member number) on whose behalf a sub-user is making the request. Only applicable for retail sub-user requests (intuit_IFS_userType is ENTITLED)."
+      },
+      {
+        "name": "di_fiid",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Identifier of the financial institution to which the account belongs."
+      },
+      {
+        "name": "di_ficustomer",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the customer associated with the account. For retail users, this is the legacy GUID. For business users, this is the institution customer ID (business location)."
+      },
+      {
+        "name": "getCrossAccts",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "boolean",
+        "description": "Indicates whether account data for related users should be included in the account retrieval response. When set to true and supported by the financial institution’s configuration, any related-user accounts not returned by default are retrieved and combined with the primary user’s accounts in a single response.",
+        "default": "false"
+      },
+      {
+        "name": "getExportAcctNum",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "boolean",
+        "description": "Indicates whether an export-formatted account number should be included in the response. When set to true and supported by the financial institution’s configuration, each account includes an exportAccountNumber field suitable for use with financial software such as Quicken or QuickBooks.",
+        "default": "false"
+      },
+      {
+        "name": "validateLocationStatus",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "boolean",
+        "description": "Supported only for Business Banking. When set to true and supported by the financial institution’s configuration, the business TIN is validated with the host system prior to fetching account data.",
+        "default": "false"
       }
     ],
     "bodySchema": null,
-    "category": "history-and-events",
-    "sdkAccessor": "historyAndEvents",
-    "sdkMethod": "listHistory"
+    "category": "accounts",
+    "sdkAccessor": "accounts",
+    "sdkMethod": "listAccountsLegacy"
   },
-  "getAlertHistoryContentV1": {
-    "operationId": "getAlertHistoryContentV1",
-    "tagGroup": "alerts-and-notifications",
-    "tag": "history-and-events",
-    "methodName": "getHistoryContent",
+  "listAccountTransactionsV1": {
+    "operationId": "listAccountTransactionsV1",
+    "tagGroup": "core-banking",
+    "tag": "transactions",
+    "methodName": "listAccountTransactions",
     "httpMethod": "GET",
-    "path": "/v1/alert-history-content",
-    "summary": "Get Alert History",
+    "path": "/v1/transactions",
+    "summary": "List Account Transactions",
     "params": [
       {
-        "name": "alertHistoryId",
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      },
+      {
+        "name": "institutionCustomerId",
         "in": "query",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "alertHistoryId"
+        "description": "Identifies the institution customer (business location) whose accounts should be returned. This parameter is applicable to Business Banking users with access to multiple locations. When provided, results are limited to accounts associated with the specified institution customer."
       },
       {
-        "name": "eventId",
+        "name": "accountId",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the account associated with the requested transactions."
+      },
+      {
+        "name": "startDate",
         "in": "query",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "eventId"
+        "description": "Inclusive beginning of the transaction date range, specified as an ISO 8601 calendar date (YYYY-MM-DD). If omitted, the service applies institution defaults: when endDate is provided, startDate is derived from it using the FI‑configured default range (adjusted when retrieveFutureTransactions is enabled). If both dates are omitted, the service builds a default range ending in the near future based on FI configuration. When both startDate and endDate are supplied, startDate must be on or before endDate; invalid values or ranges result in error TXN_10001.",
+        "format": "date"
       },
       {
-        "name": "id",
+        "name": "endDate",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Inclusive end of the transaction date range, specified as an ISO 8601 calendar date (YYYY-MM-DD). When retrieveFutureTransactions is true, any supplied endDate is ignored and the service sets the end date to today plus an FI‑configured number of future days. If endDate is omitted but startDate is provided, the service derives the end date using FI defaults, adjusting to a future‑days window when applicable. When both dates are supplied, endDate must be on or after startDate; invalid values or ranges result in error TXN_10001.",
+        "format": "date"
+      },
+      {
+        "name": "retrieveFutureTransactions",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "boolean",
+        "description": "When set to true, overrides the effective endDate to today plus an FI‑configured number of future days; any provided endDate is ignored. The calculated end date is used for all subsequent date‑range logic, including defaulting startDate when omitted.",
+        "default": "false"
+      },
+      {
+        "name": "$skip",
         "in": "query",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "integer",
-        "description": "id",
-        "format": "int64"
+        "description": "OData‑style parameter that specifies the number of transactions to omit from the start of the date‑range result set before $top is applied. May be used alone or together with $top. The value must be a non‑negative integer; negative values are rejected with TXN_10005. If $skip is greater than or equal to the number of transactions in range, the result set is empty. Pagination links are included when used with $top. Pagination errors may result in TXN_20006. Processing order: date range → $skip / $top → $filter → isCreditTransaction"
+      },
+      {
+        "name": "$top",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "integer",
+        "description": "OData‑style parameter that limits the maximum number of transactions returned after $skip is applied. May be used alone or together with $skip. If the value is below the FI‑configured minimum transactions per request, it is raised to that minimum. Pagination links are included when used with $skip. Pagination errors may result in TXN_20006. Processing order: date range → $skip / $top → $filter → isCreditTransaction"
+      },
+      {
+        "name": "$filter",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "OData `$filter` expression evaluated in memory on each transaction after the date range is applied and after `$skip` / `$top` paging. Processing order: date range → `$skip` / `$top` → `$filter` → `isCreditTransaction`. Supported operators include `eq`, `ne`, `gt`, `ge`, `lt`, `le`, `and`, `or`, `contains`, `tolower`, and `toupper`. String values must be enclosed in single quotes (for example, `'transfer'`). Multiple conditions can be combined using `and` or `or`. The `contains` function performs a case-insensitive match on `description`. **Supported filter properties:** - `id` — transaction identifier - `description` — transaction description text from the source system (free-form string) **Examples:** - `contains(description, 'transfer')` - `description eq 'Return merchandise to customer'` - `id eq 'n9P-j1NKtrX0nh5rQWHKlaYSWbaHm7r6jmXWzAlSHc4'` - `contains(description, 'debit') and id ne 'dwLbcmXN4AZnVqN7XP-SA1eHqCeNYmT8C2yITbmRx7M'` Invalid or unsupported expressions return **TXN_20005**."
+      },
+      {
+        "name": "isCreditTransaction",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "boolean",
+        "description": "Optional filter that narrows results based on a transaction’s credit or debit designation. When set to true, only credit transactions are returned; when set to false, only debit (non‑credit) transactions are returned. When omitted, no credit/debit filtering is applied and both types are returned, subject to date range, $skip / $top, and $filter."
+      },
+      {
+        "name": "additionalFields",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "boolean",
+        "description": "When set to true, the service retrieves the institution's time zone along with the transaction data and includes a top‑level additionalInfo object in the response containing timeZone (time zone ID), timeZoneOffset (GMT offset in whole hours). If the time‑zone lookup fails, the request fails entirely.",
+        "default": "false"
       }
     ],
     "bodySchema": null,
-    "category": "history-and-events",
-    "sdkAccessor": "historyAndEvents",
-    "sdkMethod": "getHistoryContent"
+    "category": "transactions",
+    "sdkAccessor": "transactions",
+    "sdkMethod": "listAccountTransactions"
+  },
+  "searchBankingActivitiesV1": {
+    "operationId": "searchBankingActivitiesV1",
+    "tagGroup": "core-banking",
+    "tag": "banking-activities",
+    "methodName": "searchBankingActivities",
+    "httpMethod": "POST",
+    "path": "/v1/banking-activities",
+    "summary": "Search Banking Activities",
+    "params": [
+      {
+        "name": "Accept-Encoding",
+        "in": "header",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Optional. Defaults to `application/gzip` if omitted. When specified, the value must be one of the supported encodings: `application/gzip`, `gzip`, `deflate`, or `*`; any other value fails request validation. Responses are sent with gzip content encoding."
+      }
+    ],
+    "bodySchema": {
+      "ref": "SearchCriteria"
+    },
+    "category": "banking-activities",
+    "sdkAccessor": "bankingActivities",
+    "sdkMethod": "searchBankingActivities"
+  },
+  "listBankingImagesV1": {
+    "operationId": "listBankingImagesV1",
+    "tagGroup": "core-banking",
+    "tag": "images",
+    "methodName": "listBankingImages",
+    "httpMethod": "GET",
+    "path": "/v1/banking-images",
+    "summary": "List Banking Images",
+    "params": [
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      },
+      {
+        "name": "institutionCustomerId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Identifies the institution customer (business location) whose accounts should be returned. This parameter is applicable to Business Banking users with access to multiple locations. When provided, results are limited to accounts associated with the specified institution customer."
+      },
+      {
+        "name": "accountId",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the account associated with the requested banking images."
+      },
+      {
+        "name": "imageType",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Identifies the category of banking document images to return. Allowed values are those of `ImageType`. Required companion query parameters depend on the selected image type."
+      },
+      {
+        "name": "transactionDate",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "imageType is CHECK, DEPOSIT_SLIP, or DEPOSIT_CHECK",
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Posted date (`YYYY-MM-DD`) of the **transaction** for which check, deposit slip, or deposit check images are requested. **Required** when `imageType` is `CHECK`, `DEPOSIT_SLIP`, or `DEPOSIT_CHECK`. The value must be present and parseable. The service retrieves host transactions for the specified account on the given calendar date and resolves the image using `transactionImageNumber` and/or `imageIdentifier`, depending on the image type and institution configuration. The service validates the date against the institution’s configured image retention and expiration policies. When identifier‑based check matching is enabled, this date is still used to scope the host transaction lookup. **Not applicable** to statement‑based image types (`STATEMENT`, `CC_STATEMENT`, `DOCUMENT`); omit this parameter for those requests.",
+        "format": "date"
+      },
+      {
+        "name": "imageIdentifier",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "imageType is DEPOSIT_SLIP or DEPOSIT_CHECK",
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Host‑side identifier for a **transaction image** (check or deposit slip) used to locate the underlying transaction on the host system. When provided, the service compares this value against the transaction image identifier in host transaction data during image resolution. **Required** when `imageType` is `DEPOSIT_SLIP` or `DEPOSIT_CHECK`. If the institution enables deposit check image identifier matching and this parameter is provided, the service resolves the image using this identifier. Otherwise, the service falls back to matching based on `transactionDate` and `transactionImageNumber` as defined for deposit check image retrieval. **Not applicable** to statement‑based image types (`STATEMENT`, `CC_STATEMENT`, `DOCUMENT`); omit this parameter for those requests."
+      },
+      {
+        "name": "transactionImageNumber",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The check number or deposit slip reference associated with the host transaction. Together with `transactionDate`, this value is used to select the corresponding transaction from the host transaction results **unless** identifier‑based matching is enabled for the institution and `imageIdentifier` is used to resolve the transaction instead. When `imageType` is `CHECK` and this parameter is provided, the value must contain **numeric digits only**. Non‑numeric values result in a validation error (`BIS_00009`). For standard check retrieval without identifier‑based matching, this parameter is required together with `transactionDate`. For `DEPOSIT_SLIP` and `DEPOSIT_CHECK`, `imageIdentifier` is required; this parameter may still be forwarded to downstream image retrieval systems where applicable. **Not applicable** to statement‑based image types (`STATEMENT`, `CC_STATEMENT`, `DOCUMENT`); omit this parameter for those requests."
+      },
+      {
+        "name": "statementStartDate",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "imageType is STATEMENT, CC_STATEMENT, or DOCUMENT",
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Inclusive **start** date (`YYYY-MM-DD`) of the statement or document date range when `imageType` is `STATEMENT`, `CC_STATEMENT`, or `DOCUMENT`. **Required together with `statementEndDate`** for these image types. Both dates must be non‑blank and parseable (`BIS_00018` if either is missing or empty). The start date must be on or before `statementEndDate` (`BIS_00019` if not). **Not applicable** to transaction‑based image types (`CHECK`, `DEPOSIT_SLIP`, `DEPOSIT_CHECK`); omit this parameter for those requests.",
+        "format": "date"
+      },
+      {
+        "name": "statementEndDate",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "imageType is STATEMENT, CC_STATEMENT, or DOCUMENT",
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Inclusive **end** date (`YYYY-MM-DD`) of the statement or document date range when `imageType` is `STATEMENT`, `CC_STATEMENT`, or `DOCUMENT`. **Required together with `statementStartDate`** for these image types. Both dates must be non‑blank and parseable (`BIS_00018` if either is missing or empty). The end date must be on or after `statementStartDate` (`BIS_00019` if not). **Not applicable** to transaction‑based image types (`CHECK`, `DEPOSIT_SLIP`, `DEPOSIT_CHECK`); omit this parameter for those requests.",
+        "format": "date"
+      },
+      {
+        "name": "statementPreview",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "boolean",
+        "description": "Optional flag applicable when `imageType` is `STATEMENT`, `CC_STATEMENT`, or `DOCUMENT`. If this parameter is **omitted**, no preview flag is passed to the downstream statement image service. When set to **true**, the service includes the downstream query parameter `Preview=true` on the FICDS statement image request, enabling **statement list preview** behavior for integrations that require it. When set to **false**, the preview flag is not added. **Not applicable** to transaction‑based image types (`CHECK`, `DEPOSIT_SLIP`, `DEPOSIT_CHECK`); omit this parameter for those requests."
+      }
+    ],
+    "bodySchema": null,
+    "category": "images",
+    "sdkAccessor": "images",
+    "sdkMethod": "listBankingImages"
+  },
+  "getBankingImageByIdV1": {
+    "operationId": "getBankingImageByIdV1",
+    "tagGroup": "core-banking",
+    "tag": "images",
+    "methodName": "getBankingImageById",
+    "httpMethod": "GET",
+    "path": "/v1/banking-images/{bankingImageId}",
+    "summary": "Get Banking Image by ID",
+    "params": [
+      {
+        "name": "bankingImageId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the banking image to be retrieved."
+      },
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      },
+      {
+        "name": "institutionCustomerId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Identifies the institution customer (business location) whose accounts should be returned. This parameter is applicable to Business Banking users with access to multiple locations. When provided, results are limited to accounts associated with the specified institution customer."
+      },
+      {
+        "name": "accountId",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the account associated with the requested banking images."
+      },
+      {
+        "name": "imageType",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Identifies the category of banking document images to return. Allowed values are those of `ImageType`. Required companion query parameters depend on the selected image type."
+      },
+      {
+        "name": "transactionDate",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "imageType is CHECK, DEPOSIT_SLIP, or DEPOSIT_CHECK",
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Posted date (`YYYY-MM-DD`) of the **transaction** for which check, deposit slip, or deposit check images are requested. **Required** when `imageType` is `CHECK`, `DEPOSIT_SLIP`, or `DEPOSIT_CHECK`. The value must be present and parseable. The service retrieves host transactions for the specified account on the given calendar date and resolves the image using `transactionImageNumber` and/or `imageIdentifier`, depending on the image type and institution configuration. The service validates the date against the institution’s configured image retention and expiration policies. When identifier‑based check matching is enabled, this date is still used to scope the host transaction lookup. **Not applicable** to statement‑based image types (`STATEMENT`, `CC_STATEMENT`, `DOCUMENT`); omit this parameter for those requests.",
+        "format": "date"
+      },
+      {
+        "name": "imageIdentifier",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "imageType is DEPOSIT_SLIP or DEPOSIT_CHECK",
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Host‑side identifier for a **transaction image** (check or deposit slip) used to locate the underlying transaction on the host system. When provided, the service compares this value against the transaction image identifier in host transaction data during image resolution. **Required** when `imageType` is `DEPOSIT_SLIP` or `DEPOSIT_CHECK`. If the institution enables deposit check image identifier matching and this parameter is provided, the service resolves the image using this identifier. Otherwise, the service falls back to matching based on `transactionDate` and `transactionImageNumber` as defined for deposit check image retrieval. **Not applicable** to statement‑based image types (`STATEMENT`, `CC_STATEMENT`, `DOCUMENT`); omit this parameter for those requests."
+      },
+      {
+        "name": "statementDate",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "imageType is STATEMENT, CC_STATEMENT, or DOCUMENT",
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Applicable when `imageType` is `STATEMENT`, `CC_STATEMENT`, or `DOCUMENT`. Identifies the **statement calendar date** (`YYYY-MM-DD`) to send to the downstream FICDS statement image service when retrieving a single statement or document. When **omitted**, the downstream request may also omit `statementDate`, allowing the host to resolve the document using the statement identifier alone. If this parameter is **present**, it must be non‑blank and parseable as a date; otherwise the request fails (`BIS_00022` for empty values, `BIS_00003` for invalid or unparseable dates). **Not applicable** to transaction‑based image types (`CHECK`, `DEPOSIT_SLIP`, `DEPOSIT_CHECK`); omit this parameter for those requests.",
+        "format": "date"
+      }
+    ],
+    "bodySchema": null,
+    "category": "images",
+    "sdkAccessor": "images",
+    "sdkMethod": "getBankingImageById"
+  },
+  "getBusinessDetailsV1": {
+    "operationId": "getBusinessDetailsV1",
+    "tagGroup": "business-banking",
+    "tag": "profile",
+    "methodName": "getBusinessDetails",
+    "httpMethod": "GET",
+    "path": "/v1/business-details",
+    "summary": "Get Business Details",
+    "params": [
+      {
+        "name": "searchType",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the type of search to perform. Determines how the searchValue parameter is interpreted. - **BUSINESS_ID**: Search using the unique business/company identifier assigned during registration - **LOGIN_ID**: Search using the user's login credentials (username)"
+      },
+      {
+        "name": "searchValue",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The value to search for, based on the specified searchType. - When searchType is **BUSINESS_ID**: Provide the unique company/business identifier (e.g., \"1234567890\") - When searchType is **LOGIN_ID**: Provide the user's login ID (e.g., \"johnsmith123\")"
+      },
+      {
+        "name": "includeTins",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "boolean",
+        "description": "Flag to include Tax Identification Number (TIN) details in the response. When set to true, the response will include TIN information for each business location.",
+        "default": "false"
+      },
+      {
+        "name": "includeUsers",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "boolean",
+        "description": "Flag to include additional customer/user details in the response. When set to true, the response will include information about users associated with the business.",
+        "default": "false"
+      }
+    ],
+    "bodySchema": null,
+    "category": "profile",
+    "sdkAccessor": "profile",
+    "sdkMethod": "getBusinessDetails"
+  },
+  "getBusinessRegistrationConfigV1": {
+    "operationId": "getBusinessRegistrationConfigV1",
+    "tagGroup": "business-banking",
+    "tag": "registration",
+    "methodName": "getRegistrationConfig",
+    "httpMethod": "GET",
+    "path": "/v1/business-registration-configs",
+    "summary": "Get Business Registration Configuration",
+    "params": [],
+    "bodySchema": null,
+    "category": "registration",
+    "sdkAccessor": "registration",
+    "sdkMethod": "getRegistrationConfig"
+  },
+  "getBusinessRegistrationByConfirmationNumberV1": {
+    "operationId": "getBusinessRegistrationByConfirmationNumberV1",
+    "tagGroup": "business-banking",
+    "tag": "registration",
+    "methodName": "getRegistrationByConfirmation",
+    "httpMethod": "GET",
+    "path": "/v1/business-registrations",
+    "summary": "Get Business Registration by Confirmation Number",
+    "params": [
+      {
+        "name": "confirmationNumber",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The unique 16-character alphanumeric confirmation number generated during registration creation."
+      }
+    ],
+    "bodySchema": null,
+    "category": "registration",
+    "sdkAccessor": "registration",
+    "sdkMethod": "getRegistrationByConfirmation"
+  },
+  "createBusinessRegistrationV1": {
+    "operationId": "createBusinessRegistrationV1",
+    "tagGroup": "business-banking",
+    "tag": "registration",
+    "methodName": "createRegistration",
+    "httpMethod": "POST",
+    "path": "/v1/business-registrations",
+    "summary": "Create Business Registration",
+    "params": [],
+    "bodySchema": {
+      "ref": "BbRegistration"
+    },
+    "category": "registration",
+    "sdkAccessor": "registration",
+    "sdkMethod": "createRegistration"
+  },
+  "getBusinessRegistrationByIdV1": {
+    "operationId": "getBusinessRegistrationByIdV1",
+    "tagGroup": "business-banking",
+    "tag": "registration",
+    "methodName": "getRegistrationById",
+    "httpMethod": "GET",
+    "path": "/v1/business-registrations/{registrationId}",
+    "summary": "Get Business Registration by Registration ID",
+    "params": [
+      {
+        "name": "registrationId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The unique alphanumeric registrationId generated during registration creation."
+      }
+    ],
+    "bodySchema": null,
+    "category": "registration",
+    "sdkAccessor": "registration",
+    "sdkMethod": "getRegistrationById"
+  },
+  "getBusinessEntitlementsLimitsV1": {
+    "operationId": "getBusinessEntitlementsLimitsV1",
+    "tagGroup": "business-banking",
+    "tag": "entitlements",
+    "methodName": "getBusinessEntitlements",
+    "httpMethod": "GET",
+    "path": "/v1/business-entitlements-limits",
+    "summary": "Get Business Entitlements Limits",
+    "params": [
+      {
+        "name": "businessId",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "ID of the business"
+      },
+      {
+        "name": "institutionCustomerId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Location Identifier"
+      },
+      {
+        "name": "featureName",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Feature Name"
+      }
+    ],
+    "bodySchema": null,
+    "category": "entitlements",
+    "sdkAccessor": "entitlements",
+    "sdkMethod": "getBusinessEntitlements"
+  },
+  "getUserEntitlementsLimitsV1": {
+    "operationId": "getUserEntitlementsLimitsV1",
+    "tagGroup": "business-banking",
+    "tag": "entitlements",
+    "methodName": "getUserEntitlements",
+    "httpMethod": "GET",
+    "path": "/v1/user-entitlements-limits",
+    "summary": "Get User Entitlements Limits",
+    "params": [
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      },
+      {
+        "name": "institutionCustomerId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Location Identifier (Product Guid)"
+      },
+      {
+        "name": "featureName",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Feature Name"
+      }
+    ],
+    "bodySchema": null,
+    "category": "entitlements",
+    "sdkAccessor": "entitlements",
+    "sdkMethod": "getUserEntitlements"
+  },
+  "createAchPaymentV1": {
+    "operationId": "createAchPaymentV1",
+    "tagGroup": "business-banking",
+    "tag": "payments",
+    "methodName": "createAchPayment",
+    "httpMethod": "POST",
+    "path": "/v1/ach-payments",
+    "summary": "Create an ACH Payment",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Login ID of the user."
+      }
+    ],
+    "bodySchema": {
+      "ref": "AchPayment"
+    },
+    "category": "payments",
+    "sdkAccessor": "payments",
+    "sdkMethod": "createAchPayment"
+  },
+  "getAchPaymentsV1": {
+    "operationId": "getAchPaymentsV1",
+    "tagGroup": "business-banking",
+    "tag": "payments",
+    "methodName": "getAchPayments",
+    "httpMethod": "GET",
+    "path": "/v1/ach-payments",
+    "summary": "Get List of ACH Payments",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Login ID of the user."
+      },
+      {
+        "name": "fromDate",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Start date (YYYY-MM-DD).",
+        "format": "date"
+      },
+      {
+        "name": "toDate",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "End date (YYYY-MM-DD). Must be >= fromDate, max 30 days.",
+        "format": "date"
+      },
+      {
+        "name": "paymentStatus",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Comma-separated payment statuses (e.g. PENDING_COMPANY_APPROVAL, SCHEDULED, PROCESSED). Used only for list."
+      },
+      {
+        "name": "paymentType",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Comma-separated types to include. Allowed values ACH_PAYMENT, ACH_COLLECTION. Defaults to both when omitted. Used only for list."
+      }
+    ],
+    "bodySchema": null,
+    "category": "payments",
+    "sdkAccessor": "payments",
+    "sdkMethod": "getAchPayments"
+  },
+  "getAchPaymentByPaymentIdV1": {
+    "operationId": "getAchPaymentByPaymentIdV1",
+    "tagGroup": "business-banking",
+    "tag": "payments",
+    "methodName": "getAchPayment",
+    "httpMethod": "GET",
+    "path": "/v1/ach-payments/{paymentId}",
+    "summary": "Get ACH Payment by Payment ID",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Login ID of the user."
+      },
+      {
+        "name": "paymentId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Payment ID"
+      }
+    ],
+    "bodySchema": null,
+    "category": "payments",
+    "sdkAccessor": "payments",
+    "sdkMethod": "getAchPayment"
+  },
+  "createWirePaymentV1": {
+    "operationId": "createWirePaymentV1",
+    "tagGroup": "business-banking",
+    "tag": "payments",
+    "methodName": "createWirePayment",
+    "httpMethod": "POST",
+    "path": "/v1/wire-payments",
+    "summary": "Create a Wire Payment",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Login ID of the user."
+      }
+    ],
+    "bodySchema": {
+      "ref": "WirePayment"
+    },
+    "category": "payments",
+    "sdkAccessor": "payments",
+    "sdkMethod": "createWirePayment"
+  },
+  "getWirePaymentsV1": {
+    "operationId": "getWirePaymentsV1",
+    "tagGroup": "business-banking",
+    "tag": "payments",
+    "methodName": "getWirePayments",
+    "httpMethod": "GET",
+    "path": "/v1/wire-payments",
+    "summary": "Get List of Wire Payments",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Login ID of the user."
+      },
+      {
+        "name": "fromDate",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Start date (YYYY-MM-DD).",
+        "format": "date"
+      },
+      {
+        "name": "toDate",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "End date (YYYY-MM-DD). Must be >= fromDate, max 30 days.",
+        "format": "date"
+      },
+      {
+        "name": "paymentStatus",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Comma-separated payment statuses (e.g. PENDING_COMPANY_APPROVAL, SCHEDULED, PROCESSED). Used only for list."
+      },
+      {
+        "name": "paymentType",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Comma-separated types to include. Allowed values WIRE_DOMESTIC, WIRE_INTERNATIONAL. Defaults to both when omitted. Used only for list."
+      }
+    ],
+    "bodySchema": null,
+    "category": "payments",
+    "sdkAccessor": "payments",
+    "sdkMethod": "getWirePayments"
+  },
+  "getWirePaymentByPaymentIdV1": {
+    "operationId": "getWirePaymentByPaymentIdV1",
+    "tagGroup": "business-banking",
+    "tag": "payments",
+    "methodName": "getWirePayment",
+    "httpMethod": "GET",
+    "path": "/v1/wire-payments/{paymentId}",
+    "summary": "Get Wire Payment by Payment ID",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Login ID of the user."
+      },
+      {
+        "name": "paymentId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Payment ID"
+      }
+    ],
+    "bodySchema": null,
+    "category": "payments",
+    "sdkAccessor": "payments",
+    "sdkMethod": "getWirePayment"
+  },
+  "listRecipientsV1": {
+    "operationId": "listRecipientsV1",
+    "tagGroup": "money-movement",
+    "tag": "recipients",
+    "methodName": "listRecipients",
+    "httpMethod": "GET",
+    "path": "/v1/recipients",
+    "summary": "List Recipients",
+    "params": [
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      }
+    ],
+    "bodySchema": null,
+    "category": "recipients",
+    "sdkAccessor": "recipients",
+    "sdkMethod": "listRecipients"
+  },
+  "createRecipientV1": {
+    "operationId": "createRecipientV1",
+    "tagGroup": "money-movement",
+    "tag": "recipients",
+    "methodName": "createRecipient",
+    "httpMethod": "POST",
+    "path": "/v1/recipients",
+    "summary": "Create Recipient",
+    "params": [
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      },
+      {
+        "name": "validate",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "boolean",
+        "description": "When true, validates that the recipient exists at the institution before saving. Recommended to prevent transfers to invalid accounts."
+      },
+      {
+        "name": "fromAccountId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The account ID of the sender. Required when validate=true to perform the validation transfer test."
+      }
+    ],
+    "bodySchema": {
+      "ref": "Recipient"
+    },
+    "category": "recipients",
+    "sdkAccessor": "recipients",
+    "sdkMethod": "createRecipient"
+  },
+  "getRecipientV1": {
+    "operationId": "getRecipientV1",
+    "tagGroup": "money-movement",
+    "tag": "recipients",
+    "methodName": "getRecipient",
+    "httpMethod": "GET",
+    "path": "/v1/recipients/{recipientId}",
+    "summary": "Get Recipient by ID",
+    "params": [
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      },
+      {
+        "name": "recipientId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The unique identifier of the recipient to retrieve. This ID is returned when creating a recipient."
+      }
+    ],
+    "bodySchema": null,
+    "category": "recipients",
+    "sdkAccessor": "recipients",
+    "sdkMethod": "getRecipient"
+  },
+  "updateRecipientV1": {
+    "operationId": "updateRecipientV1",
+    "tagGroup": "money-movement",
+    "tag": "recipients",
+    "methodName": "updateRecipient",
+    "httpMethod": "PUT",
+    "path": "/v1/recipients/{recipientId}",
+    "summary": "Update Recipient",
+    "params": [
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      },
+      {
+        "name": "fromAccountId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The account ID of the sender. Required if re-validating the updated recipient."
+      },
+      {
+        "name": "recipientId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The unique identifier of the recipient to update."
+      }
+    ],
+    "bodySchema": {
+      "ref": "Recipient"
+    },
+    "category": "recipients",
+    "sdkAccessor": "recipients",
+    "sdkMethod": "updateRecipient"
+  },
+  "deleteRecipientV1": {
+    "operationId": "deleteRecipientV1",
+    "tagGroup": "money-movement",
+    "tag": "recipients",
+    "methodName": "deleteRecipient",
+    "httpMethod": "DELETE",
+    "path": "/v1/recipients/{recipientId}",
+    "summary": "Delete Recipient",
+    "params": [
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      },
+      {
+        "name": "recipientId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The unique identifier of the recipient to delete."
+      }
+    ],
+    "bodySchema": null,
+    "category": "recipients",
+    "sdkAccessor": "recipients",
+    "sdkMethod": "deleteRecipient"
+  },
+  "createTransferV1": {
+    "operationId": "createTransferV1",
+    "tagGroup": "money-movement",
+    "tag": "transfers",
+    "methodName": "createTransfer",
+    "httpMethod": "POST",
+    "path": "/v1/transfers",
+    "summary": "Create Transfer",
+    "params": [
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      }
+    ],
+    "bodySchema": {
+      "ref": "Transfer"
+    },
+    "category": "transfers",
+    "sdkAccessor": "transfers",
+    "sdkMethod": "createTransfer"
   },
   "listAlertTemplatesV1": {
     "operationId": "listAlertTemplatesV1",
@@ -1614,1144 +3595,13 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "sdkAccessor": "institutionPreferences",
     "sdkMethod": "deleteInstitution"
   },
-  "publishAlertEventsV1": {
-    "operationId": "publishAlertEventsV1",
-    "tagGroup": "alerts-and-notifications",
-    "tag": "history-and-events",
-    "methodName": "publishEvents",
-    "httpMethod": "POST",
-    "path": "/v1/realtime-events",
-    "summary": "Publish Alert Event",
-    "params": [
-      {
-        "name": "institutionCustomerId",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "institutionCustomerId"
-      },
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      }
-    ],
-    "bodySchema": {
-      "ref": "Event"
-    },
-    "category": "history-and-events",
-    "sdkAccessor": "historyAndEvents",
-    "sdkMethod": "publishEvents"
-  },
-  "listRecipientsV1": {
-    "operationId": "listRecipientsV1",
-    "tagGroup": "money-movement",
-    "tag": "recipients",
-    "methodName": "listRecipients",
-    "httpMethod": "GET",
-    "path": "/v1/recipients",
-    "summary": "List Recipients",
-    "params": [
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      }
-    ],
-    "bodySchema": null,
-    "category": "recipients",
-    "sdkAccessor": "recipients",
-    "sdkMethod": "listRecipients"
-  },
-  "createRecipientV1": {
-    "operationId": "createRecipientV1",
-    "tagGroup": "money-movement",
-    "tag": "recipients",
-    "methodName": "createRecipient",
-    "httpMethod": "POST",
-    "path": "/v1/recipients",
-    "summary": "Create Recipient",
-    "params": [
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      },
-      {
-        "name": "validate",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "boolean",
-        "description": "When true, validates that the recipient exists at the institution before saving. Recommended to prevent transfers to invalid accounts."
-      },
-      {
-        "name": "fromAccountId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The account ID of the sender. Required when validate=true to perform the validation transfer test."
-      }
-    ],
-    "bodySchema": {
-      "ref": "Recipient"
-    },
-    "category": "recipients",
-    "sdkAccessor": "recipients",
-    "sdkMethod": "createRecipient"
-  },
-  "getRecipientV1": {
-    "operationId": "getRecipientV1",
-    "tagGroup": "money-movement",
-    "tag": "recipients",
-    "methodName": "getRecipient",
-    "httpMethod": "GET",
-    "path": "/v1/recipients/{recipientId}",
-    "summary": "Get Recipient by ID",
-    "params": [
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      },
-      {
-        "name": "recipientId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The unique identifier of the recipient to retrieve. This ID is returned when creating a recipient."
-      }
-    ],
-    "bodySchema": null,
-    "category": "recipients",
-    "sdkAccessor": "recipients",
-    "sdkMethod": "getRecipient"
-  },
-  "updateRecipientV1": {
-    "operationId": "updateRecipientV1",
-    "tagGroup": "money-movement",
-    "tag": "recipients",
-    "methodName": "updateRecipient",
-    "httpMethod": "PUT",
-    "path": "/v1/recipients/{recipientId}",
-    "summary": "Update Recipient",
-    "params": [
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      },
-      {
-        "name": "fromAccountId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The account ID of the sender. Required if re-validating the updated recipient."
-      },
-      {
-        "name": "recipientId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The unique identifier of the recipient to update."
-      }
-    ],
-    "bodySchema": {
-      "ref": "Recipient"
-    },
-    "category": "recipients",
-    "sdkAccessor": "recipients",
-    "sdkMethod": "updateRecipient"
-  },
-  "deleteRecipientV1": {
-    "operationId": "deleteRecipientV1",
-    "tagGroup": "money-movement",
-    "tag": "recipients",
-    "methodName": "deleteRecipient",
-    "httpMethod": "DELETE",
-    "path": "/v1/recipients/{recipientId}",
-    "summary": "Delete Recipient",
-    "params": [
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      },
-      {
-        "name": "recipientId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The unique identifier of the recipient to delete."
-      }
-    ],
-    "bodySchema": null,
-    "category": "recipients",
-    "sdkAccessor": "recipients",
-    "sdkMethod": "deleteRecipient"
-  },
-  "createTransferV1": {
-    "operationId": "createTransferV1",
-    "tagGroup": "money-movement",
-    "tag": "transfers",
-    "methodName": "createTransfer",
-    "httpMethod": "POST",
-    "path": "/v1/transfers",
-    "summary": "Create Transfer",
-    "params": [
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      }
-    ],
-    "bodySchema": {
-      "ref": "Transfer"
-    },
-    "category": "transfers",
-    "sdkAccessor": "transfers",
-    "sdkMethod": "createTransfer"
-  },
-  "getCustomerInformation": {
-    "operationId": "getCustomerInformation",
-    "tagGroup": "customer-management",
-    "tag": "profile-and-status",
-    "methodName": "getInformation",
-    "httpMethod": "GET",
-    "path": "/v1/customers/{customerId}",
-    "summary": "Get Customer Profile",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "customerId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique identifier of the financial institution's customer"
-      },
-      {
-        "name": "userIdType",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Specifies the format of the customerId provided in the path. Supported values: - `CUSTOMER_ID` - Unique customer identifier - `LOGIN_ID` - Customer’s login identifier",
-        "enum": [
-          "CUSTOMER_ID",
-          "LOGIN_ID"
-        ]
-      }
-    ],
-    "bodySchema": null,
-    "category": "profile-and-status",
-    "sdkAccessor": "profileAndStatus",
-    "sdkMethod": "getInformation"
-  },
-  "getEstatementsReport": {
-    "operationId": "getEstatementsReport",
-    "tagGroup": "documents-and-preferences",
-    "tag": "electronic-statements",
-    "methodName": "getEstatementsReport",
-    "httpMethod": "POST",
-    "path": "/v1/reports/e-statements",
-    "summary": "Fetch Opt-in Data",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Unique identifier for the user associated with the financial institution. This is used to provide context for the account’s e-statement preference. This parameter is **required** when the access token is issued using the **client_credentials** **grant type**; otherwise, it is optional. This parameter cannot be used together with the **loginId** query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution, used to provide context for the account's e-statement preference. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. This parameter cannot be used together with the **hostUserId** query parameter."
-      }
-    ],
-    "bodySchema": {
-      "ref": "EStatementReportRequest"
-    },
-    "category": "electronic-statements",
-    "sdkAccessor": "electronicStatements",
-    "sdkMethod": "getEstatementsReport"
-  },
-  "getCustomerContactMethods": {
-    "operationId": "getCustomerContactMethods",
-    "tagGroup": "customer-management",
-    "tag": "contact-info",
-    "methodName": "getContactMethods",
-    "httpMethod": "GET",
-    "path": "/v1/customers/{customerId}/contact-methods",
-    "summary": "Fetch Contact Methods",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "customerId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique identifier of financial institution customer"
-      },
-      {
-        "name": "userIdType",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique identifier of user id type",
-        "enum": [
-          "CUSTOMER_ID",
-          "LOGIN_ID"
-        ]
-      }
-    ],
-    "bodySchema": null,
-    "category": "contact-info",
-    "sdkAccessor": "contactInfo",
-    "sdkMethod": "getContactMethods"
-  },
-  "resetPassword": {
-    "operationId": "resetPassword",
-    "tagGroup": "customer-management",
-    "tag": "registration-and-access",
-    "methodName": "resetPassword",
-    "httpMethod": "PUT",
-    "path": "/v1/customers/{customerId}:reset-password",
-    "summary": "Send One-time Passcode",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "customerId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique identifier of financial institution customer"
-      }
-    ],
-    "bodySchema": {
-      "ref": "ResetPasswordRequest"
-    },
-    "category": "registration-and-access",
-    "sdkAccessor": "registrationAndAccess",
-    "sdkMethod": "resetPassword"
-  },
-  "unlockUser": {
-    "operationId": "unlockUser",
-    "tagGroup": "customer-management",
-    "tag": "registration-and-access",
-    "methodName": "unlockUser",
-    "httpMethod": "PUT",
-    "path": "/v1/customers/{customerId}:unlock-user",
-    "summary": "Unlock Specified User",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "customerId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique identifier of financial institution customer"
-      }
-    ],
-    "bodySchema": null,
-    "category": "registration-and-access",
-    "sdkAccessor": "registrationAndAccess",
-    "sdkMethod": "unlockUser"
-  },
-  "updateContactInfo": {
-    "operationId": "updateContactInfo",
-    "tagGroup": "customer-management",
-    "tag": "contact-info",
-    "methodName": "updateContactInfo",
-    "httpMethod": "PUT",
-    "path": "/v1/customers/{customerId}:contact-info",
-    "summary": "Update Contact Info",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "customerId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "It can be a customer Id or login Id of the financial intitution customer"
-      }
-    ],
-    "bodySchema": {
-      "ref": "ContactInfo"
-    },
-    "category": "contact-info",
-    "sdkAccessor": "contactInfo",
-    "sdkMethod": "updateContactInfo"
-  },
-  "getDisclosuresByAccountId": {
-    "operationId": "getDisclosuresByAccountId",
-    "tagGroup": "documents-and-preferences",
-    "tag": "electronic-statements",
-    "methodName": "getDisclosuresByAccount",
-    "httpMethod": "GET",
-    "path": "/v1/e-statements/{accountId}/disclosures",
-    "summary": "Fetch Disclosure Information",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Unique identifier for the user associated with the financial institution. This is used to provide context for the account’s e-statement preference. This parameter is **required** when the access token is issued using the **client_credentials** **grant type**; otherwise, it is optional. This parameter cannot be used together with the **loginId** query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution, used to provide context for the account's e-statement preference. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. This parameter cannot be used together with the **hostUserId** query parameter."
-      },
-      {
-        "name": "accountId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique identifier of financial institution customer account"
-      }
-    ],
-    "bodySchema": null,
-    "category": "electronic-statements",
-    "sdkAccessor": "electronicStatements",
-    "sdkMethod": "getDisclosuresByAccount"
-  },
-  "updateStatementDeliveryPreference": {
-    "operationId": "updateStatementDeliveryPreference",
-    "tagGroup": "documents-and-preferences",
-    "tag": "electronic-statements",
-    "methodName": "updateStatementDeliveryPreference",
-    "httpMethod": "PUT",
-    "path": "/v1/e-statements/preference",
-    "summary": "Update Account Electronic Statement Preferences",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Unique identifier for the user associated with the financial institution. This is used to provide context for the account’s e-statement preference. This parameter is **required** when the access token is issued using the **client_credentials** **grant type**; otherwise, it is optional. This parameter cannot be used together with the **loginId** query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution, used to provide context for the account's e-statement preference. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. This parameter cannot be used together with the **hostUserId** query parameter."
-      }
-    ],
-    "bodySchema": {
-      "ref": "EStatementRequest"
-    },
-    "category": "electronic-statements",
-    "sdkAccessor": "electronicStatements",
-    "sdkMethod": "updateStatementDeliveryPreference"
-  },
-  "updateUserEStatementPreferencesV2": {
-    "operationId": "updateUserEStatementPreferencesV2",
-    "tagGroup": "documents-and-preferences",
-    "tag": "electronic-statements",
-    "methodName": "updateEStatementPreferences",
-    "httpMethod": "PUT",
-    "path": "/v2/e-statements/user/preferences",
-    "summary": "Update User Electronic Statement Preferences",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Unique identifier for the user associated with the financial institution. This is used to provide context for the account’s e-statement preference. This parameter is **required** when the access token is issued using the **client_credentials** **grant type**; otherwise, it is optional. This parameter cannot be used together with the **loginId** query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution, used to provide context for the account's e-statement preference. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. This parameter cannot be used together with the **hostUserId** query parameter."
-      }
-    ],
-    "bodySchema": {
-      "ref": "EStatementPreferencesRequest"
-    },
-    "category": "electronic-statements",
-    "sdkAccessor": "electronicStatements",
-    "sdkMethod": "updateEStatementPreferences"
-  },
-  "getAuthorizationCodeV1": {
-    "operationId": "getAuthorizationCodeV1",
-    "tagGroup": "authentication",
-    "tag": "oauth-v2",
-    "methodName": "getAuthorizationCode",
-    "httpMethod": "POST",
-    "path": "/v1/auth-code",
-    "summary": "Get Authorization Code",
-    "params": [],
-    "bodySchema": null,
-    "category": "oauth-v2",
-    "sdkAccessor": "oauthV2",
-    "sdkMethod": "getAuthorizationCode"
-  },
-  "authorizeClientV1": {
-    "operationId": "authorizeClientV1",
-    "tagGroup": "authentication",
-    "tag": "oauth-v2",
-    "methodName": "authorizeClient",
-    "httpMethod": "POST",
-    "path": "/v1/client-authorization",
-    "summary": "Authorize Client",
-    "params": [],
-    "bodySchema": null,
-    "category": "oauth-v2",
-    "sdkAccessor": "oauthV2",
-    "sdkMethod": "authorizeClient"
-  },
-  "getCustomerV2": {
-    "operationId": "getCustomerV2",
-    "tagGroup": "customer-management",
-    "tag": "profile-and-status",
-    "methodName": "getCustomer",
-    "httpMethod": "GET",
-    "path": "/v2/fis/{fiId}/fiCustomers/{fiCustomerId}",
-    "summary": "Get Profile Information",
-    "params": [
-      {
-        "name": "di_tid",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique ID used to identify the request. The ID allows the request to be traced through the entire request and response flow. The value should appear in UUID format, e.g., `123e4567-e89b-12d3-a456-426655440000`."
-      },
-      {
-        "name": "Date",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The date and time that the message was sent. The expected format is UTC, e.g., `1994-11-05T13:15:30Z`."
-      },
-      {
-        "name": "originating_ip",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The IP address of the device making the request for authentication. If not provided, the IP address logged will be extracted from the HTTP request. **Note:** This should be the originating device, rather than the client making the request (e.g., if a mobile device is used, the IP address should be that of the mobile device, rather than a back-end service).",
-        "default": " "
-      },
-      {
-        "name": "user-agent",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Identifies the application and the platform making the request. The expected format is `{Appname}/{Appversion}[/{DeviceID}][;{Platform User-Agent}]`.",
-        "default": " "
-      },
-      {
-        "name": "offering_id",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Uniquely identifies the name of the client app making the request. When not provided, this is derived based on a property held against the application within Apigee.",
-        "default": " "
-      },
-      {
-        "name": "fiId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "the ID assigned to the financial institution."
-      },
-      {
-        "name": "fiCustomerId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "the ID for the requested customer. This may be specified with various values, depending on the fiCustomerIDType parameter. The default is to send the internal ID."
-      },
-      {
-        "name": "Cache-Control",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Optional. Valid value is no-cache. If the caller includes this header value, CBS will empty the cache for the user (regardless of its age) and go to the database to get a fresh copy of the data.",
-        "default": " "
-      },
-      {
-        "name": "fiCustomerIdType",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Optional. Valid values are GUID (default, internal ID), MEMNUMBER, LOGINID, and HOSTID. If not specified, the value for fiCustomers in the URL must the be the internal GUID. If the value is MEMNUMBER, the value for fiCustomers in the URL must be the ID value known to the financial institution's core system. If the value is LOGINID the value is the customer's digital banking login ID.",
-        "default": "Internal ID"
-      },
-      {
-        "name": "operation",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Optional. Supported values are getPFMUser."
-      }
-    ],
-    "bodySchema": null,
-    "category": "profile-and-status",
-    "sdkAccessor": "profileAndStatus",
-    "sdkMethod": "getCustomer"
-  },
-  "createLegacyTokenV1": {
-    "operationId": "createLegacyTokenV1",
-    "tagGroup": "authentication",
-    "tag": "oauth-v1",
-    "methodName": "createLegacyToken",
-    "httpMethod": "POST",
-    "path": "/v1/oauth/token",
-    "summary": "Create V1 Access Token (Legacy)",
-    "params": [
-      {
-        "name": "di_tid",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique id used to identify the request. The id allows the request to be traced through the entire request and response flow. The expected id is a UUID, in the canonical form e.g 123e4567-e89b-12d3-a456-426655440000"
-      },
-      {
-        "name": "user-agent",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Identifies the application and the platform making the request. The expected format is `{Appname}/{Appversion}[/{DeviceID}][;{Platform User-Agent}]` e.g. iPhone/1.0/abc12345;Nokia3110"
-      },
-      {
-        "name": "di_fiid",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The financial institution for which the authentication token is being requested. The scope of the OAuth2.0 token will be restricted to this Financial Institution."
-      },
-      {
-        "name": "offering_id",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Uniquely identifies the name of the client app making the request. When not provided this is derived based on a property held against the application within Apigee"
-      },
-      {
-        "name": "originating_ip",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The IP address of the device making the request for authentication. If not provided the IP address logged will be the IP address extracted from the HTTP request. **Note:** this should be the originating device, rather than the client making the request e.g. if a mobile device is used the ip address should be that of the mobile device, rather than a back end service"
-      }
-    ],
-    "bodySchema": null,
-    "category": "oauth-v1",
-    "sdkAccessor": "oauthV1",
-    "sdkMethod": "createLegacyToken"
-  },
-  "createUserListV1": {
-    "operationId": "createUserListV1",
-    "tagGroup": "customer-campaigns",
-    "tag": "promotions-suite",
-    "methodName": "createUserList",
-    "httpMethod": "POST",
-    "path": "/pss/v1/fis/{fiId}/audiences/userListJobs",
-    "summary": "Create User List Upload Job",
-    "params": [
-      {
-        "name": "fiId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Identifies the financial institution"
-      },
-      {
-        "name": "di_tid",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique ID used to identify the request. The ID allows the request to be traced through the entire request and response flow. The expected ID is a UUID in canonical form, e.g., `123e4567-e89b-12d3-a456-426655440000`."
-      },
-      {
-        "name": "originating_ip",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The IP address of the device making the request. If not provided, the IP address logged will be extracted from the HTTP request."
-      }
-    ],
-    "bodySchema": {
-      "ref": "UserList"
-    },
-    "category": "promotions-suite",
-    "sdkAccessor": "promotionsSuite",
-    "sdkMethod": "createUserList"
-  },
-  "getUserListStatusV1": {
-    "operationId": "getUserListStatusV1",
-    "tagGroup": "customer-campaigns",
-    "tag": "promotions-suite",
-    "methodName": "getUserListStatus",
-    "httpMethod": "GET",
-    "path": "/pss/v1/fis/{fiId}/audiences/userListJobs/{jobId}",
-    "summary": "Get User List Upload Status",
-    "params": [
-      {
-        "name": "fiId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Identifies the financial institution"
-      },
-      {
-        "name": "jobId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The ID of the user list upload job to check. A job ID is returned in the response of a successful request to enqueue a user list upload job"
-      },
-      {
-        "name": "di_tid",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique ID used to identify the request. The ID allows the request to be traced through the entire request and response flow. The expected ID is a UUID in canonical form, e.g., `123e4567-e89b-12d3-a456-426655440000`."
-      },
-      {
-        "name": "originating_ip",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The IP address of the device making the request. If not provided, the IP address logged will be extracted from the HTTP request."
-      }
-    ],
-    "bodySchema": null,
-    "category": "promotions-suite",
-    "sdkAccessor": "promotionsSuite",
-    "sdkMethod": "getUserListStatus"
-  },
-  "registerCustomerV4": {
-    "operationId": "registerCustomerV4",
-    "tagGroup": "customer-management",
-    "tag": "registration-and-access",
-    "methodName": "register",
-    "httpMethod": "POST",
-    "path": "/v4/fis/{di_fiid}/fiCustomers",
-    "summary": "Register New Customer",
-    "params": [
-      {
-        "name": "di_fiid",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The financial institution from which the registration API is called. The scope of the Standard OAuth token will be restricted to this Financial Institution ID."
-      },
-      {
-        "name": "di_tid",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique ID used to identify the request. The ID allows the request to be traced through the entire request and response flow."
-      }
-    ],
-    "bodySchema": {
-      "ref": "RegisterCustomerRequest"
-    },
-    "category": "registration-and-access",
-    "sdkAccessor": "registrationAndAccess",
-    "sdkMethod": "register"
-  },
   "listUserSubscriptionsV1": {
     "operationId": "listUserSubscriptionsV1",
     "tagGroup": "alerts-and-notifications",
     "tag": "notification-channels",
     "methodName": "listUserSubscriptions",
     "httpMethod": "GET",
-    "path": "/v1/fis/{di_fiid}/fiCustomers/{di_ficustomer}/subscriptions",
+    "path": "/subscriptions/v1/fis/{di_fiid}/fiCustomers/{di_ficustomer}/subscriptions",
     "summary": "List User Subscriptions",
     "params": [
       {
@@ -2762,7 +3612,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Unique id used to identify the request. The id allows the request to be traced through the entire request and reponse flow. The expected id is a UUID, in the canonical form e.g 123e4567-e89b-12d3-a456-426655440000"
+        "description": ""
       },
       {
         "name": "originating_ip",
@@ -2840,7 +3690,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "tag": "notification-channels",
     "methodName": "updateSubscription",
     "httpMethod": "PUT",
-    "path": "/v1/fis/{di_fiid}/fiCustomers/{di_ficustomer}/subscriptions",
+    "path": "/subscriptions/v1/fis/{di_fiid}/fiCustomers/{di_ficustomer}/subscriptions",
     "summary": "Update Subscription",
     "params": [
       {
@@ -2851,7 +3701,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Unique id used to identify the request. The id allows the request to be traced through the entire request and reponse flow. The expected id is a UUID, in the canonical form e.g 123e4567-e89b-12d3-a456-426655440000"
+        "description": ""
       },
       {
         "name": "originating_ip",
@@ -2907,7 +3757,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "tag": "notification-channels",
     "methodName": "createSubscription",
     "httpMethod": "POST",
-    "path": "/v1/fis/{di_fiid}/fiCustomers/{di_ficustomer}/subscriptions",
+    "path": "/subscriptions/v1/fis/{di_fiid}/fiCustomers/{di_ficustomer}/subscriptions",
     "summary": "Create Subscription",
     "params": [
       {
@@ -2918,7 +3768,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Unique id used to identify the request. The id allows the request to be traced through the entire request and reponse flow. The expected id is a UUID, in the canonical form e.g 123e4567-e89b-12d3-a456-426655440000"
+        "description": ""
       },
       {
         "name": "originating_ip",
@@ -2974,7 +3824,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "tag": "notification-channels",
     "methodName": "listInstitutionSubscriptions",
     "httpMethod": "GET",
-    "path": "/v1/fis/{di_fiid}/subscriptions",
+    "path": "/subscriptions/v1/fis/{di_fiid}/subscriptions",
     "summary": "List Institution Subscriptions",
     "params": [
       {
@@ -2985,7 +3835,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Unique id used to identify the request. The id allows the request to be traced through the entire request and reponse flow. The expected id is a UUID, in the canonical form e.g 123e4567-e89b-12d3-a456-426655440000"
+        "description": ""
       },
       {
         "name": "originating_ip",
@@ -3085,7 +3935,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "tag": "notification-channels",
     "methodName": "getSubscription",
     "httpMethod": "GET",
-    "path": "/v1/fis/{di_fiid}/fiCustomers/{di_ficustomer}/subscriptions/{subscription_id}",
+    "path": "/subscriptions/v1/fis/{di_fiid}/fiCustomers/{di_ficustomer}/subscriptions/{subscription_id}",
     "summary": "Get Subscription by ID",
     "params": [
       {
@@ -3096,7 +3946,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Unique id used to identify the request. The id allows the request to be traced through the entire request and reponse flow. The expected id is a UUID, in the canonical form e.g 123e4567-e89b-12d3-a456-426655440000"
+        "description": ""
       },
       {
         "name": "originating_ip",
@@ -3185,7 +4035,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "tag": "notification-channels",
     "methodName": "deleteSubscription",
     "httpMethod": "DELETE",
-    "path": "/v1/fis/{di_fiid}/fiCustomers/{di_ficustomer}/subscriptions/{subscription_id}",
+    "path": "/subscriptions/v1/fis/{di_fiid}/fiCustomers/{di_ficustomer}/subscriptions/{subscription_id}",
     "summary": "Delete Subscription",
     "params": [
       {
@@ -3196,7 +4046,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Unique id used to identify the request. The id allows the request to be traced through the entire request and reponse flow. The expected id is a UUID, in the canonical form e.g 123e4567-e89b-12d3-a456-426655440000"
+        "description": ""
       },
       {
         "name": "originating_ip",
@@ -3263,7 +4113,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "tag": "notification-channels",
     "methodName": "sendCustomerEvent",
     "httpMethod": "POST",
-    "path": "/v1/fis/{di_fiid}/fiCustomers/{di_ficustomer}/events",
+    "path": "/subscriptions/v1/fis/{di_fiid}/fiCustomers/{di_ficustomer}/events",
     "summary": "Send Event",
     "params": [
       {
@@ -3274,7 +4124,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Unique id used to identify the request. The id allows the request to be traced through the entire request and reponse flow. The expected id is a UUID, in the canonical form e.g 123e4567-e89b-12d3-a456-426655440000"
+        "description": ""
       },
       {
         "name": "originating_ip",
@@ -3324,1201 +4174,49 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "sdkAccessor": "notificationChannels",
     "sdkMethod": "sendCustomerEvent"
   },
-  "createTokenV1": {
-    "operationId": "createTokenV1",
-    "tagGroup": "authentication",
-    "tag": "oauth-v2",
-    "methodName": "createToken",
-    "httpMethod": "POST",
-    "path": "/oauth2/v1/token",
-    "summary": "Create V2 Access Token",
-    "params": [],
-    "bodySchema": null,
-    "category": "oauth-v2",
-    "sdkAccessor": "oauthV2",
-    "sdkMethod": "createToken"
-  },
-  "revokeTokenV1": {
-    "operationId": "revokeTokenV1",
-    "tagGroup": "authentication",
-    "tag": "oauth-v2",
-    "methodName": "revokeToken",
-    "httpMethod": "DELETE",
-    "path": "/oauth2/v1/revoke",
-    "summary": "Revoke Access Token",
-    "params": [],
-    "bodySchema": null,
-    "category": "oauth-v2",
-    "sdkAccessor": "oauthV2",
-    "sdkMethod": "revokeToken"
-  },
-  "getUserStatusV1": {
-    "operationId": "getUserStatusV1",
-    "tagGroup": "customer-management",
-    "tag": "profile-and-status",
-    "methodName": "getUserStatus",
+  "listAlertHistoryV1": {
+    "operationId": "listAlertHistoryV1",
+    "tagGroup": "alerts-and-notifications",
+    "tag": "history-and-events",
+    "methodName": "listHistory",
     "httpMethod": "GET",
-    "path": "/v1/user-status/{userId}",
-    "summary": "Get User Status",
+    "path": "/v1/alert-history",
+    "summary": "List Alert History",
     "params": [
       {
-        "name": "userId",
-        "in": "path",
-        "required": true,
+        "name": "accountIds",
+        "in": "query",
+        "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique identifier of the financial institution's customer whose status is being queried."
+        "type": "array",
+        "description": "accountIds"
       },
       {
-        "name": "userIdType",
+        "name": "alertTypeNames",
         "in": "query",
-        "required": true,
+        "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Specifies the format of the `userId` provided in the path. Supported values: - `INSTITUTION_USER_ID`: ID assigned by the financial institution - `HOST_USER_ID`: ID used by the host system - `LOGIN_ID`: User’s login identifier - `CUSTOMER_ID`: Unique customer identifier **Note**: The userIdType HOST_USER_ID is only applicable for RETAIL users.",
+        "type": "array",
+        "description": "alertTypeNames"
+      },
+      {
+        "name": "emailStatus",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "array",
+        "description": "emailStatus",
         "enum": [
-          "INSTITUTION_USER_ID",
-          "HOST_USER_ID",
-          "LOGIN_ID",
-          "CUSTOMER_ID"
+          "SUCCESS",
+          "FAILURE",
+          "IN_PROCESS"
         ]
-      }
-    ],
-    "bodySchema": null,
-    "category": "profile-and-status",
-    "sdkAccessor": "profileAndStatus",
-    "sdkMethod": "getUserStatus"
-  },
-  "listMxUsersV1": {
-    "operationId": "listMxUsersV1",
-    "tagGroup": "mx",
-    "tag": "users",
-    "methodName": "listUsers",
-    "httpMethod": "GET",
-    "path": "/mx/users",
-    "summary": "List MX Users",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "ext_host",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Upstream host hint for the gateway."
-      }
-    ],
-    "bodySchema": null,
-    "category": "users",
-    "sdkAccessor": "users",
-    "sdkMethod": "listUsers"
-  },
-  "getMxUserV1": {
-    "operationId": "getMxUserV1",
-    "tagGroup": "mx",
-    "tag": "users",
-    "methodName": "getUser",
-    "httpMethod": "GET",
-    "path": "/mx/{institution_id}/users/{user_id}",
-    "summary": "Get MX User by ID",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "ext_host",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Upstream host hint for the gateway."
-      },
-      {
-        "name": "institution_id",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Institution identifier in MX."
-      },
-      {
-        "name": "user_id",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "MX user identifier."
-      },
-      {
-        "name": "Accept-Version",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      }
-    ],
-    "bodySchema": null,
-    "category": "users",
-    "sdkAccessor": "users",
-    "sdkMethod": "getUser"
-  },
-  "getMxWidgetUrlV1": {
-    "operationId": "getMxWidgetUrlV1",
-    "tagGroup": "mx",
-    "tag": "widgets",
-    "methodName": "getWidgetUrl",
-    "httpMethod": "GET",
-    "path": "/mx/{institution_id}/users/{user_id}/urls/mini_budgets_widget",
-    "summary": "Get MX Widget URL",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "ext_host",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Upstream host hint for the gateway."
-      },
-      {
-        "name": "institution_id",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Institution identifier in MX."
-      },
-      {
-        "name": "user_id",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "MX user identifier."
-      }
-    ],
-    "bodySchema": null,
-    "category": "widgets",
-    "sdkAccessor": "widgets",
-    "sdkMethod": "getWidgetUrl"
-  },
-  "downloadTransactionLogsV1": {
-    "operationId": "downloadTransactionLogsV1",
-    "tagGroup": "mx",
-    "tag": "data",
-    "methodName": "downloadTransactionLogs",
-    "httpMethod": "GET",
-    "path": "/mx/download/{institution_id}/{date}/transactions/created",
-    "summary": "Download Transaction Logs",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "ext_host",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Upstream host hint for the gateway."
-      },
-      {
-        "name": "institution_id",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Institution identifier in MX."
-      },
-      {
-        "name": "date",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Date to query (YYYY-MM-DD)",
-        "format": "date"
-      }
-    ],
-    "bodySchema": null,
-    "category": "data",
-    "sdkAccessor": "data",
-    "sdkMethod": "downloadTransactionLogs"
-  },
-  "getBusinessDetailsV1": {
-    "operationId": "getBusinessDetailsV1",
-    "tagGroup": "business-banking",
-    "tag": "profile",
-    "methodName": "getBusinessDetails",
-    "httpMethod": "GET",
-    "path": "/v1/business-details",
-    "summary": "Get Business Details",
-    "params": [
-      {
-        "name": "searchType",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Specifies the type of search to perform. Determines how the searchValue parameter is interpreted. - **BUSINESS_ID**: Search using the unique business/company identifier assigned during registration - **LOGIN_ID**: Search using the user's login credentials (username)"
-      },
-      {
-        "name": "searchValue",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The value to search for, based on the specified searchType. - When searchType is **BUSINESS_ID**: Provide the unique company/business identifier (e.g., \"1234567890\") - When searchType is **LOGIN_ID**: Provide the user's login ID (e.g., \"johnsmith123\")"
-      },
-      {
-        "name": "includeTins",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "boolean",
-        "description": "Flag to include Tax Identification Number (TIN) details in the response. When set to true, the response will include TIN information for each business location.",
-        "default": "false"
-      },
-      {
-        "name": "includeUsers",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "boolean",
-        "description": "Flag to include additional customer/user details in the response. When set to true, the response will include information about users associated with the business.",
-        "default": "false"
-      }
-    ],
-    "bodySchema": null,
-    "category": "profile",
-    "sdkAccessor": "profile",
-    "sdkMethod": "getBusinessDetails"
-  },
-  "getBusinessRegistrationConfigV1": {
-    "operationId": "getBusinessRegistrationConfigV1",
-    "tagGroup": "business-banking",
-    "tag": "registration",
-    "methodName": "getRegistrationConfig",
-    "httpMethod": "GET",
-    "path": "/v1/business-registration-configs",
-    "summary": "Get Business Registration Configuration",
-    "params": [],
-    "bodySchema": null,
-    "category": "registration",
-    "sdkAccessor": "registration",
-    "sdkMethod": "getRegistrationConfig"
-  },
-  "getBusinessRegistrationByConfirmationNumberV1": {
-    "operationId": "getBusinessRegistrationByConfirmationNumberV1",
-    "tagGroup": "business-banking",
-    "tag": "registration",
-    "methodName": "getRegistrationByConfirmation",
-    "httpMethod": "GET",
-    "path": "/v1/business-registrations",
-    "summary": "Get Business Registration by Confirmation Number",
-    "params": [
-      {
-        "name": "confirmationNumber",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The unique 16-character alphanumeric confirmation number generated during registration creation."
-      }
-    ],
-    "bodySchema": null,
-    "category": "registration",
-    "sdkAccessor": "registration",
-    "sdkMethod": "getRegistrationByConfirmation"
-  },
-  "createBusinessRegistrationV1": {
-    "operationId": "createBusinessRegistrationV1",
-    "tagGroup": "business-banking",
-    "tag": "registration",
-    "methodName": "createRegistration",
-    "httpMethod": "POST",
-    "path": "/v1/business-registrations",
-    "summary": "Create Business Registration",
-    "params": [],
-    "bodySchema": {
-      "ref": "BbRegistration"
-    },
-    "category": "registration",
-    "sdkAccessor": "registration",
-    "sdkMethod": "createRegistration"
-  },
-  "getBusinessRegistrationByIdV1": {
-    "operationId": "getBusinessRegistrationByIdV1",
-    "tagGroup": "business-banking",
-    "tag": "registration",
-    "methodName": "getRegistrationById",
-    "httpMethod": "GET",
-    "path": "/v1/business-registrations/{registrationId}",
-    "summary": "Get Business Registration by Registration ID",
-    "params": [
-      {
-        "name": "registrationId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The unique alphanumeric registrationId generated during registration creation."
-      }
-    ],
-    "bodySchema": null,
-    "category": "registration",
-    "sdkAccessor": "registration",
-    "sdkMethod": "getRegistrationById"
-  },
-  "getBusinessEntitlementsLimitsV1": {
-    "operationId": "getBusinessEntitlementsLimitsV1",
-    "tagGroup": "business-banking",
-    "tag": "entitlements",
-    "methodName": "getBusinessEntitlements",
-    "httpMethod": "GET",
-    "path": "/v1/business-entitlements-limits",
-    "summary": "Get Business Entitlements Limits",
-    "params": [
-      {
-        "name": "businessId",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "ID of the business"
-      },
-      {
-        "name": "institutionCustomerId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Location Identifier"
-      },
-      {
-        "name": "featureName",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Feature Name"
-      }
-    ],
-    "bodySchema": null,
-    "category": "entitlements",
-    "sdkAccessor": "entitlements",
-    "sdkMethod": "getBusinessEntitlements"
-  },
-  "getUserEntitlementsLimitsV1": {
-    "operationId": "getUserEntitlementsLimitsV1",
-    "tagGroup": "business-banking",
-    "tag": "entitlements",
-    "methodName": "getUserEntitlements",
-    "httpMethod": "GET",
-    "path": "/v1/user-entitlements-limits",
-    "summary": "Get User Entitlements Limits",
-    "params": [
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      },
-      {
-        "name": "institutionCustomerId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Location Identifier (Product Guid)"
-      },
-      {
-        "name": "featureName",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Feature Name"
-      }
-    ],
-    "bodySchema": null,
-    "category": "entitlements",
-    "sdkAccessor": "entitlements",
-    "sdkMethod": "getUserEntitlements"
-  },
-  "listAccountsV1": {
-    "operationId": "listAccountsV1",
-    "tagGroup": "core-banking",
-    "tag": "accounts",
-    "methodName": "list",
-    "httpMethod": "GET",
-    "path": "/v1/accounts",
-    "summary": "List Accounts",
-    "params": [
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      },
-      {
-        "name": "institutionCustomerId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "Business Banking user with multiple institution customers (locations) when not using\ngrouped paging\n",
-        "mutuallyExclusiveWith": [
-          "$apply",
-          "$skipGroups",
-          "$topGroups"
-        ],
-        "type": "string",
-        "description": "Identifies the institution customer (business location) whose accounts should be returned. This parameter is applicable to Business Banking users with access to multiple locations. When provided, results are limited to accounts associated with the specified institution customer."
-      },
-      {
-        "name": "$apply",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "Business Banking user with multiple institution customers when `institutionCustomerId`\nis omitted; requires `$skipGroups` and `$topGroups` on the same request\n",
-        "mutuallyExclusiveWith": [
-          "institutionCustomerId"
-        ],
-        "type": "string",
-        "description": "Groups account results by institution customer for Business Banking users with multiple locations. Only `groupBy(customer)` is supported. When used, both `$skipGroups` and `$topGroups` are required to enable location‑level paging.",
-        "enum": [
-          "groupBy(customer)"
-        ]
-      },
-      {
-        "name": "$skipGroups",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "Business Banking user with multiple institution customers when `institutionCustomerId`\nis omitted; requires `$apply=groupBy(customer)` and `$topGroups` on the same request\n",
-        "mutuallyExclusiveWith": [
-          "institutionCustomerId"
-        ],
-        "type": "integer",
-        "description": "Group‑level offset for Business Banking location paging. Indicates how many institution‑customer groups to skip before returning results. Must be used with `$apply=groupBy(customer)` and `$topGroups`. Valid values range from 0 to the total number of locations minus one.",
-        "format": "int32"
-      },
-      {
-        "name": "$topGroups",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "Business Banking user with multiple institution customers when `institutionCustomerId`\nis omitted; requires `$apply=groupBy(customer)` and `$skipGroups` on the same request\n",
-        "mutuallyExclusiveWith": [
-          "institutionCustomerId"
-        ],
-        "type": "integer",
-        "description": "Specifies the maximum number of institution‑customer groups (business locations) to return in the response when grouped paging is enabled. This parameter is used only with `$apply=groupBy(customer)` and must be provided together with `$skipGroups`. Currently, only a value of `1` is supported.",
-        "format": "int32"
-      },
-      {
-        "name": "viewName",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "- **Omit** `viewName`: return all fields in **`viewname.external`**. Default: `id`, `institutionUserId`, `institutionCustomerId`, `institutionId`, `description`, `accountNumber`, `nickName`, `type`, `category`, `currentBalance`, `availableBalance`, `status`, `allowedActions`, `routingNumber`, `interestRate`, `interestYearToDate`, `micrNumber`, `maturityDate`, `term`, `escrowBalance`, `currentPrincipalBalance`, `nextPaymentAmount`, `nextPaymentDate`, `payOffAmount`, `calculatedPayOffAmount`, `minimumPayment`, `lineOfCreditLimit`, `loanOriginationDate`, `pastPrincipalDueDate`, `lastPrincipalPaymentAmount`, `originalLoanAmount`, `tpvReference`, `lastStatementBalance`, `primaryHolderName`. - **`s`** (**small**): **`viewname.small`** ∩ **`viewname.external`**. Default: `id`, `institutionUserId`, `institutionCustomerId`, `institutionId`, `description`, `accountNumber`, `type`, `category`, `currentBalance`, `availableBalance`, `lastStatementBalance`, `status`, `allowedActions`, `routingNumber`, `maturityDate`, `nextPaymentAmount`, `nextPaymentDate`, `payOffAmount`, `calculatedPayOffAmount`, `tpvReference`. - **`m`** (**medium**): Return only fields that are listed in **`viewname.external`** *and* in **`viewname.small`** ∪ **`viewname.medium`** (the service merges medium with small, then keeps the intersection with external). **Default:** same field set as **Omit** above, **minus** **`micrNumber`**. **`micrNumber`** is partner-allowed in **`viewname.external`** but is **not** present in the default **`viewname.small`** or **`viewname.medium`** lists, so it never appears when `viewName=m`. Field visibility remains subject to OAuth scopes and masking rules.",
-        "enum": [
-          "s",
-          "m"
-        ]
-      },
-      {
-        "name": "crossAccount",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "boolean",
-        "description": "Controls whether cross‑user (joint or cross‑member) accounts are retrieved. When `true` (default), the service may perform additional lookups to include cross‑user accounts the authenticated user is entitled to. When `false`, the service skips the extra lookup to reduce processing time; however, cross‑user accounts may still appear if they are returned by the primary account request.",
-        "default": "true"
-      },
-      {
-        "name": "$filter",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "OData `$filter` expression to narrow the account list. Supported properties: `id`, `nickName`, `type`, `accountNumber`, `category` (for example `DEPOSIT`, `LOAN`, `INVESTMENT`, `TIERED_LOAN`, `CROSS_USER_ACCOUNT`). Only simple filter expressions are supported. Invalid filters return a validation error (for example **ACC_00005**)."
-      },
-      {
-        "name": "additionalFields",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "boolean",
-        "description": "Flag to include additional account metadata. When `true`, the response may include an `additionalInfo` map with supplemental fields not returned by default. Availability of these fields depends on client type, entitlements, and request context.",
-        "default": "false"
-      }
-    ],
-    "bodySchema": null,
-    "category": "accounts",
-    "sdkAccessor": "accounts",
-    "sdkMethod": "list"
-  },
-  "getAccountByIdV1": {
-    "operationId": "getAccountByIdV1",
-    "tagGroup": "core-banking",
-    "tag": "accounts",
-    "methodName": "getAccountById",
-    "httpMethod": "GET",
-    "path": "/v1/accounts/{accountId}",
-    "summary": "Get Account by ID",
-    "params": [
-      {
-        "name": "accountId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The unique identifier for the account."
-      },
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      },
-      {
-        "name": "institutionCustomerId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Identifies the institution customer (business location) whose accounts should be returned. This parameter is applicable to Business Banking users with access to multiple locations. When provided, results are limited to accounts associated with the specified institution customer."
-      },
-      {
-        "name": "viewName",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "- **Omit** `viewName`: return all fields in **`viewname.external`**. Default: `id`, `institutionUserId`, `institutionCustomerId`, `institutionId`, `description`, `accountNumber`, `nickName`, `type`, `category`, `currentBalance`, `availableBalance`, `status`, `allowedActions`, `routingNumber`, `interestRate`, `interestYearToDate`, `micrNumber`, `maturityDate`, `term`, `escrowBalance`, `currentPrincipalBalance`, `nextPaymentAmount`, `nextPaymentDate`, `payOffAmount`, `calculatedPayOffAmount`, `minimumPayment`, `lineOfCreditLimit`, `loanOriginationDate`, `pastPrincipalDueDate`, `lastPrincipalPaymentAmount`, `originalLoanAmount`, `tpvReference`, `lastStatementBalance`, `primaryHolderName`. - **`s`** (**small**): **`viewname.small`** ∩ **`viewname.external`**. Default: `id`, `institutionUserId`, `institutionCustomerId`, `institutionId`, `description`, `accountNumber`, `type`, `category`, `currentBalance`, `availableBalance`, `lastStatementBalance`, `status`, `allowedActions`, `routingNumber`, `maturityDate`, `nextPaymentAmount`, `nextPaymentDate`, `payOffAmount`, `calculatedPayOffAmount`, `tpvReference`. - **`m`** (**medium**): Return only fields that are listed in **`viewname.external`** *and* in **`viewname.small`** ∪ **`viewname.medium`** (the service merges medium with small, then keeps the intersection with external). **Default:** same field set as **Omit** above, **minus** **`micrNumber`**. **`micrNumber`** is partner-allowed in **`viewname.external`** but is **not** present in the default **`viewname.small`** or **`viewname.medium`** lists, so it never appears when `viewName=m`. Field visibility remains subject to OAuth scopes and masking rules.",
-        "enum": [
-          "s",
-          "m"
-        ]
-      },
-      {
-        "name": "crossAccount",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "boolean",
-        "description": "Controls whether cross‑user (joint or cross‑member) accounts are retrieved. When `true` (default), the service may perform additional lookups to include cross‑user accounts the authenticated user is entitled to. When `false`, the service skips the extra lookup to reduce processing time; however, cross‑user accounts may still appear if they are returned by the primary account request.",
-        "default": "true"
-      },
-      {
-        "name": "additionalFields",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "boolean",
-        "description": "Flag to include additional account metadata. When `true`, the response may include an `additionalInfo` map with supplemental fields not returned by default. Availability of these fields depends on client type, entitlements, and request context.",
-        "default": "false"
-      }
-    ],
-    "bodySchema": null,
-    "category": "accounts",
-    "sdkAccessor": "accounts",
-    "sdkMethod": "getAccountById"
-  },
-  "listAccountsLegacyV2": {
-    "operationId": "listAccountsLegacyV2",
-    "tagGroup": "core-banking",
-    "tag": "accounts",
-    "methodName": "listAccountsLegacy",
-    "httpMethod": "GET",
-    "path": "/v2/fis/{di_fiid}/fiCustomers/{di_ficustomer}/accounts",
-    "summary": "List Accounts (Legacy)",
-    "params": [
-      {
-        "name": "di_tid",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging."
-      },
-      {
-        "name": "intuit_IFS_userType",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Specifies the user role for the request. Required for retail sub-users (ENTITLED) and all business users (PRIMARY_ADMIN, SECONDARY_ADMIN, BUSINESS_USER). When set to ENTITLED, the intuit_authid and intuit_ifs_onbehalfofuser headers are required. When set to SECONDARY_ADMIN or BUSINESS_USER, the intuit_authid header is required.",
-        "enum": [
-          "ENTITLED",
-          "PRIMARY_ADMIN",
-          "SECONDARY_ADMIN",
-          "BUSINESS_USER"
-        ]
-      },
-      {
-        "name": "intuit_authid",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique identifier for the authenticated institutional user associated with the account. Required when intuit_IFS_userType is ENTITLED (retail sub-user), SECONDARY_ADMIN, or BUSINESS_USER. Optional for PRIMARY_ADMIN."
-      },
-      {
-        "name": "intuit_IFS_onBehalfOfUser",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Identifier of the primary retail user (member number) on whose behalf a sub-user is making the request. Only applicable for retail sub-user requests (intuit_IFS_userType is ENTITLED)."
-      },
-      {
-        "name": "di_fiid",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Identifier of the financial institution to which the account belongs."
-      },
-      {
-        "name": "di_ficustomer",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique identifier of the customer associated with the account. For retail users, this is the legacy GUID. For business users, this is the institution customer ID (business location)."
-      },
-      {
-        "name": "getCrossAccts",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "boolean",
-        "description": "Indicates whether account data for related users should be included in the account retrieval response. When set to true and supported by the financial institution’s configuration, any related-user accounts not returned by default are retrieved and combined with the primary user’s accounts in a single response.",
-        "default": "false"
-      },
-      {
-        "name": "getExportAcctNum",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "boolean",
-        "description": "Indicates whether an export-formatted account number should be included in the response. When set to true and supported by the financial institution’s configuration, each account includes an exportAccountNumber field suitable for use with financial software such as Quicken or QuickBooks.",
-        "default": "false"
-      },
-      {
-        "name": "validateLocationStatus",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "boolean",
-        "description": "Supported only for Business Banking. When set to true and supported by the financial institution’s configuration, the business TIN is validated with the host system prior to fetching account data.",
-        "default": "false"
-      }
-    ],
-    "bodySchema": null,
-    "category": "accounts",
-    "sdkAccessor": "accounts",
-    "sdkMethod": "listAccountsLegacy"
-  },
-  "searchBankingActivitiesV1": {
-    "operationId": "searchBankingActivitiesV1",
-    "tagGroup": "core-banking",
-    "tag": "banking-activities",
-    "methodName": "searchBankingActivities",
-    "httpMethod": "POST",
-    "path": "/v1/banking-activities",
-    "summary": "Search Banking Activities",
-    "params": [
-      {
-        "name": "Accept-Encoding",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Optional. Defaults to `application/gzip` if omitted. When specified, the value must be one of the supported encodings: `application/gzip`, `gzip`, `deflate`, or `*`; any other value fails request validation. Responses are sent with gzip content encoding."
-      }
-    ],
-    "bodySchema": {
-      "ref": "SearchCriteria"
-    },
-    "category": "banking-activities",
-    "sdkAccessor": "bankingActivities",
-    "sdkMethod": "searchBankingActivities"
-  },
-  "listBankingImagesV1": {
-    "operationId": "listBankingImagesV1",
-    "tagGroup": "core-banking",
-    "tag": "images",
-    "methodName": "listBankingImages",
-    "httpMethod": "GET",
-    "path": "/v1/banking-images",
-    "summary": "List Banking Images",
-    "params": [
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      },
-      {
-        "name": "institutionCustomerId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Identifies the institution customer (business location) whose accounts should be returned. This parameter is applicable to Business Banking users with access to multiple locations. When provided, results are limited to accounts associated with the specified institution customer."
-      },
-      {
-        "name": "accountId",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique identifier of the account associated with the requested banking images."
-      },
-      {
-        "name": "imageType",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Identifies the category of banking document images to return. Allowed values are those of `ImageType`. Required companion query parameters depend on the selected image type."
-      },
-      {
-        "name": "transactionDate",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "imageType is CHECK, DEPOSIT_SLIP, or DEPOSIT_CHECK",
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Posted date (`YYYY-MM-DD`) of the **transaction** for which check, deposit slip, or deposit check images are requested. **Required** when `imageType` is `CHECK`, `DEPOSIT_SLIP`, or `DEPOSIT_CHECK`. The value must be present and parseable. The service retrieves host transactions for the specified account on the given calendar date and resolves the image using `transactionImageNumber` and/or `imageIdentifier`, depending on the image type and institution configuration. The service validates the date against the institution’s configured image retention and expiration policies. When identifier‑based check matching is enabled, this date is still used to scope the host transaction lookup. **Not applicable** to statement‑based image types (`STATEMENT`, `CC_STATEMENT`, `DOCUMENT`); omit this parameter for those requests.",
-        "format": "date"
-      },
-      {
-        "name": "imageIdentifier",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "imageType is DEPOSIT_SLIP or DEPOSIT_CHECK",
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Host‑side identifier for a **transaction image** (check or deposit slip) used to locate the underlying transaction on the host system. When provided, the service compares this value against the transaction image identifier in host transaction data during image resolution. **Required** when `imageType` is `DEPOSIT_SLIP` or `DEPOSIT_CHECK`. If the institution enables deposit check image identifier matching and this parameter is provided, the service resolves the image using this identifier. Otherwise, the service falls back to matching based on `transactionDate` and `transactionImageNumber` as defined for deposit check image retrieval. **Not applicable** to statement‑based image types (`STATEMENT`, `CC_STATEMENT`, `DOCUMENT`); omit this parameter for those requests."
-      },
-      {
-        "name": "transactionImageNumber",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The check number or deposit slip reference associated with the host transaction. Together with `transactionDate`, this value is used to select the corresponding transaction from the host transaction results **unless** identifier‑based matching is enabled for the institution and `imageIdentifier` is used to resolve the transaction instead. When `imageType` is `CHECK` and this parameter is provided, the value must contain **numeric digits only**. Non‑numeric values result in a validation error (`BIS_00009`). For standard check retrieval without identifier‑based matching, this parameter is required together with `transactionDate`. For `DEPOSIT_SLIP` and `DEPOSIT_CHECK`, `imageIdentifier` is required; this parameter may still be forwarded to downstream image retrieval systems where applicable. **Not applicable** to statement‑based image types (`STATEMENT`, `CC_STATEMENT`, `DOCUMENT`); omit this parameter for those requests."
-      },
-      {
-        "name": "statementStartDate",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "imageType is STATEMENT, CC_STATEMENT, or DOCUMENT",
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Inclusive **start** date (`YYYY-MM-DD`) of the statement or document date range when `imageType` is `STATEMENT`, `CC_STATEMENT`, or `DOCUMENT`. **Required together with `statementEndDate`** for these image types. Both dates must be non‑blank and parseable (`BIS_00018` if either is missing or empty). The start date must be on or before `statementEndDate` (`BIS_00019` if not). **Not applicable** to transaction‑based image types (`CHECK`, `DEPOSIT_SLIP`, `DEPOSIT_CHECK`); omit this parameter for those requests.",
-        "format": "date"
-      },
-      {
-        "name": "statementEndDate",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "imageType is STATEMENT, CC_STATEMENT, or DOCUMENT",
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Inclusive **end** date (`YYYY-MM-DD`) of the statement or document date range when `imageType` is `STATEMENT`, `CC_STATEMENT`, or `DOCUMENT`. **Required together with `statementStartDate`** for these image types. Both dates must be non‑blank and parseable (`BIS_00018` if either is missing or empty). The end date must be on or after `statementStartDate` (`BIS_00019` if not). **Not applicable** to transaction‑based image types (`CHECK`, `DEPOSIT_SLIP`, `DEPOSIT_CHECK`); omit this parameter for those requests.",
-        "format": "date"
-      },
-      {
-        "name": "statementPreview",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "boolean",
-        "description": "Optional flag applicable when `imageType` is `STATEMENT`, `CC_STATEMENT`, or `DOCUMENT`. If this parameter is **omitted**, no preview flag is passed to the downstream statement image service. When set to **true**, the service includes the downstream query parameter `Preview=true` on the FICDS statement image request, enabling **statement list preview** behavior for integrations that require it. When set to **false**, the preview flag is not added. **Not applicable** to transaction‑based image types (`CHECK`, `DEPOSIT_SLIP`, `DEPOSIT_CHECK`); omit this parameter for those requests."
-      }
-    ],
-    "bodySchema": null,
-    "category": "images",
-    "sdkAccessor": "images",
-    "sdkMethod": "listBankingImages"
-  },
-  "getBankingImageByIdV1": {
-    "operationId": "getBankingImageByIdV1",
-    "tagGroup": "core-banking",
-    "tag": "images",
-    "methodName": "getBankingImageById",
-    "httpMethod": "GET",
-    "path": "/v1/banking-images/{bankingImageId}",
-    "summary": "Get Banking Image by ID",
-    "params": [
-      {
-        "name": "bankingImageId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique identifier of the banking image to be retrieved."
-      },
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      },
-      {
-        "name": "institutionCustomerId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Identifies the institution customer (business location) whose accounts should be returned. This parameter is applicable to Business Banking users with access to multiple locations. When provided, results are limited to accounts associated with the specified institution customer."
-      },
-      {
-        "name": "accountId",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique identifier of the account associated with the requested banking images."
-      },
-      {
-        "name": "imageType",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Identifies the category of banking document images to return. Allowed values are those of `ImageType`. Required companion query parameters depend on the selected image type."
-      },
-      {
-        "name": "transactionDate",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "imageType is CHECK, DEPOSIT_SLIP, or DEPOSIT_CHECK",
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Posted date (`YYYY-MM-DD`) of the **transaction** for which check, deposit slip, or deposit check images are requested. **Required** when `imageType` is `CHECK`, `DEPOSIT_SLIP`, or `DEPOSIT_CHECK`. The value must be present and parseable. The service retrieves host transactions for the specified account on the given calendar date and resolves the image using `transactionImageNumber` and/or `imageIdentifier`, depending on the image type and institution configuration. The service validates the date against the institution’s configured image retention and expiration policies. When identifier‑based check matching is enabled, this date is still used to scope the host transaction lookup. **Not applicable** to statement‑based image types (`STATEMENT`, `CC_STATEMENT`, `DOCUMENT`); omit this parameter for those requests.",
-        "format": "date"
-      },
-      {
-        "name": "imageIdentifier",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "imageType is DEPOSIT_SLIP or DEPOSIT_CHECK",
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Host‑side identifier for a **transaction image** (check or deposit slip) used to locate the underlying transaction on the host system. When provided, the service compares this value against the transaction image identifier in host transaction data during image resolution. **Required** when `imageType` is `DEPOSIT_SLIP` or `DEPOSIT_CHECK`. If the institution enables deposit check image identifier matching and this parameter is provided, the service resolves the image using this identifier. Otherwise, the service falls back to matching based on `transactionDate` and `transactionImageNumber` as defined for deposit check image retrieval. **Not applicable** to statement‑based image types (`STATEMENT`, `CC_STATEMENT`, `DOCUMENT`); omit this parameter for those requests."
-      },
-      {
-        "name": "statementDate",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "imageType is STATEMENT, CC_STATEMENT, or DOCUMENT",
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Applicable when `imageType` is `STATEMENT`, `CC_STATEMENT`, or `DOCUMENT`. Identifies the **statement calendar date** (`YYYY-MM-DD`) to send to the downstream FICDS statement image service when retrieving a single statement or document. When **omitted**, the downstream request may also omit `statementDate`, allowing the host to resolve the document using the statement identifier alone. If this parameter is **present**, it must be non‑blank and parseable as a date; otherwise the request fails (`BIS_00022` for empty values, `BIS_00003` for invalid or unparseable dates). **Not applicable** to transaction‑based image types (`CHECK`, `DEPOSIT_SLIP`, `DEPOSIT_CHECK`); omit this parameter for those requests.",
-        "format": "date"
-      }
-    ],
-    "bodySchema": null,
-    "category": "images",
-    "sdkAccessor": "images",
-    "sdkMethod": "getBankingImageById"
-  },
-  "listAccountTransactionsV1": {
-    "operationId": "listAccountTransactionsV1",
-    "tagGroup": "core-banking",
-    "tag": "transactions",
-    "methodName": "listAccountTransactions",
-    "httpMethod": "GET",
-    "path": "/v1/transactions",
-    "summary": "List Account Transactions",
-    "params": [
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      },
-      {
-        "name": "institutionCustomerId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Identifies the institution customer (business location) whose accounts should be returned. This parameter is applicable to Business Banking users with access to multiple locations. When provided, results are limited to accounts associated with the specified institution customer."
-      },
-      {
-        "name": "accountId",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique identifier of the account associated with the requested transactions."
-      },
-      {
-        "name": "startDate",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Inclusive beginning of the transaction date range, specified as an ISO 8601 calendar date (YYYY-MM-DD). If omitted, the service applies institution defaults: when endDate is provided, startDate is derived from it using the FI‑configured default range (adjusted when retrieveFutureTransactions is enabled). If both dates are omitted, the service builds a default range ending in the near future based on FI configuration. When both startDate and endDate are supplied, startDate must be on or before endDate; invalid values or ranges result in error TXN_10001.",
-        "format": "date"
       },
       {
         "name": "endDate",
@@ -4528,76 +4226,215 @@ const OPERATIONS: Record<string, OperationInfo> = {
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Inclusive end of the transaction date range, specified as an ISO 8601 calendar date (YYYY-MM-DD). When retrieveFutureTransactions is true, any supplied endDate is ignored and the service sets the end date to today plus an FI‑configured number of future days. If endDate is omitted but startDate is provided, the service derives the end date using FI defaults, adjusting to a future‑days window when applicable. When both dates are supplied, endDate must be on or after startDate; invalid values or ranges result in error TXN_10001.",
-        "format": "date"
+        "description": "endDate"
       },
       {
-        "name": "retrieveFutureTransactions",
+        "name": "eventIds",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "array",
+        "description": "eventIds"
+      },
+      {
+        "name": "id",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "integer",
+        "description": "id",
+        "format": "int64"
+      },
+      {
+        "name": "pushStatus",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "array",
+        "description": "pushStatus",
+        "enum": [
+          "SUCCESS",
+          "FAILURE",
+          "IN_PROCESS"
+        ]
+      },
+      {
+        "name": "readFlag",
         "in": "query",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "boolean",
-        "description": "When set to true, overrides the effective endDate to today plus an FI‑configured number of future days; any provided endDate is ignored. The calculated end date is used for all subsequent date‑range logic, including defaulting startDate when omitted.",
-        "default": "false"
+        "description": "readFlag"
       },
       {
-        "name": "$skip",
+        "name": "smsStatus",
         "in": "query",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
-        "type": "integer",
-        "description": "OData‑style parameter that specifies the number of transactions to omit from the start of the date‑range result set before $top is applied. May be used alone or together with $top. The value must be a non‑negative integer; negative values are rejected with TXN_10005. If $skip is greater than or equal to the number of transactions in range, the result set is empty. Pagination links are included when used with $top. Pagination errors may result in TXN_20006. Processing order: date range → $skip / $top → $filter → isCreditTransaction"
+        "type": "array",
+        "description": "smsStatus",
+        "enum": [
+          "SUCCESS",
+          "FAILURE",
+          "IN_PROCESS"
+        ]
       },
       {
-        "name": "$top",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "integer",
-        "description": "OData‑style parameter that limits the maximum number of transactions returned after $skip is applied. May be used alone or together with $skip. If the value is below the FI‑configured minimum transactions per request, it is raised to that minimum. Pagination links are included when used with $skip. Pagination errors may result in TXN_20006. Processing order: date range → $skip / $top → $filter → isCreditTransaction"
-      },
-      {
-        "name": "$filter",
+        "name": "startDate",
         "in": "query",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "OData $filter expression evaluated in memory on each transaction after the date range is applied and after $skip / $top paging. The expression is parsed using Apache Olingo and evaluated against each transaction. Supported properties include id and description (case‑insensitive). Supported operators and functions include eq, ne, ge, gt, le, lt, and, or, string and integer literals, and string functions contains, tolower, and toupper. Unsupported expressions or evaluation errors result in error TXN_20005."
+        "description": "startDate"
       },
       {
-        "name": "isCreditTransaction",
+        "name": "hostUserId",
         "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      },
+      {
+        "name": "institutionCustomerId",
+        "in": "header",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
-        "type": "boolean",
-        "description": "Optional filter that narrows results based on a transaction’s credit or debit designation. When set to true, only credit transactions are returned; when set to false, only debit (non‑credit) transactions are returned. When omitted, no credit/debit filtering is applied and both types are returned, subject to date range, $skip / $top, and $filter."
-      },
-      {
-        "name": "additionalFields",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "boolean",
-        "description": "When set to true, the service retrieves the institution's time zone along with the transaction data and includes a top‑level additionalInfo object in the response containing timeZone (time zone ID), timeZoneOffset (GMT offset in whole hours). If the time‑zone lookup fails, the request fails entirely.",
-        "default": "false"
+        "type": "string",
+        "description": "institutionCustomerId"
       }
     ],
     "bodySchema": null,
-    "category": "transactions",
-    "sdkAccessor": "transactions",
-    "sdkMethod": "listAccountTransactions"
+    "category": "history-and-events",
+    "sdkAccessor": "historyAndEvents",
+    "sdkMethod": "listHistory"
+  },
+  "getAlertHistoryContentV1": {
+    "operationId": "getAlertHistoryContentV1",
+    "tagGroup": "alerts-and-notifications",
+    "tag": "history-and-events",
+    "methodName": "getHistoryContent",
+    "httpMethod": "GET",
+    "path": "/v1/alert-history-content",
+    "summary": "Get Alert History",
+    "params": [
+      {
+        "name": "alertHistoryId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "alertHistoryId"
+      },
+      {
+        "name": "eventId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "eventId"
+      },
+      {
+        "name": "id",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "integer",
+        "description": "id",
+        "format": "int64"
+      }
+    ],
+    "bodySchema": null,
+    "category": "history-and-events",
+    "sdkAccessor": "historyAndEvents",
+    "sdkMethod": "getHistoryContent"
+  },
+  "publishAlertEventsV1": {
+    "operationId": "publishAlertEventsV1",
+    "tagGroup": "alerts-and-notifications",
+    "tag": "history-and-events",
+    "methodName": "publishEvents",
+    "httpMethod": "POST",
+    "path": "/v1/realtime-events",
+    "summary": "Publish Alert Event",
+    "params": [
+      {
+        "name": "institutionCustomerId",
+        "in": "header",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "institutionCustomerId"
+      },
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      }
+    ],
+    "bodySchema": {
+      "ref": "Event1"
+    },
+    "category": "history-and-events",
+    "sdkAccessor": "historyAndEvents",
+    "sdkMethod": "publishEvents"
   },
   "listInstitutionDisclosuresV1": {
     "operationId": "listInstitutionDisclosuresV1",
@@ -4878,389 +4715,1023 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "sdkAccessor": "userDisclosures",
     "sdkMethod": "deleteUserDisclosure"
   },
-  "getCustomerAccountsTransactionsV1": {
-    "operationId": "getCustomerAccountsTransactionsV1",
-    "tagGroup": "core-banking",
-    "tag": "accounts",
-    "methodName": "getCustomerAccountsTransactions",
-    "httpMethod": "GET",
-    "path": "/v1/customers/{customerId}:accounts",
-    "summary": "Retrieve Customer Accounts with Transactions",
+  "uploadUserListFileV3": {
+    "operationId": "uploadUserListFileV3",
+    "tagGroup": "customer-campaigns",
+    "tag": "experience-groups",
+    "methodName": "uploadUserListFile",
+    "httpMethod": "PUT",
+    "path": "/v3/groups/{groupId}/participants",
+    "summary": "Upload Group Participants File",
     "params": [
       {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "customerId",
+        "name": "groupId",
         "in": "path",
         "required": true,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Unique identifier for the institution customer associated with the financial institution."
-      },
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      }
-    ],
-    "bodySchema": null,
-    "category": "accounts",
-    "sdkAccessor": "accounts",
-    "sdkMethod": "getCustomerAccountsTransactions"
-  },
-  "createAchPaymentV1": {
-    "operationId": "createAchPaymentV1",
-    "tagGroup": "business-banking",
-    "tag": "payments",
-    "methodName": "createAchPayment",
-    "httpMethod": "POST",
-    "path": "/v1/ach-payments",
-    "summary": "Create an ACH Payment",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Login ID of the user."
+        "description": ""
       }
     ],
     "bodySchema": {
-      "ref": "AchPayment"
+      "ref": "FileUpload"
     },
-    "category": "payments",
-    "sdkAccessor": "payments",
-    "sdkMethod": "createAchPayment"
+    "category": "experience-groups",
+    "sdkAccessor": "experienceGroups",
+    "sdkMethod": "uploadUserListFile"
   },
-  "getAchPaymentsV1": {
-    "operationId": "getAchPaymentsV1",
-    "tagGroup": "business-banking",
-    "tag": "payments",
-    "methodName": "getAchPayments",
+  "createExperienceGroupV3": {
+    "operationId": "createExperienceGroupV3",
+    "tagGroup": "customer-campaigns",
+    "tag": "experience-groups",
+    "methodName": "createExperienceGroup",
+    "httpMethod": "POST",
+    "path": "/v3/groups",
+    "summary": "Create Experience Group",
+    "params": [],
+    "bodySchema": {
+      "ref": "GroupBaseRequestDTO"
+    },
+    "category": "experience-groups",
+    "sdkAccessor": "experienceGroups",
+    "sdkMethod": "createExperienceGroup"
+  },
+  "listExperienceGroupsV3": {
+    "operationId": "listExperienceGroupsV3",
+    "tagGroup": "customer-campaigns",
+    "tag": "experience-groups",
+    "methodName": "listExperienceGroups",
     "httpMethod": "GET",
-    "path": "/v1/ach-payments",
-    "summary": "Get List of ACH Payments",
+    "path": "/v3/groups",
+    "summary": "List Experience Groups",
     "params": [
       {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Login ID of the user."
-      },
-      {
-        "name": "fromDate",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Start date (YYYY-MM-DD).",
-        "format": "date"
-      },
-      {
-        "name": "toDate",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "End date (YYYY-MM-DD). Must be >= fromDate, max 30 days.",
-        "format": "date"
-      },
-      {
-        "name": "paymentStatus",
+        "name": "pageable",
         "in": "query",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Comma-separated payment statuses (e.g. PENDING_COMPANY_APPROVAL, SCHEDULED, PROCESSED). Used only for list."
-      },
-      {
-        "name": "paymentType",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Comma-separated types to include. Allowed values ACH_PAYMENT, ACH_COLLECTION. Defaults to both when omitted. Used only for list."
+        "description": ""
       }
     ],
     "bodySchema": null,
-    "category": "payments",
-    "sdkAccessor": "payments",
-    "sdkMethod": "getAchPayments"
+    "category": "experience-groups",
+    "sdkAccessor": "experienceGroups",
+    "sdkMethod": "listExperienceGroups"
   },
-  "getAchPaymentByPaymentIdV1": {
-    "operationId": "getAchPaymentByPaymentIdV1",
-    "tagGroup": "business-banking",
-    "tag": "payments",
-    "methodName": "getAchPayment",
+  "getJobErrorsV3": {
+    "operationId": "getJobErrorsV3",
+    "tagGroup": "customer-campaigns",
+    "tag": "jobs",
+    "methodName": "getJobErrors",
     "httpMethod": "GET",
-    "path": "/v1/ach-payments/{paymentId}",
-    "summary": "Get ACH Payment by Payment ID",
+    "path": "/v3/jobs/{jobId}/errors",
+    "summary": "Get Job Errors",
     "params": [
       {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Login ID of the user."
-      },
-      {
-        "name": "paymentId",
+        "name": "jobId",
         "in": "path",
         "required": true,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Payment ID"
+        "description": ""
+      },
+      {
+        "name": "pageable",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
       }
     ],
     "bodySchema": null,
-    "category": "payments",
-    "sdkAccessor": "payments",
-    "sdkMethod": "getAchPayment"
+    "category": "jobs",
+    "sdkAccessor": "jobs",
+    "sdkMethod": "getJobErrors"
   },
-  "createWirePaymentV1": {
-    "operationId": "createWirePaymentV1",
-    "tagGroup": "business-banking",
-    "tag": "payments",
-    "methodName": "createWirePayment",
-    "httpMethod": "POST",
-    "path": "/v1/wire-payments",
-    "summary": "Create a Wire Payment",
+  "getJobV3": {
+    "operationId": "getJobV3",
+    "tagGroup": "customer-campaigns",
+    "tag": "jobs",
+    "methodName": "getJob",
+    "httpMethod": "GET",
+    "path": "/v3/jobs/{jobId}",
+    "summary": "Get Job by ID",
     "params": [
       {
-        "name": "correlationId",
-        "in": "header",
+        "name": "jobId",
+        "in": "path",
         "required": true,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
+        "description": ""
+      }
+    ],
+    "bodySchema": null,
+    "category": "jobs",
+    "sdkAccessor": "jobs",
+    "sdkMethod": "getJob"
+  },
+  "listJobsV3": {
+    "operationId": "listJobsV3",
+    "tagGroup": "customer-campaigns",
+    "tag": "jobs",
+    "methodName": "listJobs",
+    "httpMethod": "GET",
+    "path": "/v3/jobs",
+    "summary": "List Jobs",
+    "params": [
+      {
+        "name": "pageable",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
       },
       {
-        "name": "loginId",
+        "name": "groupId",
         "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "bodySchema": null,
+    "category": "jobs",
+    "sdkAccessor": "jobs",
+    "sdkMethod": "listJobs"
+  },
+  "deleteExperienceGroupV3": {
+    "operationId": "deleteExperienceGroupV3",
+    "tagGroup": "customer-campaigns",
+    "tag": "experience-groups",
+    "methodName": "deleteExperienceGroup",
+    "httpMethod": "DELETE",
+    "path": "/v3/groups/{groupId}",
+    "summary": "Delete Experience Group",
+    "params": [
+      {
+        "name": "groupId",
+        "in": "path",
         "required": true,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Login ID of the user."
+        "description": ""
+      }
+    ],
+    "bodySchema": null,
+    "category": "experience-groups",
+    "sdkAccessor": "experienceGroups",
+    "sdkMethod": "deleteExperienceGroup"
+  },
+  "updateExperienceGroupV3": {
+    "operationId": "updateExperienceGroupV3",
+    "tagGroup": "customer-campaigns",
+    "tag": "experience-groups",
+    "methodName": "updateExperienceGroup",
+    "httpMethod": "PUT",
+    "path": "/v3/groups/{groupId}",
+    "summary": "Update Experience Group",
+    "params": [
+      {
+        "name": "groupId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
       }
     ],
     "bodySchema": {
-      "ref": "WirePayment"
+      "ref": "GroupBaseRequestDTO"
     },
-    "category": "payments",
-    "sdkAccessor": "payments",
-    "sdkMethod": "createWirePayment"
+    "category": "experience-groups",
+    "sdkAccessor": "experienceGroups",
+    "sdkMethod": "updateExperienceGroup"
   },
-  "getWirePaymentsV1": {
-    "operationId": "getWirePaymentsV1",
-    "tagGroup": "business-banking",
-    "tag": "payments",
-    "methodName": "getWirePayments",
-    "httpMethod": "GET",
-    "path": "/v1/wire-payments",
-    "summary": "Get List of Wire Payments",
+  "createUserListV1": {
+    "operationId": "createUserListV1",
+    "tagGroup": "customer-campaigns",
+    "tag": "promotions-suite",
+    "methodName": "createUserList",
+    "httpMethod": "POST",
+    "path": "/pss/v1/fis/{fiId}/audiences/userListJobs",
+    "summary": "Create User List Upload Job",
     "params": [
       {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Login ID of the user."
-      },
-      {
-        "name": "fromDate",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Start date (YYYY-MM-DD).",
-        "format": "date"
-      },
-      {
-        "name": "toDate",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "End date (YYYY-MM-DD). Must be >= fromDate, max 30 days.",
-        "format": "date"
-      },
-      {
-        "name": "paymentStatus",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Comma-separated payment statuses (e.g. PENDING_COMPANY_APPROVAL, SCHEDULED, PROCESSED). Used only for list."
-      },
-      {
-        "name": "paymentType",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Comma-separated types to include. Allowed values WIRE_DOMESTIC, WIRE_INTERNATIONAL. Defaults to both when omitted. Used only for list."
-      }
-    ],
-    "bodySchema": null,
-    "category": "payments",
-    "sdkAccessor": "payments",
-    "sdkMethod": "getWirePayments"
-  },
-  "getWirePaymentByPaymentIdV1": {
-    "operationId": "getWirePaymentByPaymentIdV1",
-    "tagGroup": "business-banking",
-    "tag": "payments",
-    "methodName": "getWirePayment",
-    "httpMethod": "GET",
-    "path": "/v1/wire-payments/{paymentId}",
-    "summary": "Get Wire Payment by Payment ID",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "UUID used to trace and correlate requests across services for debugging and logging.",
-        "format": "uuid"
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Login ID of the user."
-      },
-      {
-        "name": "paymentId",
+        "name": "fiId",
         "in": "path",
         "required": true,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Payment ID"
+        "description": "Identifies the financial institution"
+      },
+      {
+        "name": "di_tid",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "originating_ip",
+        "in": "header",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The IP address of the device making the request. If not provided, the IP address logged will be extracted from the HTTP request."
+      }
+    ],
+    "bodySchema": {
+      "ref": "UserList"
+    },
+    "category": "promotions-suite",
+    "sdkAccessor": "promotionsSuite",
+    "sdkMethod": "createUserList"
+  },
+  "getUserListStatusV1": {
+    "operationId": "getUserListStatusV1",
+    "tagGroup": "customer-campaigns",
+    "tag": "promotions-suite",
+    "methodName": "getUserListStatus",
+    "httpMethod": "GET",
+    "path": "/pss/v1/fis/{fiId}/audiences/userListJobs/{jobId}",
+    "summary": "Get User List Upload Status",
+    "params": [
+      {
+        "name": "fiId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Identifies the financial institution"
+      },
+      {
+        "name": "jobId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The ID of the user list upload job to check. A job ID is returned in the response of a successful request to enqueue a user list upload job"
+      },
+      {
+        "name": "di_tid",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "originating_ip",
+        "in": "header",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The IP address of the device making the request. If not provided, the IP address logged will be extracted from the HTTP request."
       }
     ],
     "bodySchema": null,
-    "category": "payments",
-    "sdkAccessor": "payments",
-    "sdkMethod": "getWirePayment"
+    "category": "promotions-suite",
+    "sdkAccessor": "promotionsSuite",
+    "sdkMethod": "getUserListStatus"
+  },
+  "getUserListDetailsV1": {
+    "operationId": "getUserListDetailsV1",
+    "tagGroup": "customer-campaigns",
+    "tag": "audience",
+    "methodName": "getUserListDetails",
+    "httpMethod": "GET",
+    "path": "/v1/userlists",
+    "summary": "Get User List Details",
+    "params": [
+      {
+        "name": "userlistFileName",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "viewName",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "bodySchema": null,
+    "category": "audience",
+    "sdkAccessor": "audience",
+    "sdkMethod": "getUserListDetails"
+  },
+  "createUserListMetadataV1": {
+    "operationId": "createUserListMetadataV1",
+    "tagGroup": "customer-campaigns",
+    "tag": "audience",
+    "methodName": "createUserListMetadata",
+    "httpMethod": "POST",
+    "path": "/v1/userlists",
+    "summary": "Create User List Metadata",
+    "params": [],
+    "bodySchema": {
+      "ref": "UserListsDTO"
+    },
+    "category": "audience",
+    "sdkAccessor": "audience",
+    "sdkMethod": "createUserListMetadata"
+  },
+  "getMxPlatformProxyV1": {
+    "operationId": "getMxPlatformProxyV1",
+    "tagGroup": "mx",
+    "tag": "mx-platform",
+    "methodName": "getMxPlatformProxy",
+    "httpMethod": "GET",
+    "path": "/mx/{mxPlatformResourcePath}",
+    "summary": "Passthrough Read",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ext_host",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Platform upstream host for gateway routing. This header is removed before the request is forwarded to MX. Use `api.mx.com` for production or `int-api.mx.com` for sandbox environments."
+      },
+      {
+        "name": "Accept-Version",
+        "in": "header",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Platform API version for content negotiation. Forwarded to MX without modification. Supported values include `v20250224` and `v20111101`."
+      },
+      {
+        "name": "mxPlatformResourcePath",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Platform resource path appended after `/mx/`. Include the path segments, URL extension, and any query parameters defined for the target endpoint in the [MX Platform APIs v20250224](https://docs.mx.com/api-reference/platform-api/reference/mx-platform-api) and [MX Platform APIs v20111101](https://docs.mx.com/api-reference/platform-api/v20111101/reference/mx-platform-api) documentation. For example, listing users maps to `/mx/users`, reading a user maps to `/mx/users/{user_guid}`, and listing accounts for a user maps to `/mx/users/{user_guid}/accounts`."
+      }
+    ],
+    "bodySchema": null,
+    "category": "mx-platform",
+    "sdkAccessor": "mxPlatform",
+    "sdkMethod": "getMxPlatformProxy"
+  },
+  "postMxPlatformProxyV1": {
+    "operationId": "postMxPlatformProxyV1",
+    "tagGroup": "mx",
+    "tag": "mx-platform",
+    "methodName": "postMxPlatformProxy",
+    "httpMethod": "POST",
+    "path": "/mx/{mxPlatformResourcePath}",
+    "summary": "Passthrough Create",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ext_host",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Platform upstream host for gateway routing. This header is removed before the request is forwarded to MX. Use `api.mx.com` for production or `int-api.mx.com` for sandbox environments."
+      },
+      {
+        "name": "Accept-Version",
+        "in": "header",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Platform API version for content negotiation. Forwarded to MX without modification. Supported values include `v20250224` and `v20111101`."
+      },
+      {
+        "name": "mxPlatformResourcePath",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Platform resource path appended after `/mx/`. Include the path segments, URL extension, and any query parameters defined for the target endpoint in the [MX Platform APIs v20250224](https://docs.mx.com/api-reference/platform-api/reference/mx-platform-api) and [MX Platform APIs v20111101](https://docs.mx.com/api-reference/platform-api/v20111101/reference/mx-platform-api) documentation. For example, listing users maps to `/mx/users`, reading a user maps to `/mx/users/{user_guid}`, and listing accounts for a user maps to `/mx/users/{user_guid}/accounts`."
+      }
+    ],
+    "bodySchema": null,
+    "category": "mx-platform",
+    "sdkAccessor": "mxPlatform",
+    "sdkMethod": "postMxPlatformProxy"
+  },
+  "putMxPlatformProxyV1": {
+    "operationId": "putMxPlatformProxyV1",
+    "tagGroup": "mx",
+    "tag": "mx-platform",
+    "methodName": "putMxPlatformProxy",
+    "httpMethod": "PUT",
+    "path": "/mx/{mxPlatformResourcePath}",
+    "summary": "Passthrough Update",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ext_host",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Platform upstream host for gateway routing. This header is removed before the request is forwarded to MX. Use `api.mx.com` for production or `int-api.mx.com` for sandbox environments."
+      },
+      {
+        "name": "Accept-Version",
+        "in": "header",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Platform API version for content negotiation. Forwarded to MX without modification. Supported values include `v20250224` and `v20111101`."
+      },
+      {
+        "name": "mxPlatformResourcePath",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Platform resource path appended after `/mx/`. Include the path segments, URL extension, and any query parameters defined for the target endpoint in the [MX Platform APIs v20250224](https://docs.mx.com/api-reference/platform-api/reference/mx-platform-api) and [MX Platform APIs v20111101](https://docs.mx.com/api-reference/platform-api/v20111101/reference/mx-platform-api) documentation. For example, listing users maps to `/mx/users`, reading a user maps to `/mx/users/{user_guid}`, and listing accounts for a user maps to `/mx/users/{user_guid}/accounts`."
+      }
+    ],
+    "bodySchema": null,
+    "category": "mx-platform",
+    "sdkAccessor": "mxPlatform",
+    "sdkMethod": "putMxPlatformProxy"
+  },
+  "deleteMxPlatformProxyV1": {
+    "operationId": "deleteMxPlatformProxyV1",
+    "tagGroup": "mx",
+    "tag": "mx-platform",
+    "methodName": "deleteMxPlatformProxy",
+    "httpMethod": "DELETE",
+    "path": "/mx/{mxPlatformResourcePath}",
+    "summary": "Passthrough Delete",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ext_host",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Platform upstream host for gateway routing. This header is removed before the request is forwarded to MX. Use `api.mx.com` for production or `int-api.mx.com` for sandbox environments."
+      },
+      {
+        "name": "Accept-Version",
+        "in": "header",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Platform API version for content negotiation. Forwarded to MX without modification. Supported values include `v20250224` and `v20111101`."
+      },
+      {
+        "name": "mxPlatformResourcePath",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Platform resource path appended after `/mx/`. Include the path segments, URL extension, and any query parameters defined for the target endpoint in the [MX Platform APIs v20250224](https://docs.mx.com/api-reference/platform-api/reference/mx-platform-api) and [MX Platform APIs v20111101](https://docs.mx.com/api-reference/platform-api/v20111101/reference/mx-platform-api) documentation. For example, listing users maps to `/mx/users`, reading a user maps to `/mx/users/{user_guid}`, and listing accounts for a user maps to `/mx/users/{user_guid}/accounts`."
+      }
+    ],
+    "bodySchema": null,
+    "category": "mx-platform",
+    "sdkAccessor": "mxPlatform",
+    "sdkMethod": "deleteMxPlatformProxy"
+  },
+  "getMxRealTimeProxyV1": {
+    "operationId": "getMxRealTimeProxyV1",
+    "tagGroup": "mx",
+    "tag": "real-time",
+    "methodName": "getMxRealTimeProxy",
+    "httpMethod": "GET",
+    "path": "/mx/{institutionId}/{mxRealTimeResourcePath}",
+    "summary": "Passthrough Read",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ext_host",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Real Time upstream host for gateway routing. This header is removed before the request is forwarded to MX. Use `live.moneydesktop.com` for production or `int-live.moneydesktop.com` for sandbox environments."
+      },
+      {
+        "name": "institutionId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the financial institution, used as the MX `client_id` path segment when forwarding requests to MX."
+      },
+      {
+        "name": "mxRealTimeResourcePath",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Real Time resource path appended after `/mx/{institutionId}/`. Include the path segments, URL extension, and any query parameters defined for the target endpoint in the [MX Real Time APIs](https://docs.mx.com/api-reference/more-apis/mdx/mdx-real-time/) documentation. For example, creating a user maps to `/mx/{institutionId}/users`, creating a member maps to `/mx/{institutionId}/users/{user_id}/members`, and creating an account maps to `/mx/{institutionId}/users/{user_id}/members/{member_id}/accounts`."
+      }
+    ],
+    "bodySchema": null,
+    "category": "real-time",
+    "sdkAccessor": "realTime",
+    "sdkMethod": "getMxRealTimeProxy"
+  },
+  "postMxRealTimeProxyV1": {
+    "operationId": "postMxRealTimeProxyV1",
+    "tagGroup": "mx",
+    "tag": "real-time",
+    "methodName": "postMxRealTimeProxy",
+    "httpMethod": "POST",
+    "path": "/mx/{institutionId}/{mxRealTimeResourcePath}",
+    "summary": "Passthrough Create",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ext_host",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Real Time upstream host for gateway routing. This header is removed before the request is forwarded to MX. Use `live.moneydesktop.com` for production or `int-live.moneydesktop.com` for sandbox environments."
+      },
+      {
+        "name": "institutionId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the financial institution, used as the MX `client_id` path segment when forwarding requests to MX."
+      },
+      {
+        "name": "mxRealTimeResourcePath",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Real Time resource path appended after `/mx/{institutionId}/`. Include the path segments, URL extension, and any query parameters defined for the target endpoint in the [MX Real Time APIs](https://docs.mx.com/api-reference/more-apis/mdx/mdx-real-time/) documentation. For example, creating a user maps to `/mx/{institutionId}/users`, creating a member maps to `/mx/{institutionId}/users/{user_id}/members`, and creating an account maps to `/mx/{institutionId}/users/{user_id}/members/{member_id}/accounts`."
+      }
+    ],
+    "bodySchema": null,
+    "category": "real-time",
+    "sdkAccessor": "realTime",
+    "sdkMethod": "postMxRealTimeProxy"
+  },
+  "putMxRealTimeProxyV1": {
+    "operationId": "putMxRealTimeProxyV1",
+    "tagGroup": "mx",
+    "tag": "real-time",
+    "methodName": "putMxRealTimeProxy",
+    "httpMethod": "PUT",
+    "path": "/mx/{institutionId}/{mxRealTimeResourcePath}",
+    "summary": "Passthrough Update",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ext_host",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Real Time upstream host for gateway routing. This header is removed before the request is forwarded to MX. Use `live.moneydesktop.com` for production or `int-live.moneydesktop.com` for sandbox environments."
+      },
+      {
+        "name": "institutionId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the financial institution, used as the MX `client_id` path segment when forwarding requests to MX."
+      },
+      {
+        "name": "mxRealTimeResourcePath",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Real Time resource path appended after `/mx/{institutionId}/`. Include the path segments, URL extension, and any query parameters defined for the target endpoint in the [MX Real Time APIs](https://docs.mx.com/api-reference/more-apis/mdx/mdx-real-time/) documentation. For example, creating a user maps to `/mx/{institutionId}/users`, creating a member maps to `/mx/{institutionId}/users/{user_id}/members`, and creating an account maps to `/mx/{institutionId}/users/{user_id}/members/{member_id}/accounts`."
+      }
+    ],
+    "bodySchema": null,
+    "category": "real-time",
+    "sdkAccessor": "realTime",
+    "sdkMethod": "putMxRealTimeProxy"
+  },
+  "deleteMxRealTimeProxyV1": {
+    "operationId": "deleteMxRealTimeProxyV1",
+    "tagGroup": "mx",
+    "tag": "real-time",
+    "methodName": "deleteMxRealTimeProxy",
+    "httpMethod": "DELETE",
+    "path": "/mx/{institutionId}/{mxRealTimeResourcePath}",
+    "summary": "Passthrough Delete",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ext_host",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Real Time upstream host for gateway routing. This header is removed before the request is forwarded to MX. Use `live.moneydesktop.com` for production or `int-live.moneydesktop.com` for sandbox environments."
+      },
+      {
+        "name": "institutionId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the financial institution, used as the MX `client_id` path segment when forwarding requests to MX."
+      },
+      {
+        "name": "mxRealTimeResourcePath",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Real Time resource path appended after `/mx/{institutionId}/`. Include the path segments, URL extension, and any query parameters defined for the target endpoint in the [MX Real Time APIs](https://docs.mx.com/api-reference/more-apis/mdx/mdx-real-time/) documentation. For example, creating a user maps to `/mx/{institutionId}/users`, creating a member maps to `/mx/{institutionId}/users/{user_id}/members`, and creating an account maps to `/mx/{institutionId}/users/{user_id}/members/{member_id}/accounts`."
+      }
+    ],
+    "bodySchema": null,
+    "category": "real-time",
+    "sdkAccessor": "realTime",
+    "sdkMethod": "deleteMxRealTimeProxy"
+  },
+  "getMXReportingProxyV1": {
+    "operationId": "getMXReportingProxyV1",
+    "tagGroup": "mx",
+    "tag": "reporting",
+    "methodName": "getMXReportingProxy",
+    "httpMethod": "GET",
+    "path": "/mx/{mxReportingResourcePath}",
+    "summary": "Passthrough Read",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ext_host",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Reporting upstream host for gateway routing. This header is removed before the request is forwarded to MX. Use `logs.moneydesktop.com` for production or `int-logs.moneydesktop.com` for sandbox environments."
+      },
+      {
+        "name": "mxReportingResourcePath",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX Reporting resource path appended after `/mx/`. Include the path segments, URL extension, and any query parameters defined for the target endpoint in the [MX Reporting APIs](https://docs.mx.com/api-reference/more-apis/reporting/) documentation. `client_id` is replaced with `institutionId` in the path segment. `institutionId` is the financial institution identifier, used as the MX `client_id` path segment when forwarding requests to MX, and must match the identifier in the OAuth V2 access token. For example, downloading daily files maps to `/mx/download/{institutionId}/{date}/{resource_type}/{action}` and downloading snapshots maps to `/mx/snapshot/{institutionId}/{snapshot_guid}/{file_name}`."
+      }
+    ],
+    "bodySchema": null,
+    "category": "reporting",
+    "sdkAccessor": "reporting",
+    "sdkMethod": "getMXReportingProxy"
+  },
+  "getMxSsoProxyV1": {
+    "operationId": "getMxSsoProxyV1",
+    "tagGroup": "mx",
+    "tag": "sso",
+    "methodName": "getMxSsoProxy",
+    "httpMethod": "GET",
+    "path": "/mx/{institutionId}/{mxSsoResourcePath}",
+    "summary": "Passthrough Read",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ext_host",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX SSO upstream host for gateway routing. This header is removed before the request is forwarded to MX. Use `sso.moneydesktop.com` for production or `int-sso.moneydesktop.com` for sandbox environments."
+      },
+      {
+        "name": "institutionId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the financial institution, used as the MX `client_id` path segment when forwarding requests to MX."
+      },
+      {
+        "name": "mxSsoResourcePath",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX SSO resource path appended after `/mx/{institutionId}/`. Include the path segments, URL extension, and any query parameters defined for the target endpoint in the [MX SSO APIs](https://docs.mx.com/api-reference/sso/v3/) documentation. For example, retrieving API tokens maps to `/mx/{institutionId}/users/{id}/urls`, and retrieving a widget URL without configuration options maps to `/mx/{institutionId}/users/{id}/urls/{type}`."
+      }
+    ],
+    "bodySchema": null,
+    "category": "sso",
+    "sdkAccessor": "sso",
+    "sdkMethod": "getMxSsoProxy"
+  },
+  "postMxSsoProxyV1": {
+    "operationId": "postMxSsoProxyV1",
+    "tagGroup": "mx",
+    "tag": "sso",
+    "methodName": "postMxSsoProxy",
+    "httpMethod": "POST",
+    "path": "/mx/{institutionId}/{mxSsoResourcePath}",
+    "summary": "Passthrough Create",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ext_host",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX SSO upstream host for gateway routing. This header is removed before the request is forwarded to MX. Use `sso.moneydesktop.com` for production or `int-sso.moneydesktop.com` for sandbox environments."
+      },
+      {
+        "name": "institutionId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the financial institution, used as the MX `client_id` path segment when forwarding requests to MX."
+      },
+      {
+        "name": "mxSsoResourcePath",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX SSO resource path appended after `/mx/{institutionId}/`. Include the path segments, URL extension, and any query parameters defined for the target endpoint in the [MX SSO APIs](https://docs.mx.com/api-reference/sso/v3/) documentation. For example, retrieving API tokens maps to `/mx/{institutionId}/users/{id}/urls`, and retrieving a widget URL without configuration options maps to `/mx/{institutionId}/users/{id}/urls/{type}`."
+      }
+    ],
+    "bodySchema": null,
+    "category": "sso",
+    "sdkAccessor": "sso",
+    "sdkMethod": "postMxSsoProxy"
+  },
+  "deleteMxSsoProxyV1": {
+    "operationId": "deleteMxSsoProxyV1",
+    "tagGroup": "mx",
+    "tag": "sso",
+    "methodName": "deleteMxSsoProxy",
+    "httpMethod": "DELETE",
+    "path": "/mx/{institutionId}/{mxSsoResourcePath}",
+    "summary": "Passthrough Delete",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ext_host",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX SSO upstream host for gateway routing. This header is removed before the request is forwarded to MX. Use `sso.moneydesktop.com` for production or `int-sso.moneydesktop.com` for sandbox environments."
+      },
+      {
+        "name": "institutionId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the financial institution, used as the MX `client_id` path segment when forwarding requests to MX."
+      },
+      {
+        "name": "mxSsoResourcePath",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Specifies the MX SSO resource path appended after `/mx/{institutionId}/`. Include the path segments, URL extension, and any query parameters defined for the target endpoint in the [MX SSO APIs](https://docs.mx.com/api-reference/sso/v3/) documentation. For example, retrieving API tokens maps to `/mx/{institutionId}/users/{id}/urls`, and retrieving a widget URL without configuration options maps to `/mx/{institutionId}/users/{id}/urls/{type}`."
+      }
+    ],
+    "bodySchema": null,
+    "category": "sso",
+    "sdkAccessor": "sso",
+    "sdkMethod": "deleteMxSsoProxy"
   }
 };
 

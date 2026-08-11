@@ -5,9 +5,67 @@ All notable changes to the Candescent Digital Insight TypeScript SDK will be doc
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-The npm package (`@cdx-forge/di-typescript-sdk`) version and the Candescent DI OpenAPI
-specification version are tracked separately. Each SDK release notes which spec file and
-version it was generated from ([`candescent-dev/openapi`](https://github.com/candescent-dev/openapi/tree/v1.6.0)).
+## [1.2.0] - 2026-08-11
+
+_Updated for auto-generated SDK sync on 2026-07-21._
+
+### Version alignment
+
+| Package | Version |
+|---------|---------|
+| TypeScript SDK (`@cdx-forge/di-typescript-sdk`) | **1.2.0** |
+| OpenAPI spec (`openapi/candescent-di-api.yaml`) | **1.8.0** |
+
+### Changed
+- Regenerated TypeScript SDK for OpenAPI spec v1.6.0 → v1.8.0.
+- Operations: **+17** / **-8**
+- API tags: **+4** / **-3**
+
+### Added API tags
+
+- `MX Platform`
+- `Real Time`
+- `Reporting`
+- `SSO`
+
+### Removed API tags
+
+- `Data`
+- `Users`
+- `Widgets`
+
+### Added API operations
+
+- `createAccessTokenV1`
+- `createAccessTokenV2`
+- `deleteMxPlatformProxyV1`
+- `deleteMxRealTimeProxyV1`
+- `deleteMxSsoProxyV1`
+- `generateAuthorizationCodeV1`
+- `getInstitutionUserV2`
+- `getMXReportingProxyV1`
+- `getMxPlatformProxyV1`
+- `getMxRealTimeProxyV1`
+- `getMxSsoProxyV1`
+- `postMxPlatformProxyV1`
+- `postMxRealTimeProxyV1`
+- `postMxSsoProxyV1`
+- `putMxPlatformProxyV1`
+- `putMxRealTimeProxyV1`
+- `revokeAccessTokenV2`
+
+### Removed API operations
+
+- `createLegacyTokenV1`
+- `createTokenV1`
+- `downloadTransactionLogsV1`
+- `getAuthorizationCodeV1`
+- `getMxUserV1`
+- `getMxWidgetUrlV1`
+- `listMxUsersV1`
+- `revokeTokenV1`
+
+---
 
 ## [1.0.0] - 2026-06-17
 

@@ -1,4 +1,6 @@
 /**
+ * OpenAPI spec: v1.8.0
+ * Client: dual-token / OAuth Basic auth via CandescentClient.
  * Pagination patterns: demonstrates the four pagination styles used by the
  * Candescent DI API, plus the SDK's PageIterator abstraction that unifies them.
  *

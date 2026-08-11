@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@cdx-forge/di-typescript-sdk':
-        specifier: 1.0.0
-        version: 1.0.0
+        specifier: 1.2.0
+        version: 1.2.0
     devDependencies:
       '@types/node':
         specifier: ^25.5.2
@@ -21,8 +21,8 @@ importers:
 
 packages:
 
-  '@cdx-forge/di-typescript-sdk@1.0.0':
-    resolution: {integrity: sha512-lNgT6dOBaQurrVgYHZs+GruLeLY1ETfXIeybdG/aIR4j02mH/IZShImkWtuYFf7IpozdnLMlhxRy59uWTh1Sug==}
+  '@cdx-forge/di-typescript-sdk@1.2.0':
+    resolution: {integrity: sha512-aOGwyngxsFhsDdrH3XGKq5LIvwGgIFNCv6UnJ9L8uGCTwjm/TA+EkA+8AhTGMLLpmn3l+mnG+2I+Q5D+PKHnGA==}
     engines: {node: '>=20'}
 
   '@types/node@25.9.3':
@@ -38,7 +38,7 @@ packages:
 
 snapshots:
 
-  '@cdx-forge/di-typescript-sdk@1.0.0': {}
+  '@cdx-forge/di-typescript-sdk@1.2.0': {}
 
   '@types/node@25.9.3':
     dependencies:

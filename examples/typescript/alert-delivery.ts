@@ -13,13 +13,17 @@
  *   CANDESCENT_CUSTOMER_ID        — institutionCustomerId for publish / history
  *   CANDESCENT_ALERT_CONTACT_EMAIL — destination email for publish (optional)
  *
+ * OpenAPI spec: v1.8.0
+ * Client: dual-token / OAuth Basic auth via CandescentClient.
+ *
  * Run: npx tsx examples/typescript/alert-delivery.ts
  */
 
 import {
   CandescentClient,
+  NotFoundError,
   type AlertHistorySummaryResources,
-  type Event,
+  type Event1,
 } from "@cdx-forge/di-typescript-sdk";
 import { envSetStatus, redact } from "./_helpers.ts";
 
@@ -73,7 +77,13 @@ async function main(): Promise<void> {
       console.log("\n  No alert history records returned.");
     }
   } catch (e: unknown) {
-    console.log(`  Failed: ${e}`);
+    if (e instanceof NotFoundError) {
+      console.log(
+        "  Skipped: no alert history records found for this user in staging",
+      );
+    } else {
+      console.log(`  Failed: ${e}`);
+    }
   }
 
   // ── 8. Publish Events ─────────────────────────────────────────────────
@@ -108,7 +118,7 @@ async function main(): Promise<void> {
   try {
     await client.historyAndEvents.publishEvents(
       {
-        event: publishBody as Event,
+        event1: publishBody as Event1,
         ...userIdParam,
         ...(INSTITUTION_CUSTOMER_ID
           ? { institutionCustomerId: INSTITUTION_CUSTOMER_ID }

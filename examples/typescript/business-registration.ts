@@ -1,4 +1,6 @@
 /**
+ * OpenAPI spec: v1.8.0
+ * Client: dual-token / OAuth Basic auth via CandescentClient.
  * Business Banking Registration example: register a business, look up by
  * confirmation number and registration ID, retrieve registration config,
  * and query business details using multiple search types.

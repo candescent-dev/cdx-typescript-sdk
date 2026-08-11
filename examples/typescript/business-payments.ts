@@ -1,4 +1,6 @@
 /**
+ * OpenAPI spec: v1.8.0
+ * Client: dual-token / OAuth Basic auth via CandescentClient.
  * Business Payments (ACH & Wire) example: create and list ACH/Wire payments
  * through the Business Banking Payments API.
  *

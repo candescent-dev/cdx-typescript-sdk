@@ -55,7 +55,6 @@ import {
   AudienceApi,
   BankingActivitiesApi,
   ContactInfoApi,
-  DataApi,
   ElectronicStatementsApi,
   EntitlementsApi,
   ExperienceGroupsApi,
@@ -65,6 +64,7 @@ import {
   InstitutionDisclosuresApi,
   InstitutionPreferencesApi,
   JobsApi,
+  MXPlatformApi,
   NotificationChannelsApi,
   OAuthV1Api,
   OAuthV2Api,
@@ -72,17 +72,18 @@ import {
   ProfileApi,
   ProfileAndStatusApi,
   PromotionsSuiteApi,
+  RealTimeApi,
   RecipientsApi,
   RegistrationApi,
+  ReportingApi,
   RegistrationAndAccessApi,
+  SSOApi,
   SystemAlertsApi,
   TemplatesApi,
   TransactionsApi,
   TransfersApi,
   UserDisclosuresApi,
   UserPreferencesApi,
-  UsersApi,
-  WidgetsApi,
 } from "@cdx-forge/di-typescript-sdk/dist/generated/src/apis/index.js";
 
 export { type RequestOptions } from "./transport.js";
@@ -121,6 +122,39 @@ const V1_PATH_SEGMENTS = [
 
 function isV1Path(url: string): boolean {
   return V1_PATH_SEGMENTS.some((seg) => url.includes(seg));
+}
+
+/** OAuth token/revoke endpoints authenticate with client Basic auth, not Bearer. */
+function isOAuthClientAuthPath(url: string): boolean {
+  return (
+    url.includes("/oauth2/v1/token") ||
+    url.includes("/oauth2/v1/revoke") ||
+    url.includes("/v1/oauth/token")
+  );
+}
+
+function oauthClientAuthHeaders(
+  url: string,
+  clientId: string,
+  clientSecret: string,
+  institutionId: string,
+  existing: Record<string, string>,
+): Record<string, string> {
+  const uuid = crypto.randomUUID();
+  const isV1Token = url.includes("/v1/oauth/token");
+  const tidKey = isV1Token ? "di_tid" : "transactionid";
+  const fiKey = isV1Token ? "di_fiid" : "institutionId";
+  return {
+    Accept: "application/json",
+    "Content-Type": "application/x-www-form-urlencoded",
+    ...existing,
+    Authorization:
+      "Basic " +
+      Buffer.from(`${clientId}:${clientSecret}`, "utf8").toString("base64"),
+    [tidKey]: uuid,
+    [fiKey]: institutionId,
+    correlationId: uuid,
+  };
 }
 
 // ── XML → JSON transparent conversion ───────────────────────────────
@@ -416,7 +450,6 @@ export class CandescentClient {
   readonly audience: AudienceApi;
   readonly bankingActivities: BankingActivitiesApi;
   readonly contactInfo: ContactInfoApi;
-  readonly data: DataApi;
   readonly electronicStatements: ElectronicStatementsApi;
   readonly entitlements: EntitlementsApi;
   readonly experienceGroups: ExperienceGroupsApi;
@@ -426,6 +459,7 @@ export class CandescentClient {
   readonly institutionDisclosures: InstitutionDisclosuresApi;
   readonly institutionPreferences: InstitutionPreferencesApi;
   readonly jobs: JobsApi;
+  readonly mxPlatform: MXPlatformApi;
   readonly notificationChannels: NotificationChannelsApi;
   readonly oAuthV1: OAuthV1Api;
   readonly oAuthV2: OAuthV2Api;
@@ -435,15 +469,16 @@ export class CandescentClient {
   readonly promotionsSuite: PromotionsSuiteApi;
   readonly recipients: RecipientsApi;
   readonly registration: RegistrationApi;
+  readonly realTime: RealTimeApi;
+  readonly reporting: ReportingApi;
   readonly registrationAndAccess: RegistrationAndAccessApi;
+  readonly sso: SSOApi;
   readonly systemAlerts: SystemAlertsApi;
   readonly templates: TemplatesApi;
   readonly transactions: TransactionsApi;
   readonly transfers: TransfersApi;
   readonly userDisclosures: UserDisclosuresApi;
   readonly userPreferences: UserPreferencesApi;
-  readonly users: UsersApi;
-  readonly widgets: WidgetsApi;
 
   constructor(config: ClientConfig) {
     const baseUrl = config.baseUrl ?? config.environment ?? Environment.Stage;
@@ -488,6 +523,37 @@ export class CandescentClient {
 
     const dualTokenMiddleware: Middleware = {
       async pre(context) {
+        const existingHeaders = context.init.headers as Record<string, string>;
+
+        if (isOAuthClientAuthPath(context.url)) {
+          if (!config.clientId || !config.clientSecret) {
+            const headers: Record<string, string> = {
+              Accept: "application/json",
+              ...existingHeaders,
+            };
+            if (debugMode) {
+              const method = context.init.method ?? "GET";
+              console.debug(`[candescent] ${method} ${context.url}`, headers);
+            }
+            return { url: context.url, init: { ...context.init, headers } };
+          }
+
+          const headers = oauthClientAuthHeaders(
+            context.url,
+            config.clientId,
+            config.clientSecret,
+            institutionId,
+            existingHeaders,
+          );
+          if (debugMode) {
+            const method = context.init.method ?? "GET";
+            const safeHeaders = { ...headers };
+            delete safeHeaders["Authorization"];
+            console.debug(`[candescent] ${method} ${context.url}`, safeHeaders);
+          }
+          return { url: context.url, init: { ...context.init, headers } };
+        }
+
         const isV1 = isV1Path(context.url);
         const tp = isV1 ? v1tp : v2tp;
         const token = await tp.getToken();
@@ -495,7 +561,7 @@ export class CandescentClient {
         const tidKey = isV1 ? "di_tid" : "transactionId";
         const headers: Record<string, string> = {
           Accept: "application/json",
-          ...(context.init.headers as Record<string, string>),
+          ...existingHeaders,
           Authorization: `${token.tokenType} ${token.token}`,
           [tidKey]: uuid,
           correlationId: uuid,
@@ -541,7 +607,6 @@ export class CandescentClient {
     this.audience = new AudienceApi(generatedConfig);
     this.bankingActivities = new BankingActivitiesApi(generatedConfig);
     this.contactInfo = new ContactInfoApi(generatedConfig);
-    this.data = new DataApi(generatedConfig);
     this.electronicStatements = new ElectronicStatementsApi(generatedConfig);
     this.entitlements = new EntitlementsApi(generatedConfig);
     this.experienceGroups = new ExperienceGroupsApi(generatedConfig);
@@ -551,6 +616,7 @@ export class CandescentClient {
     this.institutionDisclosures = new InstitutionDisclosuresApi(generatedConfig);
     this.institutionPreferences = new InstitutionPreferencesApi(generatedConfig);
     this.jobs = new JobsApi(generatedConfig);
+    this.mxPlatform = new MXPlatformApi(generatedConfig);
     this.notificationChannels = new NotificationChannelsApi(generatedConfig);
     this.oAuthV1 = new OAuthV1Api(generatedConfig);
     this.oAuthV2 = new OAuthV2Api(generatedConfig);
@@ -560,15 +626,16 @@ export class CandescentClient {
     this.promotionsSuite = new PromotionsSuiteApi(generatedConfig);
     this.recipients = new RecipientsApi(generatedConfig);
     this.registration = new RegistrationApi(generatedConfig);
+    this.realTime = new RealTimeApi(generatedConfig);
+    this.reporting = new ReportingApi(generatedConfig);
     this.registrationAndAccess = new RegistrationAndAccessApi(generatedConfig);
+    this.sso = new SSOApi(generatedConfig);
     this.systemAlerts = new SystemAlertsApi(generatedConfig);
     this.templates = new TemplatesApi(generatedConfig);
     this.transactions = new TransactionsApi(generatedConfig);
     this.transfers = new TransfersApi(generatedConfig);
     this.userDisclosures = new UserDisclosuresApi(generatedConfig);
     this.userPreferences = new UserPreferencesApi(generatedConfig);
-    this.users = new UsersApi(generatedConfig);
-    this.widgets = new WidgetsApi(generatedConfig);
   }
 
   async close(): Promise<void> {

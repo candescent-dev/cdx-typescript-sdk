@@ -1,4 +1,5 @@
 /**
+ * OpenAPI spec: v1.8.0
  * Customer Management example: get contact methods, update contact info,
  * reset password, and unlock a user account.
  *
@@ -19,6 +20,9 @@
 
 import {
   CandescentClient,
+  NotFoundError,
+  ContactMethod1ContactMethodTypeEnum,
+  ContactMethod1ProtocolEnum,
   type ContactMethodResponse,
   type ContactInfo,
   type ResetPasswordRequest,
@@ -64,6 +68,13 @@ async function main(): Promise<void> {
     if (methods.contactMethods?.length) {
       contactMethodId = methods.contactMethods[0].id;
       console.log(`\n  First contact method ID: ${contactMethodId}`);
+      const protocol = methods.contactMethods[0].protocol;
+      if (protocol === ContactMethod1ProtocolEnum.SMS) {
+        console.log("  First contact method protocol: SMS (ContactMethod1ProtocolEnum)");
+      }
+      console.log(
+        `  Supported contact method types include ${ContactMethod1ContactMethodTypeEnum.PERSONAL_EMAIL}`,
+      );
     }
   } catch (e: unknown) {
     console.log(`  Failed: ${e}`);
@@ -105,7 +116,7 @@ async function main(): Promise<void> {
     try {
       const resetPasswordRequest: ResetPasswordRequest = {
         contactMethodId,
-        protocol: "SMS",
+        protocol: ContactMethod1ProtocolEnum.SMS,
       };
 
       await client.registrationAndAccess.resetPassword({
@@ -126,12 +137,24 @@ async function main(): Promise<void> {
 
   console.log("\n=== Step 4: Unlock User ===");
   try {
-    await client.registrationAndAccess.unlockUser({
-      customerId,
+    const status = await client.profileAndStatus.getUserStatus({
+      institutionUserId: customerId,
+      userIdType: "CUSTOMER_ID",
     });
-    console.log("  User unlocked successfully (no response body expected)");
+    if (!status.locked) {
+      console.log("  Skipped: user is not in locked status — unlock not needed");
+    } else {
+      await client.registrationAndAccess.unlockUser({
+        customerId,
+      });
+      console.log("  User unlocked successfully (no response body expected)");
+    }
   } catch (e: unknown) {
-    console.log(`  Failed: ${e}`);
+    if (e instanceof NotFoundError && /locked/i.test(String(e))) {
+      console.log("  Skipped: user is not in locked status — unlock not needed");
+    } else {
+      console.log(`  Failed: ${e}`);
+    }
   }
 
   await client.close();

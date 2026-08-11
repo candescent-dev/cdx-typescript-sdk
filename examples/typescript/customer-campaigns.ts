@@ -1,4 +1,6 @@
 /**
+ * OpenAPI spec: v1.8.0
+ * Client: dual-token / OAuth Basic auth via CandescentClient.
  * Covers APIs split across Experience Groups, Jobs, Audience, and Promotions Suite.
  *
  * The SDK handles all complexity transparently:
