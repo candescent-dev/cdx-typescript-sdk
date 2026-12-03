@@ -483,64 +483,13 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "sdkAccessor": "profileAndStatus",
     "sdkMethod": "getInformation"
   },
-  "getEstatementsReport": {
-    "operationId": "getEstatementsReport",
-    "tagGroup": "documents-and-preferences",
-    "tag": "electronic-statements",
-    "methodName": "getEstatementsReport",
-    "httpMethod": "POST",
-    "path": "/v1/reports/e-statements",
-    "summary": "Fetch Opt-in Data",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      },
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      }
-    ],
-    "bodySchema": {
-      "ref": "EStatementReportRequest"
-    },
-    "category": "electronic-statements",
-    "sdkAccessor": "electronicStatements",
-    "sdkMethod": "getEstatementsReport"
-  },
   "getCustomerContactMethods": {
     "operationId": "getCustomerContactMethods",
     "tagGroup": "customer-management",
     "tag": "contact-info",
     "methodName": "getContactMethods",
     "httpMethod": "GET",
-    "path": "/v1/customers/{customerId}/contact-methods",
+    "path": "/ux-users/v1/customers/{customerId}/contact-methods",
     "summary": "Fetch Contact Methods",
     "params": [
       {
@@ -691,167 +640,6 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "category": "contact-info",
     "sdkAccessor": "contactInfo",
     "sdkMethod": "updateContactInfo"
-  },
-  "getDisclosuresByAccountId": {
-    "operationId": "getDisclosuresByAccountId",
-    "tagGroup": "documents-and-preferences",
-    "tag": "electronic-statements",
-    "methodName": "getDisclosuresByAccount",
-    "httpMethod": "GET",
-    "path": "/v1/e-statements/{accountId}/disclosures",
-    "summary": "Fetch Disclosure Information",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      },
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      },
-      {
-        "name": "accountId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "Unique identifier of financial institution customer account"
-      }
-    ],
-    "bodySchema": null,
-    "category": "electronic-statements",
-    "sdkAccessor": "electronicStatements",
-    "sdkMethod": "getDisclosuresByAccount"
-  },
-  "updateStatementDeliveryPreference": {
-    "operationId": "updateStatementDeliveryPreference",
-    "tagGroup": "documents-and-preferences",
-    "tag": "electronic-statements",
-    "methodName": "updateStatementDeliveryPreference",
-    "httpMethod": "PUT",
-    "path": "/v1/e-statements/preference",
-    "summary": "Update Account Electronic Statement Preferences",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      },
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      }
-    ],
-    "bodySchema": {
-      "ref": "EStatementRequest"
-    },
-    "category": "electronic-statements",
-    "sdkAccessor": "electronicStatements",
-    "sdkMethod": "updateStatementDeliveryPreference"
-  },
-  "updateUserEStatementPreferencesV2": {
-    "operationId": "updateUserEStatementPreferencesV2",
-    "tagGroup": "documents-and-preferences",
-    "tag": "electronic-statements",
-    "methodName": "updateEStatementPreferences",
-    "httpMethod": "PUT",
-    "path": "/v2/e-statements/user/preferences",
-    "summary": "Update User Electronic Statement Preferences",
-    "params": [
-      {
-        "name": "correlationId",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      },
-      {
-        "name": "hostUserId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "loginId"
-        ],
-        "type": "string",
-        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
-      },
-      {
-        "name": "loginId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": true,
-        "conditionalReason": "grant_type=client_credentials",
-        "mutuallyExclusiveWith": [
-          "hostUserId"
-        ],
-        "type": "string",
-        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
-      }
-    ],
-    "bodySchema": {
-      "ref": "EStatementPreferencesRequest"
-    },
-    "category": "electronic-statements",
-    "sdkAccessor": "electronicStatements",
-    "sdkMethod": "updateEStatementPreferences"
   },
   "getInstitutionUserV1": {
     "operationId": "getInstitutionUserV1",
@@ -4715,18 +4503,179 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "sdkAccessor": "userDisclosures",
     "sdkMethod": "deleteUserDisclosure"
   },
-  "uploadUserListFileV3": {
-    "operationId": "uploadUserListFileV3",
-    "tagGroup": "customer-campaigns",
-    "tag": "experience-groups",
-    "methodName": "uploadUserListFile",
-    "httpMethod": "PUT",
-    "path": "/v3/groups/{groupId}/participants",
-    "summary": "Upload Group Participants File",
+  "getEStatementAccountPreferencesV1": {
+    "operationId": "getEStatementAccountPreferencesV1",
+    "tagGroup": "documents-and-preferences",
+    "tag": "electronic-statements",
+    "methodName": "getEStatementAccountPreferences",
+    "httpMethod": "GET",
+    "path": "/v1/e-statements/{accountId}/disclosures",
+    "summary": "Retrieve E-Statement Account Preferences",
     "params": [
       {
-        "name": "groupId",
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "accountId",
         "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "The unique identifier for the account."
+      },
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      }
+    ],
+    "bodySchema": null,
+    "category": "electronic-statements",
+    "sdkAccessor": "electronicStatements",
+    "sdkMethod": "getEStatementAccountPreferences"
+  },
+  "updateEStatementAccountPreferencesV1": {
+    "operationId": "updateEStatementAccountPreferencesV1",
+    "tagGroup": "documents-and-preferences",
+    "tag": "electronic-statements",
+    "methodName": "updateEStatementAccountPreferences",
+    "httpMethod": "PUT",
+    "path": "/v1/e-statements/preference",
+    "summary": "Update E-Statement Account Preferences",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      }
+    ],
+    "bodySchema": {
+      "ref": "EStatementAccountPreferencesRequest"
+    },
+    "category": "electronic-statements",
+    "sdkAccessor": "electronicStatements",
+    "sdkMethod": "updateEStatementAccountPreferences"
+  },
+  "updateEStatementUserPreferencesV1": {
+    "operationId": "updateEStatementUserPreferencesV1",
+    "tagGroup": "documents-and-preferences",
+    "tag": "electronic-statements",
+    "methodName": "updateEStatementUserPreferences",
+    "httpMethod": "PUT",
+    "path": "/v2/e-statements/user/preferences",
+    "summary": "Update E-Statement User Preferences",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hostUserId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "loginId"
+        ],
+        "type": "string",
+        "description": "Identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `loginId` query parameter."
+      },
+      {
+        "name": "loginId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": true,
+        "conditionalReason": "grant_type=client_credentials",
+        "mutuallyExclusiveWith": [
+          "hostUserId"
+        ],
+        "type": "string",
+        "description": "Login identifier for the user associated with the financial institution. This parameter is **required** when the access token was issued using the `client_credentials` grant type; otherwise, it is optional. Cannot be used with `hostUserId` query parameter."
+      }
+    ],
+    "bodySchema": {
+      "ref": "EStatementUserPreferencesRequest"
+    },
+    "category": "electronic-statements",
+    "sdkAccessor": "electronicStatements",
+    "sdkMethod": "updateEStatementUserPreferences"
+  },
+  "getEStatementsAccountsReportV1": {
+    "operationId": "getEStatementsAccountsReportV1",
+    "tagGroup": "documents-and-preferences",
+    "tag": "electronic-statements",
+    "methodName": "getEStatementsAccountsReport",
+    "httpMethod": "POST",
+    "path": "/v1/reports/e-statements",
+    "summary": "Retrieve E‑Statement Accounts Opt‑In Report",
+    "params": [
+      {
+        "name": "correlationId",
+        "in": "header",
         "required": true,
         "conditionallyRequired": false,
         "conditionalReason": null,
@@ -4736,11 +4685,11 @@ const OPERATIONS: Record<string, OperationInfo> = {
       }
     ],
     "bodySchema": {
-      "ref": "FileUpload"
+      "ref": "EStatementReportRequest"
     },
-    "category": "experience-groups",
-    "sdkAccessor": "experienceGroups",
-    "sdkMethod": "uploadUserListFile"
+    "category": "electronic-statements",
+    "sdkAccessor": "electronicStatements",
+    "sdkMethod": "getEStatementsAccountsReport"
   },
   "createExperienceGroupV3": {
     "operationId": "createExperienceGroupV3",
@@ -4752,7 +4701,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "summary": "Create Experience Group",
     "params": [],
     "bodySchema": {
-      "ref": "GroupBaseRequestDTO"
+      "ref": "ExperienceGroupRequest"
     },
     "category": "experience-groups",
     "sdkAccessor": "experienceGroups",
@@ -4768,140 +4717,44 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "summary": "List Experience Groups",
     "params": [
       {
-        "name": "pageable",
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "integer",
+        "description": "Zero-based page index. Defaults to `0`.",
+        "default": "0",
+        "format": "int32"
+      },
+      {
+        "name": "size",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "integer",
+        "description": "Number of experience groups to return per page. Must be greater than `0`. Defaults to `20`.",
+        "default": "20",
+        "format": "int32"
+      },
+      {
+        "name": "sort",
         "in": "query",
         "required": false,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": ""
+        "description": "Sort results by a supported property and optional direction (`asc` or `desc`). Supported properties are `groupId`, `groupName`, and `groupType.groupTypeName`."
       }
     ],
     "bodySchema": null,
     "category": "experience-groups",
     "sdkAccessor": "experienceGroups",
     "sdkMethod": "listExperienceGroups"
-  },
-  "getJobErrorsV3": {
-    "operationId": "getJobErrorsV3",
-    "tagGroup": "customer-campaigns",
-    "tag": "jobs",
-    "methodName": "getJobErrors",
-    "httpMethod": "GET",
-    "path": "/v3/jobs/{jobId}/errors",
-    "summary": "Get Job Errors",
-    "params": [
-      {
-        "name": "jobId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      },
-      {
-        "name": "pageable",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      }
-    ],
-    "bodySchema": null,
-    "category": "jobs",
-    "sdkAccessor": "jobs",
-    "sdkMethod": "getJobErrors"
-  },
-  "getJobV3": {
-    "operationId": "getJobV3",
-    "tagGroup": "customer-campaigns",
-    "tag": "jobs",
-    "methodName": "getJob",
-    "httpMethod": "GET",
-    "path": "/v3/jobs/{jobId}",
-    "summary": "Get Job by ID",
-    "params": [
-      {
-        "name": "jobId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      }
-    ],
-    "bodySchema": null,
-    "category": "jobs",
-    "sdkAccessor": "jobs",
-    "sdkMethod": "getJob"
-  },
-  "listJobsV3": {
-    "operationId": "listJobsV3",
-    "tagGroup": "customer-campaigns",
-    "tag": "jobs",
-    "methodName": "listJobs",
-    "httpMethod": "GET",
-    "path": "/v3/jobs",
-    "summary": "List Jobs",
-    "params": [
-      {
-        "name": "pageable",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      },
-      {
-        "name": "groupId",
-        "in": "query",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      }
-    ],
-    "bodySchema": null,
-    "category": "jobs",
-    "sdkAccessor": "jobs",
-    "sdkMethod": "listJobs"
-  },
-  "deleteExperienceGroupV3": {
-    "operationId": "deleteExperienceGroupV3",
-    "tagGroup": "customer-campaigns",
-    "tag": "experience-groups",
-    "methodName": "deleteExperienceGroup",
-    "httpMethod": "DELETE",
-    "path": "/v3/groups/{groupId}",
-    "summary": "Delete Experience Group",
-    "params": [
-      {
-        "name": "groupId",
-        "in": "path",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      }
-    ],
-    "bodySchema": null,
-    "category": "experience-groups",
-    "sdkAccessor": "experienceGroups",
-    "sdkMethod": "deleteExperienceGroup"
   },
   "updateExperienceGroupV3": {
     "operationId": "updateExperienceGroupV3",
@@ -4920,35 +4773,226 @@ const OPERATIONS: Record<string, OperationInfo> = {
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": ""
+        "description": "Unique identifier of the experience group.",
+        "format": "uuid"
       }
     ],
     "bodySchema": {
-      "ref": "GroupBaseRequestDTO"
+      "ref": "ExperienceGroupRequest"
     },
     "category": "experience-groups",
     "sdkAccessor": "experienceGroups",
     "sdkMethod": "updateExperienceGroup"
   },
-  "createUserListV1": {
-    "operationId": "createUserListV1",
+  "deleteExperienceGroupV3": {
+    "operationId": "deleteExperienceGroupV3",
     "tagGroup": "customer-campaigns",
-    "tag": "promotions-suite",
-    "methodName": "createUserList",
-    "httpMethod": "POST",
-    "path": "/pss/v1/fis/{fiId}/audiences/userListJobs",
-    "summary": "Create User List Upload Job",
+    "tag": "experience-groups",
+    "methodName": "deleteExperienceGroup",
+    "httpMethod": "DELETE",
+    "path": "/v3/groups/{groupId}",
+    "summary": "Delete Experience Group",
     "params": [
       {
-        "name": "fiId",
+        "name": "groupId",
         "in": "path",
         "required": true,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Identifies the financial institution"
+        "description": "Unique identifier of the experience group.",
+        "format": "uuid"
+      }
+    ],
+    "bodySchema": null,
+    "category": "experience-groups",
+    "sdkAccessor": "experienceGroups",
+    "sdkMethod": "deleteExperienceGroup"
+  },
+  "uploadExperienceGroupParticipantsV3": {
+    "operationId": "uploadExperienceGroupParticipantsV3",
+    "tagGroup": "customer-campaigns",
+    "tag": "experience-groups",
+    "methodName": "uploadExperienceGroupParticipants",
+    "httpMethod": "PUT",
+    "path": "/v3/groups/{groupId}/participants",
+    "summary": "Upload Experience Group Participants",
+    "params": [
+      {
+        "name": "groupId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the experience group.",
+        "format": "uuid"
+      }
+    ],
+    "bodySchema": {
+      "ref": "UploadExperienceGroupParticipantsRequest"
+    },
+    "category": "experience-groups",
+    "sdkAccessor": "experienceGroups",
+    "sdkMethod": "uploadExperienceGroupParticipants"
+  },
+  "listJobsV3": {
+    "operationId": "listJobsV3",
+    "tagGroup": "customer-campaigns",
+    "tag": "jobs",
+    "methodName": "listJobs",
+    "httpMethod": "GET",
+    "path": "/v3/jobs",
+    "summary": "List Jobs",
+    "params": [
+      {
+        "name": "groupId",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the experience group. When provided, the response includes only import jobs for that group.",
+        "format": "uuid"
       },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "integer",
+        "description": "Zero-based page index. Defaults to `0`.",
+        "default": "0",
+        "format": "int32"
+      },
+      {
+        "name": "size",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "integer",
+        "description": "Number of jobs to return per page. Must be greater than `0`. Defaults to `20`.",
+        "default": "20",
+        "format": "int32"
+      },
+      {
+        "name": "sort",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Sort results by a supported property and optional direction (`asc` or `desc`). Supported properties are `insertDateTime` and `group.groupName`. Sorting by `group.groupName` is supported only when `groupId` is omitted."
+      }
+    ],
+    "bodySchema": null,
+    "category": "jobs",
+    "sdkAccessor": "jobs",
+    "sdkMethod": "listJobs"
+  },
+  "getJobV3": {
+    "operationId": "getJobV3",
+    "tagGroup": "customer-campaigns",
+    "tag": "jobs",
+    "methodName": "getJob",
+    "httpMethod": "GET",
+    "path": "/v3/jobs/{jobId}",
+    "summary": "Get Job by ID",
+    "params": [
+      {
+        "name": "jobId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the import job.",
+        "format": "uuid"
+      }
+    ],
+    "bodySchema": null,
+    "category": "jobs",
+    "sdkAccessor": "jobs",
+    "sdkMethod": "getJob"
+  },
+  "getJobErrorsV3": {
+    "operationId": "getJobErrorsV3",
+    "tagGroup": "customer-campaigns",
+    "tag": "jobs",
+    "methodName": "getJobErrors",
+    "httpMethod": "GET",
+    "path": "/v3/jobs/{jobId}/errors",
+    "summary": "Get Job Errors",
+    "params": [
+      {
+        "name": "jobId",
+        "in": "path",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Unique identifier of the import job.",
+        "format": "uuid"
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "integer",
+        "description": "Zero-based page index. Defaults to `0`.",
+        "default": "0",
+        "format": "int32"
+      },
+      {
+        "name": "size",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "integer",
+        "description": "Number of job errors to return per page. Must be greater than `0`. Defaults to `20`.",
+        "default": "20",
+        "format": "int32"
+      },
+      {
+        "name": "sort",
+        "in": "query",
+        "required": false,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Sort results by a supported property and optional direction (`asc` or `desc`). Supported properties are `lineNbr` and `errorMsg`."
+      }
+    ],
+    "bodySchema": null,
+    "category": "jobs",
+    "sdkAccessor": "jobs",
+    "sdkMethod": "getJobErrors"
+  },
+  "createUserListJobV1": {
+    "operationId": "createUserListJobV1",
+    "tagGroup": "customer-campaigns",
+    "tag": "promotions-suite",
+    "methodName": "createUserListJob",
+    "httpMethod": "POST",
+    "path": "/pss/v1/fis/{fiId}/audiences/userListJobs",
+    "summary": "Create User List Upload Job",
+    "params": [
       {
         "name": "di_tid",
         "in": "header",
@@ -4960,32 +5004,42 @@ const OPERATIONS: Record<string, OperationInfo> = {
         "description": ""
       },
       {
-        "name": "originating_ip",
-        "in": "header",
-        "required": false,
+        "name": "fiId",
+        "in": "path",
+        "required": true,
         "conditionallyRequired": false,
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "The IP address of the device making the request. If not provided, the IP address logged will be extracted from the HTTP request."
+        "description": "Identifier of the financial institution."
       }
     ],
     "bodySchema": {
-      "ref": "UserList"
+      "ref": "UserListJobRequest"
     },
     "category": "promotions-suite",
     "sdkAccessor": "promotionsSuite",
-    "sdkMethod": "createUserList"
+    "sdkMethod": "createUserListJob"
   },
-  "getUserListStatusV1": {
-    "operationId": "getUserListStatusV1",
+  "getUserListJobV1": {
+    "operationId": "getUserListJobV1",
     "tagGroup": "customer-campaigns",
     "tag": "promotions-suite",
-    "methodName": "getUserListStatus",
+    "methodName": "getUserListJob",
     "httpMethod": "GET",
     "path": "/pss/v1/fis/{fiId}/audiences/userListJobs/{jobId}",
-    "summary": "Get User List Upload Status",
+    "summary": "Get User List Upload Job",
     "params": [
+      {
+        "name": "di_tid",
+        "in": "header",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": ""
+      },
       {
         "name": "fiId",
         "in": "path",
@@ -4994,7 +5048,7 @@ const OPERATIONS: Record<string, OperationInfo> = {
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "Identifies the financial institution"
+        "description": "Identifier of the financial institution."
       },
       {
         "name": "jobId",
@@ -5004,68 +5058,13 @@ const OPERATIONS: Record<string, OperationInfo> = {
         "conditionalReason": null,
         "mutuallyExclusiveWith": null,
         "type": "string",
-        "description": "The ID of the user list upload job to check. A job ID is returned in the response of a successful request to enqueue a user list upload job"
-      },
-      {
-        "name": "di_tid",
-        "in": "header",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      },
-      {
-        "name": "originating_ip",
-        "in": "header",
-        "required": false,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": "The IP address of the device making the request. If not provided, the IP address logged will be extracted from the HTTP request."
+        "description": "Identifier of the user list upload job returned by the [Create User List Upload Job](/api/generated/create-user-list-job-v-1/)."
       }
     ],
     "bodySchema": null,
     "category": "promotions-suite",
     "sdkAccessor": "promotionsSuite",
-    "sdkMethod": "getUserListStatus"
-  },
-  "getUserListDetailsV1": {
-    "operationId": "getUserListDetailsV1",
-    "tagGroup": "customer-campaigns",
-    "tag": "audience",
-    "methodName": "getUserListDetails",
-    "httpMethod": "GET",
-    "path": "/v1/userlists",
-    "summary": "Get User List Details",
-    "params": [
-      {
-        "name": "userlistFileName",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      },
-      {
-        "name": "viewName",
-        "in": "query",
-        "required": true,
-        "conditionallyRequired": false,
-        "conditionalReason": null,
-        "mutuallyExclusiveWith": null,
-        "type": "string",
-        "description": ""
-      }
-    ],
-    "bodySchema": null,
-    "category": "audience",
-    "sdkAccessor": "audience",
-    "sdkMethod": "getUserListDetails"
+    "sdkMethod": "getUserListJob"
   },
   "createUserListMetadataV1": {
     "operationId": "createUserListMetadataV1",
@@ -5077,11 +5076,50 @@ const OPERATIONS: Record<string, OperationInfo> = {
     "summary": "Create User List Metadata",
     "params": [],
     "bodySchema": {
-      "ref": "UserListsDTO"
+      "ref": "CreateUserListMetadataRequest"
     },
     "category": "audience",
     "sdkAccessor": "audience",
     "sdkMethod": "createUserListMetadata"
+  },
+  "getUserListDetailsV1": {
+    "operationId": "getUserListDetailsV1",
+    "tagGroup": "customer-campaigns",
+    "tag": "audience",
+    "methodName": "getUserListDetails",
+    "httpMethod": "GET",
+    "path": "/v1/userlists",
+    "summary": "Get User List File Details",
+    "params": [
+      {
+        "name": "userlistFileName",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Name of the SFTP-uploaded user list file. Must follow `FI<fiId>_<fileLabel>_<yyyyMMddHHmmss>.csv`, where `fiId` is a 5-digit financial institution ID."
+      },
+      {
+        "name": "viewName",
+        "in": "query",
+        "required": true,
+        "conditionallyRequired": false,
+        "conditionalReason": null,
+        "mutuallyExclusiveWith": null,
+        "type": "string",
+        "description": "Response view to return: - `fileStatus`: Processing status, job details, and user counts. - `fileErrorReport`: Error report details or report availability information.",
+        "enum": [
+          "fileStatus",
+          "fileErrorReport"
+        ]
+      }
+    ],
+    "bodySchema": null,
+    "category": "audience",
+    "sdkAccessor": "audience",
+    "sdkMethod": "getUserListDetails"
   },
   "getMxPlatformProxyV1": {
     "operationId": "getMxPlatformProxyV1",

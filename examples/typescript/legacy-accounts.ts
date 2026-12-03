@@ -1,7 +1,7 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Legacy accounts example: list accounts via the di_ficustomer legacy endpoint
- * and inspect v1.8.0 balance sub-types on the response.
+ * and inspect v1.11.1 balance sub-types on the response (optional accountStatus fields).
  *
  * Prerequisites:
  *   - Set environment variables: CANDESCENT_CLIENT_ID, CANDESCENT_CLIENT_SECRET,

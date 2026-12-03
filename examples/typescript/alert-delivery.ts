@@ -13,7 +13,7 @@
  *   CANDESCENT_CUSTOMER_ID        — institutionCustomerId for publish / history
  *   CANDESCENT_ALERT_CONTACT_EMAIL — destination email for publish (optional)
  *
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Client: dual-token / OAuth Basic auth via CandescentClient.
  *
  * Run: npx tsx examples/typescript/alert-delivery.ts

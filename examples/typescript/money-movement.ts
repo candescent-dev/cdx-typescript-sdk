@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Client: dual-token / OAuth Basic auth via CandescentClient.
  * End-to-end example: exercise all six Money Movement API operations —
  * recipient CRUD and fund transfers.
@@ -143,7 +143,9 @@ async function main(): Promise<void> {
     "Get Recipient",
   );
 
-  await runExampleStep(
+  await runExampleStepWhen(
+    !!recipientId && recipientId !== "demo-recipient-id",
+    "  Skipped — no recipient ID from create step",
     "\nStep 4 — Update Recipient  [PUT /db-recipients/v1/recipients/{recipientId}]",
     async () => {
       const updateResponse = await client.recipients.updateRecipient({
@@ -156,7 +158,9 @@ async function main(): Promise<void> {
     "Update Recipient",
   );
 
-  await runExampleStep(
+  await runExampleStepWhen(
+    !!recipientId && recipientId !== "demo-recipient-id",
+    "  Skipped — no recipient ID from create step",
     "\nStep 5 — Delete Recipient  [DELETE /db-recipients/v1/recipients/{recipientId}]",
     async () => {
       const deleteResponse = await client.recipients.deleteRecipient({

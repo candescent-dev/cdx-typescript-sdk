@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Authentication lifecycle example: obtain a token, use it, close the client
  * (which revokes tokens), then verify that a new client must be created
  * for further API calls.  Tests both mutually exclusive user-identification

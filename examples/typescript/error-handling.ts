@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Error handling patterns: demonstrates catching specific SDK exceptions.
  *
  * The Candescent SDK maps every HTTP error status to a typed exception so

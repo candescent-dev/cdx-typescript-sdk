@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Client: dual-token / OAuth Basic auth via CandescentClient.
  * Disclosures example: full CRUD lifecycle for both institution-level and
  * user-level disclosures (UserDisclosures / InstitutionDisclosures / ElectronicStatements APIs).
@@ -153,7 +153,7 @@ async function getAccountDisclosuresStep(
 ): Promise<void> {
   console.log(`\n=== Get Disclosures by Account (${label}) ===`);
   try {
-    const acctDisclosures = await client.electronicStatements.getDisclosuresByAccount({
+    const acctDisclosures = await client.electronicStatements.getEStatementAccountPreferences({
       accountId,
       ...userCtx,
     });

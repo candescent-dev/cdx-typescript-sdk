@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Client: dual-token / OAuth Basic auth via CandescentClient.
  * E-Statement Management example: read e-statement disclosures by account,
  * update delivery preferences, and toggle e-statement opt-in.  Tests both
@@ -22,10 +22,11 @@
  */
 
 import {
+  AccountType3,
   CandescentClient,
   NotFoundError,
-  type EStatementRequest,
-  type EStatementPreferencesRequest,
+  type EStatementAccountPreferencesRequest,
+  type EStatementUserPreferencesRequest,
   type EStatementReportRequest,
 } from "@cdx-forge/di-typescript-sdk";
 import { runExampleStep, runExampleStepWhen } from "./_helpers.ts";
@@ -64,7 +65,7 @@ async function runEstatementFlow(
   // Get E-Statement Disclosures by Account
   console.log(`\n=== Get E-Statement Disclosures (${label}) ===`);
   try {
-    const disclosures = await client.electronicStatements.getDisclosuresByAccount({
+    const disclosures = await client.electronicStatements.getEStatementAccountPreferences({
       accountId: acctId,
       ...userCtx,
     });
@@ -76,16 +77,15 @@ async function runEstatementFlow(
   // Update Statement Delivery Preference (single account)
   console.log(`\n=== Update Delivery Preference — opt-in (${label}) ===`);
   try {
-    const request: EStatementRequest = {
-      statementType: "OLS",
+    const request: EStatementAccountPreferencesRequest = {
       activateEstatement: true,
       accountId: acctId,
     };
-    const result = await client.electronicStatements.updateStatementDeliveryPreference({
-      eStatementRequest: request,
+    await client.electronicStatements.updateEStatementAccountPreferences({
+      eStatementAccountPreferencesRequest: request,
       ...userCtx,
     });
-    pretty(`Updated Delivery Preference — ${label}`, result);
+    pretty(`Updated Delivery Preference — ${label}`, { updated: true, accountId: acctId });
   } catch (e: unknown) {
     console.log(`  Failed: ${e}`);
   }
@@ -93,14 +93,14 @@ async function runEstatementFlow(
   // Update E-Statement Preferences (all accounts)
   console.log(`\n=== Update E-Statement Preferences — all accounts (${label}) ===`);
   try {
-    const prefsRequest: EStatementPreferencesRequest = {
+    const prefsRequest: EStatementUserPreferencesRequest = {
       activateEstatement: true,
     };
-    const result = await client.electronicStatements.updateEStatementPreferences({
-      eStatementPreferencesRequest: prefsRequest,
+    await client.electronicStatements.updateEStatementUserPreferences({
+      eStatementUserPreferencesRequest: prefsRequest,
       ...userCtx,
     });
-    pretty(`Updated E-Statement Preferences — ${label}`, result);
+    pretty(`Updated E-Statement Preferences — ${label}`, { updated: true });
   } catch (e: unknown) {
     console.log(`  Failed: ${e}`);
   }
@@ -136,11 +136,11 @@ async function runEstatementsReport(client: CandescentClient): Promise<void> {
     }
     const reportRequest: EStatementReportRequest = {
       customerId: institutionCustomerId,
-      accountType: "SDA",
+      accountType: AccountType3.SAVINGS,
     };
     const userIdParam = HOST_USER_ID ? { hostUserId: HOST_USER_ID } : { loginId: LOGIN_ID! };
     try {
-      const report = await client.electronicStatements.getEstatementsReport({
+      const report = await client.electronicStatements.getEStatementsAccountsReport({
         eStatementReportRequest: reportRequest,
         ...userIdParam,
       });

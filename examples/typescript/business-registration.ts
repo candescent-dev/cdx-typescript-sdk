@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Client: dual-token / OAuth Basic auth via CandescentClient.
  * Business Banking Registration example: register a business, look up by
  * confirmation number and registration ID, retrieve registration config,
@@ -76,12 +76,14 @@ function buildValidRegistration(): Omit<
       firstName: "John",
       lastName: "Doe",
       email: "sdk-admin@example.com",
+      phoneNumber: "415-555-1234",
       userType: BbRegistrationUserType.PRIMARY_ADMIN,
     },
     {
       firstName: "Jane",
       lastName: "Smith",
       email: "sdk-admin2@example.com",
+      phoneNumber: "415-555-5678",
       userType: BbRegistrationUserType.SECONDARY_ADMIN,
     },
   ];
@@ -240,8 +242,32 @@ async function runNegativeRegistrationCases(client: CandescentClient): Promise<v
 
 // ── Main ────────────────────────────────────────────────────────────────
 
+async function resolveBusinessLoginId(
+  client: CandescentClient,
+  bbBusinessId: string | undefined,
+  fallback: string | undefined,
+): Promise<string | undefined> {
+  if (!bbBusinessId) return fallback;
+  try {
+    const details = await client.profile.getBusinessDetails({
+      searchType: "BUSINESS_ID",
+      searchValue: bbBusinessId,
+      includeUsers: true,
+    });
+    const users = details.users ?? [];
+    if (fallback && users.some((u) => u.loginId === fallback)) return fallback;
+    const active = users.find((u) => u.loginId && u.status?.toLowerCase() === "active");
+    if (active?.loginId) {
+      console.log(`\n  Using LOGIN_ID of an active user on business ${bbBusinessId}`);
+      return active.loginId;
+    }
+  } catch {
+    // Fall back to the configured login ID.
+  }
+  return fallback;
+}
+
 async function main(): Promise<void> {
-  const bbLoginId = process.env.CANDESCENT_BB_LOGIN_ID;
   const bbBusinessId = process.env.CANDESCENT_BB_BUSINESS_ID;
 
   const client = CandescentClient.fromEnv();
@@ -254,6 +280,12 @@ async function main(): Promise<void> {
 
   const { confirmationNumber, registrationId } = await createRegistration(client);
   await runRegistrationLookups(client, confirmationNumber, registrationId);
+
+  const bbLoginId = await resolveBusinessLoginId(
+    client,
+    bbBusinessId,
+    process.env.CANDESCENT_BB_LOGIN_ID,
+  );
 
   if (bbLoginId) {
     await runLoginIdBusinessDetails(client, bbLoginId);

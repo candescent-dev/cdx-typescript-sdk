@@ -26,7 +26,7 @@
  *   CANDESCENT_MX_USER_ID    — MX user id field (u-...), or auto-discovered from list
  *   CANDESCENT_ENVIRONMENT — "stage" (default) | "production"
  *
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Client: dual-token / OAuth Basic auth via CandescentClient.
  *
  * Run: npx tsx examples/typescript/mx-service.ts

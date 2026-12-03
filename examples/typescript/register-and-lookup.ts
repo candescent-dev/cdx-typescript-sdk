@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * End-to-end example: register a customer, then look them up via three
  * different Candescent API endpoints and compare the responses.
  *

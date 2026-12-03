@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Client: dual-token / OAuth Basic auth via CandescentClient.
  * Transactions example: list transactions with date-range filters for both
  * retail and business banking users.  Tests both mutually exclusive

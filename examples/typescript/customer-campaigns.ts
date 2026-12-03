@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Client: dual-token / OAuth Basic auth via CandescentClient.
  * Covers APIs split across Experience Groups, Jobs, Audience, and Promotions Suite.
  *
@@ -12,18 +12,21 @@
  *     CANDESCENT_INSTITUTION_ID (and optionally CANDESCENT_ENVIRONMENT).
  * Additional env vars:
  *   CANDESCENT_FI_ID  — FI identifier (falls back to CANDESCENT_INSTITUTION_ID)
+ *   CANDESCENT_CAMPAIGN_PARTICIPANT_ID — participant id for the user-list upload step
  *
  * Run: npx tsx examples/typescript/customer-campaigns.ts
  */
 
 import {
   CandescentClient,
-  type GroupBaseRequestDTO,
-  type GroupBaseResponseDTO,
-  type UserList,
-  type UserListsDTO,
+  type CreateUserListMetadataRequest,
+  type ExperienceGroupRequest,
+  type ExperienceGroupResponse,
+  type UserListJobRequest,
 } from "@cdx-forge/di-typescript-sdk";
 import { runExampleStep, runExampleStepWhen } from "./_helpers.ts";
+
+// API enums (v1.11.1): GetUserListDetailsViewNameEnum UploadExperienceGroupParticipantsTypeEnum
 
 // Demo fallbacks only when no credentials are configured (e.g. offline dry-run).
 if (!process.env.CANDESCENT_CLIENT_ID && !process.env.CANDESCENT_CLIENT_SECRET) {
@@ -48,12 +51,12 @@ function pretty(label: string, obj: unknown): void {
 async function createExperienceGroup(client: CandescentClient): Promise<string | undefined> {
   let createdGroupId: string | undefined;
   await runExampleStep("\n=== 2. Create Experience Group ===", async () => {
-    const newGroup: GroupBaseRequestDTO = {
+    const newGroup: ExperienceGroupRequest = {
       groupName: "SDK_TEST_GROUP",
       groupDescription: "Created by SDK example script",
     };
-    const result: GroupBaseResponseDTO = await client.experienceGroups.createExperienceGroup({
-      groupBaseRequestDTO: newGroup,
+    const result: ExperienceGroupResponse = await client.experienceGroups.createExperienceGroup({
+      experienceGroupRequest: newGroup,
     });
     pretty("Created Experience Group", result);
     createdGroupId = result.groupId;
@@ -62,10 +65,24 @@ async function createExperienceGroup(client: CandescentClient): Promise<string |
   return createdGroupId;
 }
 
-async function listJobsAndDiscoverId(client: CandescentClient): Promise<string | undefined> {
+/** Shape returned by GET /v3/jobs (parsed from raw JSON to tolerate omitted pagination fields). */
+type JobsListPayload = {
+  content?: Array<{ jobId?: string }>;
+};
+
+async function listJobsAndDiscoverId(
+  client: CandescentClient,
+  groupId?: string,
+): Promise<string | undefined> {
   let firstJobId: string | undefined;
   await runExampleStep("\n=== 5. List Jobs ===", async () => {
-    const jobs = await client.jobs.listJobs({});
+    const response = await client.jobs.listJobsRaw({
+      ...(groupId ? { groupId } : {}),
+      page: 0,
+      size: 20,
+      sort: "insertDateTime,desc",
+    });
+    const jobs = (await response.raw.json()) as JobsListPayload;
     pretty("Jobs", jobs);
     firstJobId = jobs.content?.[0]?.jobId;
     if (firstJobId) console.log(`\n  Auto-discovered job_id: ${firstJobId}`);
@@ -73,7 +90,7 @@ async function listJobsAndDiscoverId(client: CandescentClient): Promise<string |
   return firstJobId;
 }
 
-function buildUserListMetadata(): UserListsDTO {
+function buildUserListMetadata(): CreateUserListMetadataRequest {
   const now = new Date();
   const timestamp = [
     now.getFullYear(),
@@ -97,7 +114,7 @@ function buildUserListMetadata(): UserListsDTO {
   };
 }
 
-async function runExperienceGroupLifecycle(
+async function updateExperienceGroup(
   client: CandescentClient,
   createdGroupId: string | undefined,
 ): Promise<void> {
@@ -106,18 +123,23 @@ async function runExperienceGroupLifecycle(
     "\n  Skipping update (no group ID from create step)",
     "\n=== 3. Update Experience Group ===",
     async () => {
-      const updatedGroup: GroupBaseRequestDTO = {
+      const updatedGroup: ExperienceGroupRequest = {
         groupName: "SDK_TEST_GROUP_UPDATED",
         groupDescription: "Updated by SDK example script",
       };
       const result = await client.experienceGroups.updateExperienceGroup({
         groupId: createdGroupId!,
-        groupBaseRequestDTO: updatedGroup,
+        experienceGroupRequest: updatedGroup,
       });
       pretty("Updated Experience Group", result);
     },
   );
+}
 
+async function deleteExperienceGroup(
+  client: CandescentClient,
+  createdGroupId: string | undefined,
+): Promise<void> {
   await runExampleStepWhen(
     !!createdGroupId,
     "\n  Skipping delete (no group ID from create step)",
@@ -155,11 +177,11 @@ async function runJobSteps(client: CandescentClient, firstJobId: string | undefi
     "\n  Skipping get user list status (no job_id available)",
     "\n=== 10. Get User List Status ===",
     async () => {
-      const status = await client.promotionsSuite.getUserListStatus({
+      const status = await client.promotionsSuite.getUserListJob({
         fiId: FI_ID,
         jobId: firstJobId!,
       });
-      pretty("User List Status", status);
+      pretty("User List Job", status);
     },
   );
 }
@@ -179,38 +201,57 @@ async function main(): Promise<void> {
   });
 
   const createdGroupId = await createExperienceGroup(client);
-  await runExperienceGroupLifecycle(client, createdGroupId);
-  const firstJobId = await listJobsAndDiscoverId(client);
+  await updateExperienceGroup(client, createdGroupId);
+  const firstJobId = await listJobsAndDiscoverId(client, createdGroupId);
   await runJobSteps(client, firstJobId);
 
+  const userListMetadata = buildUserListMetadata();
+  const userlistFileName =
+    userListMetadata.userLists?.[0]?.fileMetadata?.userlistFileName ?? "";
+
   await runExampleStep("\n=== 8. Create User List Metadata ===", async () => {
-    await client.audience.createUserListMetadata({ userListsDTO: buildUserListMetadata() });
+    await client.audience.createUserListMetadata({
+      createUserListMetadataRequest: userListMetadata,
+    });
     console.log("  User list metadata created successfully");
   });
 
   await runExampleStep("\n=== 9. Get User List Details ===", async () => {
     const details = await client.audience.getUserListDetails({
-      userlistFileName: "SDK_TEST_LIST",
-      viewName: "default",
+      userlistFileName,
+      viewName: "fileStatus",
     });
     pretty("User List Details", details);
   });
 
   await runExampleStep("\n=== 11. Create User List ===", async () => {
-    const userList: UserList = { name: "sdk_test_userlist", users: ["member001", "member002"] };
-    const result = await client.promotionsSuite.createUserList({ fiId: FI_ID, body: userList });
-    pretty("Created User List", result);
+    const userList: UserListJobRequest = {
+      name: "sdk_test_userlist",
+      users: ["member001", "member002"],
+    };
+    const result = await client.promotionsSuite.createUserListJob({
+      fiId: FI_ID,
+      userListJobRequest: userList,
+    });
+    pretty("Created User List Job", result);
   });
 
-  await runExampleStep("\n=== 12. Upload User List File ===", async () => {
-    const groupId = createdGroupId ?? "SDK_TEST_GROUP";
-    const uploadResult = await client.experienceGroups.uploadUserListFile({
-      groupId,
-      type: "ADD",
-      fileName: new Blob(["user1@example.com\nuser2@example.com"]),
-    });
-    pretty("Uploaded User List File", uploadResult);
-  });
+  const participantId = process.env.CANDESCENT_CAMPAIGN_PARTICIPANT_ID;
+  await runExampleStepWhen(
+    !!createdGroupId && !!participantId,
+    "\n  Skipping upload (set CANDESCENT_CAMPAIGN_PARTICIPANT_ID, and create a group first)",
+    "\n=== 12. Upload User List File ===",
+    async () => {
+      const uploadResult = await client.experienceGroups.uploadExperienceGroupParticipants({
+        groupId: createdGroupId!,
+        type: "ADD",
+        fileName: new Blob([`ParticipantId\n${participantId}\n`], { type: "text/csv" }),
+      });
+      pretty("Uploaded User List File", uploadResult);
+    },
+  );
+
+  await deleteExperienceGroup(client, createdGroupId);
 
   await client.close();
   console.log("\nDone.");

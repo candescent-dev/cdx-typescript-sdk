@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Customer Management example: get contact methods, update contact info,
  * reset password, and unlock a user account.
  *
@@ -13,7 +13,7 @@
  * Prerequisites:
  *   - Set environment variables: CANDESCENT_CLIENT_ID, CANDESCENT_CLIENT_SECRET,
  *     CANDESCENT_INSTITUTION_ID (and optionally CANDESCENT_ENVIRONMENT).
- *   - Set CANDESCENT_CUSTOMER_ID to a valid customer GUID.
+ *   - Set CANDESCENT_CUSTOMER_ID (customer GUID) and/or CANDESCENT_LOGIN_ID for contact APIs.
  *
  * Run: npx tsx examples/typescript/customer-management.ts
  */
@@ -27,6 +27,44 @@ import {
   type ContactInfo,
   type ResetPasswordRequest,
 } from "@cdx-forge/di-typescript-sdk";
+
+const FI_CUSTOMER_GUID_RE =
+  /^(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
+
+type ContactUserIdType = "CUSTOMER_ID" | "LOGIN_ID";
+
+type CustomerContactRef = {
+  customerId: string;
+  userIdType: ContactUserIdType;
+};
+
+function resolveCustomerContactRef(): CustomerContactRef {
+  const envCustomerId = process.env.CANDESCENT_CUSTOMER_ID;
+  const loginId = process.env.CANDESCENT_LOGIN_ID;
+
+  if (envCustomerId && FI_CUSTOMER_GUID_RE.test(envCustomerId)) {
+    return {
+      customerId: envCustomerId,
+      userIdType: "CUSTOMER_ID",
+    };
+  }
+  if (loginId) {
+    return {
+      customerId: loginId,
+      userIdType: "LOGIN_ID",
+    };
+  }
+  if (envCustomerId) {
+    return {
+      customerId: envCustomerId,
+      userIdType: "LOGIN_ID",
+    };
+  }
+  return {
+    customerId: "00000000-0000-0000-0000-000000000000",
+    userIdType: "CUSTOMER_ID",
+  };
+}
 
 // Demo fallbacks only when no credentials are configured (e.g. offline dry-run).
 if (!process.env.CANDESCENT_CLIENT_ID && !process.env.CANDESCENT_CLIENT_SECRET) {
@@ -46,10 +84,12 @@ function pretty(label: string, obj: unknown): void {
 // ── Main ────────────────────────────────────────────────────────────────
 
 async function main(): Promise<void> {
-  const customerId = process.env.CANDESCENT_CUSTOMER_ID ?? "00000000-0000-0000-0000-000000000000";
+  const contactRef = resolveCustomerContactRef();
+  const customerId = contactRef.customerId;
   const client = CandescentClient.fromEnv();
   console.log("Client initialised");
   console.log(`  customerId: ${customerId}`);
+  console.log(`  userIdType: ${contactRef.userIdType}`);
 
   // ── 1. Get Contact Methods ──────────────────────────────────────────
   //   Fetch available contact methods (SMS, Voice, Email) for the customer.
@@ -62,6 +102,7 @@ async function main(): Promise<void> {
     const methods: ContactMethodResponse =
       await client.contactInfo.getContactMethods({
         customerId,
+        userIdType: contactRef.userIdType,
       });
     pretty("Contact Methods", methods);
 
@@ -87,14 +128,9 @@ async function main(): Promise<void> {
   console.log("\n=== Step 2: Update Contact Info ===");
   try {
     const contactInfo: ContactInfo = {
+      userIdType: contactRef.userIdType,
       email: {
         emailAddress: `updated+${customerId.slice(0, 8)}@example.com`,
-      },
-      phoneNumber: {
-        oldPhoneNumber: "1231231231",
-        oldCountryCode: "1",
-        newPhoneNumber: "9879879876",
-        newCountryCode: "1",
       },
     };
 
@@ -139,7 +175,7 @@ async function main(): Promise<void> {
   try {
     const status = await client.profileAndStatus.getUserStatus({
       institutionUserId: customerId,
-      userIdType: "CUSTOMER_ID",
+      userIdType: contactRef.userIdType,
     });
     if (!status.locked) {
       console.log("  Skipped: user is not in locked status — unlock not needed");

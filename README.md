@@ -1,7 +1,7 @@
 # TypeScript SDK — Examples & Consumption Guide
 
 [![npm version](https://img.shields.io/npm/v/@cdx-forge/di-typescript-sdk.svg)](https://www.npmjs.com/package/@cdx-forge/di-typescript-sdk)
-[![OpenAPI spec](https://img.shields.io/badge/OpenAPI-1.8.0-6BA539?logo=openapiinitiative&logoColor=white)](https://github.com/candescent-dev/openapi/tree/v1.8.0)
+[![OpenAPI spec](https://img.shields.io/badge/OpenAPI-1.11.1-6BA539?logo=openapiinitiative&logoColor=white)](https://github.com/candescent-dev/openapi/tree/v1.11.1)
 [![downloads](https://img.shields.io/npm/dm/@cdx-forge/di-typescript-sdk.svg?label=downloads)](https://www.npmjs.com/package/@cdx-forge/di-typescript-sdk)
 [![node](https://img.shields.io/node/v/@cdx-forge/di-typescript-sdk.svg)](https://www.npmjs.com/package/@cdx-forge/di-typescript-sdk)
 
@@ -9,8 +9,8 @@ Runnable TypeScript examples for the [Candescent Digital Insight API](https://do
 
 | Package | Version |
 |---------|---------|
-| `@cdx-forge/di-typescript-sdk` | **1.2.0** |
-| OpenAPI spec ([`candescent-dev/openapi`](https://github.com/candescent-dev/openapi/tree/v1.8.0)) | **1.8.0** |
+| `@cdx-forge/di-typescript-sdk` | **1.3.0** |
+| OpenAPI spec ([`candescent-dev/openapi`](https://github.com/candescent-dev/openapi/tree/v1.11.1)) | **1.11.1** |
 
 For full SDK reference (installation, authentication, error types, pagination, framework integration), see [@cdx-forge/di-typescript-sdk on npm](https://www.npmjs.com/package/@cdx-forge/di-typescript-sdk).
 
@@ -149,7 +149,7 @@ if (accountId) {
 
 // 4. List transactions for the account
 if (accountId) {
-  const txns = await client.accounts.listTransactions({ accountId, hostUserId });
+  const txns = await client.transactions.listAccountTransactions({ accountId, hostUserId });
   console.log(`Transactions: ${txns.transactions?.length ?? 0}`);
 }
 
@@ -172,14 +172,15 @@ See [`examples/typescript/accounts.ts`](https://github.com/candescent-dev/cdx-ty
 
 | Example File | What It Covers |
 |--------------|----------------|
-| `accounts.ts` | List accounts, retrieve account details, banking images |
+| `accounts.ts` | List accounts and retrieve an account by ID |
+| `legacy-accounts.ts` | Legacy account list and v1.11.1 balance subtypes |
 | `transactions.ts` | Transaction history, filtering |
 | `authentication.ts` | OAuth token lifecycle |
 | `authentication-lifecycle.ts` | Full token create / revoke flow |
 | `customer-management.ts` | Contact methods, password reset, unlock |
 | `register-and-lookup.ts` | Customer registration + 3-way lookup |
 | `disclosures.ts` | Institution and user disclosures |
-| `estatements.ts` | E-statement delivery preferences |
+| `estatements.ts` | E-statement account and user preferences, accounts report |
 | `alert-configuration.ts` | Alert templates and types |
 | `alert-preferences.ts` | User and institution alert preferences |
 | `alert-delivery.ts` | Alert history and content |
@@ -187,7 +188,7 @@ See [`examples/typescript/accounts.ts`](https://github.com/candescent-dev/cdx-ty
 | `business-registration.ts` | Business banking registration |
 | `business-entitlements.ts` | Business and user entitlements |
 | `business-payments.ts` | ACH and wire payments |
-| `customer-campaigns.ts` | Experience groups and campaigns |
+| `customer-campaigns.ts` | Experience groups, jobs, user-list jobs, participant upload |
 | `money-movement.ts` | Recipients and transfers |
 | `mx-service.ts` | MX proxy APIs — Platform, Real Time, SSO, and Reporting |
 | `pagination.ts` | PageIterator across all pagination patterns |
@@ -198,16 +199,16 @@ See [`examples/typescript/accounts.ts`](https://github.com/candescent-dev/cdx-ty
 
 | API Tag | Example File | Operations Covered |
 |---------|--------------|-------------------|
-| **Accounts** | `accounts` | `list`, `get`, `listBankingImages`, `getBankingImage`, `searchActivities`, `getAccounts`, `listCustomerAccounts` |
-| **Transactions** | `transactions` | `listTransactions` |
+| **Accounts** | `accounts`, `legacy-accounts` | `list`, `getAccountById`, `listAccountsLegacy` |
+| **Transactions** | `transactions` | `listAccountTransactions` |
 | **Alert Configuration** | `alert-configuration` | Templates, types, institution types CRUD |
 | **Alert Delivery** | `alert-delivery` | `listHistory`, `getHistoryContent`, `publishEvents` |
 | **Alert Preferences** | `alert-preferences` | User + institution preference CRUD |
 | **Authentication** | `authentication`, `authentication-lifecycle` | Authorize, legacy token, auth code, create/revoke token |
 | **Business Banking** | `business-registration`, `business-entitlements`, `business-payments` | Registration lifecycle, entitlements, ACH/Wire |
-| **Customer Campaigns** | `customer-campaigns` | Experience groups, jobs, user lists |
+| **Customer Campaigns** | `customer-campaigns` | Experience groups, jobs, user-list jobs, participant upload |
 | **Customer Management** | `register-and-lookup`, `user-status`, `customer-management` | Register, lookups, contact, password, unlock |
-| **Documents & Preferences** | `disclosures`, `estatements` | Disclosure CRUD, e-statement prefs/report |
+| **Documents & Preferences** | `disclosures`, `estatements` | Institution and user disclosures; e-statement account and user preferences; accounts report |
 | **MX** | `mx-service` | Platform, Real Time, SSO, and Reporting proxy passthrough |
 | **Money Movement** | `money-movement` | Recipients + transfers |
 | **Notification Channels** | `notification-channels` | Subscriptions CRUD + send event |
@@ -249,8 +250,8 @@ This SDK follows [semantic versioning](https://semver.org/) independently from t
 
 | Package | Version |
 |---------|---------|
-| SDK (`@cdx-forge/di-typescript-sdk`) | **1.2.0** |
-| OpenAPI spec ([`candescent-dev/openapi`](https://github.com/candescent-dev/openapi/tree/v1.8.0)) | **1.8.0** |
+| SDK (`@cdx-forge/di-typescript-sdk`) | **1.3.0** |
+| OpenAPI spec ([`candescent-dev/openapi`](https://github.com/candescent-dev/openapi/tree/v1.11.1)) | **1.11.1** |
 
 Each SDK release is pinned to a specific spec version. See [CHANGELOG.md](https://github.com/candescent-dev/cdx-typescript-sdk/blob/main/CHANGELOG.md) for the spec version used in each release.
 

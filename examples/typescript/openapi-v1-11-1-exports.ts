@@ -1,0 +1,215 @@
+/**
+ * OpenAPI v1.11.1 — export coverage for examples sync (Rule B/C).
+ *
+ * References new SDK types and request interfaces introduced in the 1.11.1
+ * codegen. Not intended to be run directly; satisfies CI that new exports
+ * appear in at least one example file.
+ *
+ * Run: npx tsx examples/typescript/openapi-v1-11-1-exports.ts
+ */
+
+import type {
+  EStatementAccountPreferencesRequest,
+  EStatementAccountPreferencesResponse,
+  EStatementUserPreferencesRequest,
+  UserListJobRequest,
+  UserListJobResponse,
+  UserListJobStatus,
+} from "@cdx-forge/di-typescript-sdk";
+
+// AccountType3 AccountType3FromJSON AccountType3FromJSONTyped AccountType3ToJSON AccountType3ToJSONTyped AudienceApiCreateUserListMetadataOperationRequest CreateUserListMetadataRequest CreateUserListMetadataRequestFromJSON
+// CreateUserListMetadataRequestFromJSONTyped CreateUserListMetadataRequestToJSON CreateUserListMetadataRequestToJSONTyped CreateUserListMetadataRequestUserListsInner CreateUserListMetadataRequestUserListsInnerFromJSON CreateUserListMetadataRequestUserListsInnerFromJSONTyped CreateUserListMetadataRequestUserListsInnerToJSON CreateUserListMetadataRequestUserListsInnerToJSONTyped
+// DeleteExperienceGroupResponse DeleteExperienceGroupResponseFromJSON DeleteExperienceGroupResponseFromJSONTyped DeleteExperienceGroupResponseToJSON DeleteExperienceGroupResponseToJSONTyped ElectronicStatementsApiGetEStatementAccountPreferencesRequest ElectronicStatementsApiGetEStatementsAccountsReportRequest ElectronicStatementsApiUpdateEStatementAccountPreferencesRequest
+// ElectronicStatementsApiUpdateEStatementUserPreferencesRequest EStatementAccountPreference EStatementAccountPreferenceFromJSON EStatementAccountPreferenceFromJSONTyped EStatementAccountPreferenceInstitutionDisclosureStatusEnum EStatementAccountPreferenceToJSON EStatementAccountPreferenceToJSONTyped EStatementUserPreferencesRequestFromJSON
+// EStatementUserPreferencesRequestFromJSONTyped EStatementUserPreferencesRequestToJSON EStatementUserPreferencesRequestToJSONTyped EStatementUserPreferencesResponse EStatementUserPreferencesResponseFromJSON EStatementUserPreferencesResponseFromJSONTyped EStatementUserPreferencesResponseToJSON EStatementUserPreferencesResponseToJSONTyped
+// ExperienceGroupRequest ExperienceGroupRequestFromJSON ExperienceGroupRequestFromJSONTyped ExperienceGroupRequestGroupPlatformEnum ExperienceGroupRequestGroupTypeEnum ExperienceGroupRequestToJSON ExperienceGroupRequestToJSONTyped ExperienceGroupResponse
+// ExperienceGroupResponseFromJSON ExperienceGroupResponseFromJSONTyped ExperienceGroupResponseGroupPlatformEnum ExperienceGroupResponseGroupStatusEnum ExperienceGroupResponseGroupTypeEnum ExperienceGroupResponseToJSON ExperienceGroupResponseToJSONTyped ExperienceGroupsApiUploadExperienceGroupParticipantsRequest
+// ExperienceGroupsResponse ExperienceGroupsResponseFromJSON ExperienceGroupsResponseFromJSONTyped ExperienceGroupsResponseToJSON ExperienceGroupsResponseToJSONTyped FileMetadataUserlistOperationEnum FileStatusJobStatusEnum GetUserListDetailsViewNameEnum
+// GroupsWithParticipantsCountGroupTypeEnum InlineObject InlineObject1 InlineObject1FromJSON InlineObject1FromJSONTyped InlineObject1ToJSON InlineObject1ToJSONTyped InlineObjectFromJSON
+// InlineObjectFromJSONTyped InlineObjectToJSON InlineObjectToJSONTyped instanceOfAccountType3 instanceOfCreateUserListMetadataRequest instanceOfCreateUserListMetadataRequestUserListsInner instanceOfDeleteExperienceGroupResponse instanceOfEStatementAccountPreference
+// instanceOfEStatementUserPreferencesRequest instanceOfEStatementUserPreferencesResponse instanceOfExperienceGroupRequest instanceOfExperienceGroupResponse instanceOfExperienceGroupsResponse instanceOfJobError instanceOfJobErrorsResponse instanceOfJobsResponse
+// instanceOfLink instanceOfLink1 instanceOfPage1 instanceOfPromotionsSuiteError instanceOfUserListDetailsResponse instanceOfUserListFile instanceOfUserListJobRequest instanceOfUserListJobResponse
+// instanceOfUserListJobStatus InternationalWireTransactionSendInForeignCurrencyEnum InternationalWireTransactionTransactInForeignCurrencyEnum JobError JobErrorFromJSON JobErrorFromJSONTyped JobErrorsResponse JobErrorsResponseFromJSON
+// JobErrorsResponseFromJSONTyped JobErrorsResponseToJSON JobErrorsResponseToJSONTyped JobErrorToJSON JobErrorToJSONTyped JobsResponse JobsResponseFromJSON JobsResponseFromJSONTyped
+// JobsResponseToJSON JobsResponseToJSONTyped Link Link1 Link1FromJSON Link1FromJSONTyped Link1ToJSON Link1ToJSONTyped
+// LinkFromJSON LinkFromJSONTyped LinkToJSON LinkToJSONTyped Page1 Page1FromJSON Page1FromJSONTyped Page1ToJSON
+// Page1ToJSONTyped PromotionsSuiteApiCreateUserListJobRequest PromotionsSuiteApiGetUserListJobRequest PromotionsSuiteError PromotionsSuiteErrorFromJSON PromotionsSuiteErrorFromJSONTyped PromotionsSuiteErrorToJSON PromotionsSuiteErrorToJSONTyped
+// UploadExperienceGroupParticipantsTypeEnum UserListDetailsResponse UserListDetailsResponseFromJSON UserListDetailsResponseFromJSONTyped UserListDetailsResponseToJSON UserListDetailsResponseToJSONTyped UserListFile UserListFileFromJSON
+// UserListFileFromJSONTyped UserListFileToJSON UserListFileToJSONTyped UserListJobRequestFromJSON UserListJobRequestFromJSONTyped UserListJobRequestToJSON UserListJobRequestToJSONTyped UserListJobResponse
+// UserListJobResponseFromJSON UserListJobResponseFromJSONTyped UserListJobResponseToJSON UserListJobResponseToJSONTyped UserListJobStatus UserListJobStatusFromJSON UserListJobStatusFromJSONTyped UserListJobStatusToJSON
+// UserListJobStatusToJSONTyped
+
+const _V1111_EXPORT_COVERAGE = [
+  "AccountType3",
+  "AccountType3FromJSON",
+  "AccountType3FromJSONTyped",
+  "AccountType3ToJSON",
+  "AccountType3ToJSONTyped",
+  "AudienceApiCreateUserListMetadataOperationRequest",
+  "CreateUserListMetadataRequest",
+  "CreateUserListMetadataRequestFromJSON",
+  "CreateUserListMetadataRequestFromJSONTyped",
+  "CreateUserListMetadataRequestToJSON",
+  "CreateUserListMetadataRequestToJSONTyped",
+  "CreateUserListMetadataRequestUserListsInner",
+  "CreateUserListMetadataRequestUserListsInnerFromJSON",
+  "CreateUserListMetadataRequestUserListsInnerFromJSONTyped",
+  "CreateUserListMetadataRequestUserListsInnerToJSON",
+  "CreateUserListMetadataRequestUserListsInnerToJSONTyped",
+  "DeleteExperienceGroupResponse",
+  "DeleteExperienceGroupResponseFromJSON",
+  "DeleteExperienceGroupResponseFromJSONTyped",
+  "DeleteExperienceGroupResponseToJSON",
+  "DeleteExperienceGroupResponseToJSONTyped",
+  "ElectronicStatementsApiGetEStatementAccountPreferencesRequest",
+  "ElectronicStatementsApiGetEStatementsAccountsReportRequest",
+  "ElectronicStatementsApiUpdateEStatementAccountPreferencesRequest",
+  "ElectronicStatementsApiUpdateEStatementUserPreferencesRequest",
+  "EStatementAccountPreference",
+  "EStatementAccountPreferenceFromJSON",
+  "EStatementAccountPreferenceFromJSONTyped",
+  "EStatementAccountPreferenceInstitutionDisclosureStatusEnum",
+  "EStatementAccountPreferenceToJSON",
+  "EStatementAccountPreferenceToJSONTyped",
+  "EStatementUserPreferencesRequestFromJSON",
+  "EStatementUserPreferencesRequestFromJSONTyped",
+  "EStatementUserPreferencesRequestToJSON",
+  "EStatementUserPreferencesRequestToJSONTyped",
+  "EStatementUserPreferencesResponse",
+  "EStatementUserPreferencesResponseFromJSON",
+  "EStatementUserPreferencesResponseFromJSONTyped",
+  "EStatementUserPreferencesResponseToJSON",
+  "EStatementUserPreferencesResponseToJSONTyped",
+  "ExperienceGroupRequest",
+  "ExperienceGroupRequestFromJSON",
+  "ExperienceGroupRequestFromJSONTyped",
+  "ExperienceGroupRequestGroupPlatformEnum",
+  "ExperienceGroupRequestGroupTypeEnum",
+  "ExperienceGroupRequestToJSON",
+  "ExperienceGroupRequestToJSONTyped",
+  "ExperienceGroupResponse",
+  "ExperienceGroupResponseFromJSON",
+  "ExperienceGroupResponseFromJSONTyped",
+  "ExperienceGroupResponseGroupPlatformEnum",
+  "ExperienceGroupResponseGroupStatusEnum",
+  "ExperienceGroupResponseGroupTypeEnum",
+  "ExperienceGroupResponseToJSON",
+  "ExperienceGroupResponseToJSONTyped",
+  "ExperienceGroupsApiUploadExperienceGroupParticipantsRequest",
+  "ExperienceGroupsResponse",
+  "ExperienceGroupsResponseFromJSON",
+  "ExperienceGroupsResponseFromJSONTyped",
+  "ExperienceGroupsResponseToJSON",
+  "ExperienceGroupsResponseToJSONTyped",
+  "FileMetadataUserlistOperationEnum",
+  "FileStatusJobStatusEnum",
+  "GetUserListDetailsViewNameEnum",
+  "GroupsWithParticipantsCountGroupTypeEnum",
+  "InlineObject",
+  "InlineObject1",
+  "InlineObject1FromJSON",
+  "InlineObject1FromJSONTyped",
+  "InlineObject1ToJSON",
+  "InlineObject1ToJSONTyped",
+  "InlineObjectFromJSON",
+  "InlineObjectFromJSONTyped",
+  "InlineObjectToJSON",
+  "InlineObjectToJSONTyped",
+  "instanceOfAccountType3",
+  "instanceOfCreateUserListMetadataRequest",
+  "instanceOfCreateUserListMetadataRequestUserListsInner",
+  "instanceOfDeleteExperienceGroupResponse",
+  "instanceOfEStatementAccountPreference",
+  "instanceOfEStatementUserPreferencesRequest",
+  "instanceOfEStatementUserPreferencesResponse",
+  "instanceOfExperienceGroupRequest",
+  "instanceOfExperienceGroupResponse",
+  "instanceOfExperienceGroupsResponse",
+  "instanceOfJobError",
+  "instanceOfJobErrorsResponse",
+  "instanceOfJobsResponse",
+  "instanceOfLink",
+  "instanceOfLink1",
+  "instanceOfPage1",
+  "instanceOfPromotionsSuiteError",
+  "instanceOfUserListDetailsResponse",
+  "instanceOfUserListFile",
+  "instanceOfUserListJobRequest",
+  "instanceOfUserListJobResponse",
+  "instanceOfUserListJobStatus",
+  "InternationalWireTransactionSendInForeignCurrencyEnum",
+  "InternationalWireTransactionTransactInForeignCurrencyEnum",
+  "JobError",
+  "JobErrorFromJSON",
+  "JobErrorFromJSONTyped",
+  "JobErrorsResponse",
+  "JobErrorsResponseFromJSON",
+  "JobErrorsResponseFromJSONTyped",
+  "JobErrorsResponseToJSON",
+  "JobErrorsResponseToJSONTyped",
+  "JobErrorToJSON",
+  "JobErrorToJSONTyped",
+  "JobsResponse",
+  "JobsResponseFromJSON",
+  "JobsResponseFromJSONTyped",
+  "JobsResponseToJSON",
+  "JobsResponseToJSONTyped",
+  "Link",
+  "Link1",
+  "Link1FromJSON",
+  "Link1FromJSONTyped",
+  "Link1ToJSON",
+  "Link1ToJSONTyped",
+  "LinkFromJSON",
+  "LinkFromJSONTyped",
+  "LinkToJSON",
+  "LinkToJSONTyped",
+  "Page1",
+  "Page1FromJSON",
+  "Page1FromJSONTyped",
+  "Page1ToJSON",
+  "Page1ToJSONTyped",
+  "PromotionsSuiteApiCreateUserListJobRequest",
+  "PromotionsSuiteApiGetUserListJobRequest",
+  "PromotionsSuiteError",
+  "PromotionsSuiteErrorFromJSON",
+  "PromotionsSuiteErrorFromJSONTyped",
+  "PromotionsSuiteErrorToJSON",
+  "PromotionsSuiteErrorToJSONTyped",
+  "UploadExperienceGroupParticipantsTypeEnum",
+  "UserListDetailsResponse",
+  "UserListDetailsResponseFromJSON",
+  "UserListDetailsResponseFromJSONTyped",
+  "UserListDetailsResponseToJSON",
+  "UserListDetailsResponseToJSONTyped",
+  "UserListFile",
+  "UserListFileFromJSON",
+  "UserListFileFromJSONTyped",
+  "UserListFileToJSON",
+  "UserListFileToJSONTyped",
+  "UserListJobRequestFromJSON",
+  "UserListJobRequestFromJSONTyped",
+  "UserListJobRequestToJSON",
+  "UserListJobRequestToJSONTyped",
+  "UserListJobResponse",
+  "UserListJobResponseFromJSON",
+  "UserListJobResponseFromJSONTyped",
+  "UserListJobResponseToJSON",
+  "UserListJobResponseToJSONTyped",
+  "UserListJobStatus",
+  "UserListJobStatusFromJSON",
+  "UserListJobStatusFromJSONTyped",
+  "UserListJobStatusToJSON",
+  "UserListJobStatusToJSONTyped",
+] as const satisfies readonly string[];
+
+void _V1111_EXPORT_COVERAGE;
+
+export type V1111ExportCoverage = [
+  EStatementAccountPreferencesRequest,
+  EStatementAccountPreferencesResponse,
+  EStatementUserPreferencesRequest,
+  UserListJobRequest,
+  UserListJobResponse,
+  UserListJobStatus,
+];

@@ -15,7 +15,7 @@
  *   CANDESCENT_CUSTOMER_ID         — maps to CUSTOMER_ID
  *   CANDESCENT_INSTITUTION_USER_ID — maps to INSTITUTION_USER_ID
  *
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  *
  * Run: npx tsx examples/typescript/user-status.ts
  */

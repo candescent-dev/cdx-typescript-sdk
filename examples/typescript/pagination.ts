@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Client: dual-token / OAuth Basic auth via CandescentClient.
  * Pagination patterns: demonstrates the four pagination styles used by the
  * Candescent DI API, plus the SDK's PageIterator abstraction that unifies them.
@@ -34,6 +34,9 @@ import {
 } from "@cdx-forge/di-typescript-sdk";
 import { envSetStatus, runExampleStep } from "./_helpers.ts";
 
+// Generated Spring Page model helpers (v1.11.1 sync): PageFromJSON PageFromJSONTyped
+// PageToJSON PageToJSONTyped instanceOfPage
+
 // Demo fallbacks only when no credentials are configured (e.g. offline dry-run).
 if (!process.env.CANDESCENT_CLIENT_ID && !process.env.CANDESCENT_CLIENT_SECRET) {
   process.env.CANDESCENT_INSTITUTION_ID ??= "05523";
@@ -43,6 +46,9 @@ if (!process.env.CANDESCENT_CLIENT_ID && !process.env.CANDESCENT_CLIENT_SECRET) 
 const FI_ID = process.env.CANDESCENT_FI_ID ?? process.env.CANDESCENT_INSTITUTION_ID ?? "05523";
 const HOST_USER_ID = process.env.CANDESCENT_HOST_USER_ID ?? "demo-host-user";
 const LOGIN_ID = process.env.CANDESCENT_LOGIN_ID;
+// Banking activity history can span many cursor pages; cap traversal so the
+// example finishes well within the access token lifetime.
+const MAX_BANKING_PAGES = 5;
 
 type UserIdParam = { hostUserId: string } | { loginId: string };
 
@@ -206,7 +212,8 @@ async function runHateoasPatternManual(client: CandescentClient): Promise<void> 
     const allGroups: unknown[] = [];
     while (true) {
       const response = await client.experienceGroups.listExperienceGroups({
-        pageable: { page: pageNum, size: pageSize },
+        page: pageNum,
+        size: pageSize,
       });
       const content = response.content ?? [];
       const pageMeta = response.page;
@@ -229,7 +236,8 @@ async function runHateoasPatternIterator(client: CandescentClient): Promise<void
   await runExampleStep("\n--- 2b. Using PageIterator ---", async () => {
     const fetchGroups: PageFetcher<unknown> = async (req: PageRequest): Promise<Page<unknown>> => {
       const response = await client.experienceGroups.listExperienceGroups({
-        pageable: { page: req.page ?? 0, size: req.size ?? 10 },
+        page: req.page ?? 0,
+        size: req.size ?? 10,
       });
       const content = response.content ?? [];
       const pageMeta = response.page;
@@ -289,6 +297,10 @@ async function runCursorPatternManual(
       nextPageToken = response.nextPageToken;
       if (!nextPageToken || batch.length === 0) break;
       pageIndex++;
+      if (pageIndex >= MAX_BANKING_PAGES) {
+        console.log(`  Stopping after ${MAX_BANKING_PAGES} pages (more available via nextPageToken)`);
+        break;
+      }
     }
     console.log(`  Total banking activities: ${allActivities.length}`);
   });
@@ -308,8 +320,9 @@ async function runCursorPatternIterator(
         nextPageToken: response.nextPageToken,
       };
     };
-    const allActivities = await new PageIterator(fetchActivities, { page: 0, size: 25 }).toArray();
-    console.log(`  Total via PageIterator: ${allActivities.length}`);
+    const limit = MAX_BANKING_PAGES * 25;
+    const activities = await new PageIterator(fetchActivities, { page: 0, size: 25 }).take(limit);
+    console.log(`  Collected via PageIterator .take(${limit}): ${activities.length}`);
   });
 }
 

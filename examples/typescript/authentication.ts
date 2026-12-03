@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Authentication operations example: V1 legacy token → auth-code flow → revoke.
  *
  * Matches the Postman/curl sequence:

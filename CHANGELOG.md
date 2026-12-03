@@ -5,6 +5,46 @@ All notable changes to the Candescent Digital Insight TypeScript SDK will be doc
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-03
+
+_Updated for auto-generated SDK sync on 2026-11-25._
+
+### Version alignment
+
+| Package | Version |
+|---------|---------|
+| TypeScript SDK (`@cdx-forge/di-typescript-sdk`) | **1.3.0** |
+| OpenAPI spec (`openapi/candescent-di-api.yaml`) | **1.11.1** |
+
+### Changed
+
+- Regenerated TypeScript SDK for OpenAPI spec v1.8.0 → v1.11.1.
+- Bumped TypeScript SDK version **1.2.0** → **1.3.0**.
+- Operations: **+7** / **-7**
+- API tags: **+0** / **-0**
+
+### Added API operations
+
+- `createUserListJobV1`
+- `getEStatementAccountPreferencesV1`
+- `getEStatementsAccountsReportV1`
+- `getUserListJobV1`
+- `updateEStatementAccountPreferencesV1`
+- `updateEStatementUserPreferencesV1`
+- `uploadExperienceGroupParticipantsV3`
+
+### Removed API operations
+
+- `createUserListV1`
+- `getDisclosuresByAccountId`
+- `getEstatementsReport`
+- `getUserListStatusV1`
+- `updateStatementDeliveryPreference`
+- `updateUserEStatementPreferencesV2`
+- `uploadUserListFileV3`
+
+---
+
 ## [1.2.0] - 2026-08-11
 
 _Updated for auto-generated SDK sync on 2026-07-21._

@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Alert preferences example (Postman "14. Alerts" steps 9–10):
  *   9. Get User Alert Preferences    — GET  /db-alerts-preferences/v1/alert-preferences
  *  10. Create User Alert Preferences — POST /db-alerts-preferences/v1/alert-preferences
@@ -58,9 +58,11 @@ async function main(): Promise<void> {
 
   // ── 9. Get User Alert Preferences ─────────────────────────────────────
   console.log("=== Step 9: Get User Alert Preferences ===");
+  let existing: AlertPreferenceResource | undefined;
   try {
     const prefs = await client.userPreferences.list(listParams);
     pretty("User Alert Preferences", prefs);
+    existing = prefs.alertPreferences?.[0];
   } catch (e: unknown) {
     if (e instanceof NotFoundError) {
       console.log(
@@ -80,16 +82,19 @@ async function main(): Promise<void> {
       const alertPreferenceResource: AlertPreferenceResource = {
         additionalInfo: {},
         alertOpted: true,
-        alertPreferenceAccountDetails: {
+        // The alert type must be active for the institution, so reuse the type,
+        // channel, and account from an existing preference when one is returned.
+        alertPreferenceAccountDetails: existing?.alertPreferenceAccountDetails ?? {
           accountExternalId: "ctc-vd-a6a54172-755d-4c0b-b1a4-42f1bea73c1c",
           accountId: "9MweppliRXyP-9G4Dzmfcz8-1Lnfbhi_W0kotSR9UnM",
           cardNumber: "4471",
         },
         alertPreferenceDetails: {
           alertPrefId: 0,
-          alertTypeName: "VISA-HOUSEHOLD_SPEND_ALERTS",
-          channelTypeName: "EMAIL",
-          externalId: "string",
+          alertTypeName:
+            existing?.alertPreferenceDetails?.alertTypeName ?? "VISA-HOUSEHOLD_SPEND_ALERTS",
+          channelTypeName: existing?.alertPreferenceDetails?.channelTypeName ?? "EMAIL",
+          externalId: existing?.alertPreferenceDetails?.externalId ?? "string",
           institutionCustomerId: INSTITUTION_CUSTOMER_ID,
           institutionId: INSTITUTION_ID,
         },

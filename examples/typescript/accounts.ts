@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec: v1.8.0
+ * OpenAPI spec: v1.11.1
  * Accounts example: list accounts (retail + business patterns) and get a
  * single account by ID.  Tests both mutually exclusive user-identification
  * paths (hostUserId vs loginId) when both env vars are provided.
